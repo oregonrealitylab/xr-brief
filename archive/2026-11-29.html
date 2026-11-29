@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Sunday 29 November 2026</span><span>15 minute read</span><span>Covers 27–29 Nov</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Quest 3 and 3S can now show a Windows 11 desktop over a plain USB cable, with no Wi-Fi, QR code or PIN, which makes the feature usable on locked-down campus networks.</li>
+    <li>Seabirds carrying tiny microphones heard fishing boats that public tracking never showed: more than half of the vessel sounds gannets recorded may have come from untracked boats.</li>
+    <li>IEEE VR 2027 paper decisions arrive tomorrow, and poster abstracts are due on Wednesday for anyone who needs a second route to Melbourne.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>3 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform · Update</span>
+    <h3>Quest's Windows desktop now works over a USB cable, with no network at all</h3>
+    <p>A quiet Sunday: nothing new from Road to VR or UploadVR since Friday, so today's lead is a practical follow-up to Wednesday's item. VR.org has written up the wired mode in Microsoft's Mixed Reality Link, the app that puts a Windows 11 desktop inside Quest 3 and 3S. You need app version 26.10120.9280.1 or newer, Windows 11 22H2 or newer, Horizon OS v81 or newer, and a data-capable USB cable (charge-only cables fail). On the headset, turn on "USB connection for apps" under Settings, then Link. After pairing, it needs no Wi-Fi, QR code, PIN or internet.</p>
+    <p>A second setting, Computer Inputs, lets the PC's mouse and keyboard leave the Windows window and drive the headset's own apps. That one comes from UploadVR's testing; Microsoft has not documented it, and it is still rolling out.</p>
+    <p class="why"><b>Why it matters</b> Wireless pairing is what usually breaks on university networks and in exhibition halls. A cable removes the network from a classroom demo. I read VR.org's account, not Microsoft's support page.</p>
+    <div class="src"><a href="https://vr.org/articles/quest-virtual-display-mixed-reality-link-usb-cable-computer-inputs-2026">VR.org</a><a href="https://uploadvr.com/quests-virtual-display-gets-camera-microphone-usb-input-upgrades">UploadVR (24 Nov)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Money · Content</span>
+    <h3>Walkabout's next course skips Pico, and the studio's numbers explain why</h3>
+    <p>Walkabout Mini Golf's sixth course of the year, Valhalla Splash, arrives on Thursday for Quest, PC VR, PS VR2 and Galaxy XR. It is the first course not made for Pico, and it lands a day after Pico's Space Pro launch event. The cutoff itself was in Thursday's brief; what VR.org adds are figures from the studio's own posts. Mighty Coconut peaked at 36 people and now has 17. It cut this year's plan from seven courses to six and stopped making new courses for iPhone. The studio says Pico's testing and release costs now exceed its Pico revenue.</p>
+    <p class="why"><b>Why it matters</b> Walkabout is one of VR's steadiest sellers, so its sums are a fair guide to which platforms pay for a port. On Galaxy XR, where it was a launch title, the Google Play listing showed "100+" downloads on Saturday. Existing Pico courses stay playable.</p>
+    <div class="src"><a href="https://vr.org/articles/walkabout-mini-golf-valhalla-splash-december-3-skips-pico-space-pro-event-2026">VR.org</a><a href="https://www.uploadvr.com/walkabout-mini-golf-valhalla-splash-dlc-drops-next-week/">UploadVR (23 Nov)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Two busy weeks start tomorrow</h3>
+    <ul class="short">
+      <li><b>30 Nov</b> Last day of Meta's Quest 3S price ($296.99 at Meta). I/ITSEC, the military simulation and training show, opens in Orlando and runs to 3 December.</li>
+      <li><b>2 Dec</b> Pico's Space Pro event, 14:30 Beijing time (22:30 Pacific on the 1st). Price, ship date and countries are still unannounced.</li>
+      <li><b>3 Dec</b> <i>Fabula Rasa</i> and <i>Tin Hearts</i> Act 1 reach Quest at 10:00 Pacific; Valhalla Splash arrives the same day.</li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses, in Warby Parker and Gentle Monster frames, go on general sale. The Game Awards air that evening (VR/AR voting closes on the 9th), and <i>Outlanders VR</i> and the PS VR2 version of <i>Bad Inmate</i> are listed for the same day.</li>
+      <li><b>Weekend read</b> AR Insider asks whether XR devices could feed and speed up AI "world models". Opinion piece; I saw the teaser only. <a href="https://arinsider.co/2026/11/27/can-xr-unlock-and-accelerate-world-models-2/">AR Insider</a></li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://roadtovr.com/game-awards-2026-best-vr-games/">Road to VR</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>3 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Fisheries · Ocean tech</span>
+    <h3>Seabirds wearing microphones hear the fishing boats that tracking misses</h3>
+    <p>An Oxford team led by Jonathan Rutter fitted miniature audio recorders and GPS tags to northern gannets from Grassholm in Wales and Balearic shearwaters from Mallorca. Software picked engine noise out of the recordings, and each detection was checked against public vessel-tracking data (AIS, plus the fisheries system VMS where available). At least a third of the gannets' vessel detections matched no tracked boat, and more than one in ten of the shearwaters' did not. The team estimates that about 57% of vessel sounds recorded by gannets, and 20% by shearwaters, may have come from untracked vessels.</p>
+    <p class="why"><b>Why it matters</b> Bycatch risk maps are built from tracking data, so they may undercount how often seabirds meet boats. The audio cannot say what kind of vessel it was, why it was untracked, or whether a bird was harmed. The release does not give the number of birds tagged. Published in <i>Science Advances</i> on 25 November; read from the press release.</p>
+    <div class="src"><a href="https://www.brightsurf.com/news/86ZM37G8/the-birds-are-listening-seabirds-reveal-hidden-fishing-activity-at-sea.html">Oxford release (BrightSurf)</a><a href="https://doi.org/10.1126/sciadv.aeh2224">Science Advances</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Incident · Report</span>
+    <h3>A diesel tanker capsized in the whale corridor off Ibiza</h3>
+    <p>The Maltese-flagged tanker <i>Med Emre</i>, carrying up to 7,000 tonnes of diesel from Algeciras to Barcelona, sent a distress call late on Wednesday and capsized early on Thursday, 25 to 30 nautical miles north-west of Ibiza. All 17 crew were pulled from the sea; one later died in hospital. The site lies where the Mediterranean Cetacean Migration Corridor meets the Ibiza Channel. As of Friday's report the ship was floating keel-up and held by cable to a Spanish rescue vessel, a small slick had dispersed by Thursday evening, and a hull inspection was due before any tow. The cause is unknown.</p>
+    <p class="why"><b>Why it matters</b> It is the same water, and the same critically endangered Balearic shearwater, as the study above; SEO/BirdLife warns that fuel damages plumage. A University of Cádiz expert said the double hull should limit any release and that this is not comparable to the <i>Prestige</i> spill. Read from Oceanographic, which draws on AFP and Spanish officials; nothing newer than Friday was seen.</p>
+    <div class="src"><a href="https://oceanographicmagazine.com/news/diesel-tanker-capsizes-in-protected-cetacean-corridor-off-ibiza/">Oceanographic</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Carbon · Nutrients</span>
+    <h3>Two Southern Ocean water masses recycle nutrients differently on their way north</h3>
+    <p>Barney Balch's group at Bigelow Laboratory sailed the research vessel <i>Roger Revelle</i> from Hawaii to about 60°S and sampled two water masses that sink near Antarctica and travel north for decades. They dated the water with chlorofluorocarbons, the industrial gases that mark when it last touched the air, and paired those ages with chemical and optical measurements. Nitrate and phosphate were regenerated faster in Sub-Antarctic Mode Water, and silicate faster in the deeper Antarctic Intermediate Water.</p>
+    <p class="why"><b>Why it matters</b> Balch says nutrients carried by these two waters support about three-quarters of ocean plant growth north of 30°S, so their differing chemistry helps decide which plankton thrive far downstream. That fraction is his quoted framing; the release gives no rates or sample counts. The release is from 3 November and phys.org carried the story this week; the paper is in <i>JGR: Oceans</i>.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1150333">EurekAlert</a><a href="https://doi.org/10.1029/2025JC023265">JGR: Oceans</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>History</b> <i>Oceanographic</i> profiles Arcadio Rodaniche, the Panamanian diver whose 1970s reports of larger Pacific striped octopuses living in groups of 30 to 40 were doubted for about 25 years. Paywalled; preview only. <a href="https://oceanographicmagazine.com/features/the-octopus-that-confounded-scientists-and-the-diver-they-doubted/">Oceanographic</a></li>
+    <li><b>Protection</b> A phys.org headline describes a guide for turning "paper parks" into marine protected areas that work. Headline only; the page would not open. <a href="https://phys.org/news/2026-11-paper-real-marine-areas.html">phys.org</a></li>
+    <li><b>Plankton</b> Another phys.org headline reports effects of a changing atmosphere at the base of the ocean food chain. Headline only. <a href="https://phys.org/news/2026-11-base-ocean-food-chain-scientists.html">phys.org</a></li>
+    <li><b>Carbon removal</b> A third describes a single framework for accounting for carbon dioxide removal that includes ocean methods. Headline only. <a href="https://phys.org/news/2026-11-framework-carbon-dioxide-ocean-view.html">phys.org</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>IEEE VR decisions tomorrow; posters, demos and tutorials are due within ten days</h3>
+    <p>Initial notifications for IEEE VR 2027 papers (Melbourne, 27 February to 3 March) are due tomorrow, 30 November. Papers invited to revise have until 31 December, with final decisions on 7 January and camera-ready copy on 12 January. The other tracks close quickly: poster title and abstract on 2 December and the two-page PDF on 7 December; research demos (two-page abstract, layout and a short video) on 7 December; tutorial proposals on 9 December. All deadlines are anywhere on Earth.</p>
+    <p class="why"><b>Why it matters</b> A poster or demo is the usual fallback for a rejected paper, and the poster abstract is due two days after the decision. Separately, CHI 2027's revise-and-resubmit window closes on 3 December with final decisions on 17 December; those two dates come from a third-party guide, not the CHI site.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/contribute/papers/">Papers</a><a href="https://ieeevr.org/2027/contribute/posters/">Posters</a><a href="https://ieeevr.org/2027/contribute/demos/">Demos</a><a href="https://ieeevr.org/2027/contribute/tutorials/">Tutorials</a><a href="https://researchtheta.com/chi-2027-pittsburgh-deadline-submission-guide/">CHI guide</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Trial · Design</span>
+    <h3>A randomised trial of theory-led VR tasks for children with ADHD</h3>
+    <p>arXiv has posted no new listing since Thursday because of the US holiday, so today's paper is from <i>Frontiers in Virtual Reality</i> (published 26 October). Zheng, Ma, Cao and Si propose a "Future-Oriented Executive Control" framework that ties each VR interaction to a named cognitive mechanism, then test it. Eighty children aged 5 to 12 with ADHD at a hospital in Jinan were randomised to standard executive-function training (12 sessions over two weeks) or the same training plus about 20 minutes of VR after each session. The VR group improved more on parent-rated inhibition, task initiation and planning on two of three questionnaires; the third showed no difference.</p>
+    <p class="why"><b>Why it matters</b> It is a rare VR intervention paper that states its design rationale and runs a trial. But the VR group simply got more time, parents were not blinded, and there was no follow-up, all of which the authors acknowledge. The readable text gave no effect sizes.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1946472/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <p>All three are newly accepted at <i>Frontiers in Virtual Reality</i>. I saw titles only; the article pages would not open.</p>
+    <ul class="short">
+      <li><b>Teaching</b> "Evaluation of virtual reality neuroanatomy resources across three universities", original research, accepted 9 November. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2012734/full">Frontiers</a></li>
+      <li><b>Meta-analysis</b> "Enhancing K-12 STEM Learning with Immersive Virtual Reality", a systematic review and meta-analysis of 2021–2025 studies, accepted 5 November. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1979612/full">Frontiers</a></li>
+      <li><b>Safety</b> "Embodied Multisensory Immersive Experiences: A Perspective Into Emerging Threats and Possible Solutions", accepted 6 November. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1992504/full">Frontiers</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 29 November 2026. It was a quiet day: the Sunday of the US holiday weekend. Road to VR and UploadVR have published nothing new since Friday apart from deals, so the XR section has two follow-ups and a calendar. The marine section has three items, one of them a news report and one a release from early November. arXiv has had no new listing since 26 November, so the research section is a deadline round-up, one journal paper and three titles. Several pages could not be opened today (phys.org, 9to5Google, AR Insider, The Ghost Howls, most institute news pages, arXiv abstract pages and some Frontiers pages), so items rest on a press release or a secondary report; each says what was read. Rumours and second-hand items are labelled as such. Research items are summarised from abstracts, press releases or, where noted, titles; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
