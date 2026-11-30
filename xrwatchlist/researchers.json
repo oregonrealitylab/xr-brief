@@ -1,1557 +1,2079 @@
-[
- {
-  "n": "Mel Slater",
-  "i": "Universitat de Barcelona",
-  "c": "Spain",
-  "f": [
-   "Presence & immersion",
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 213,
-  "x": 29279,
-  "t": "A Framework for Immersive Virtual Environments (FIVE): Speculations on the Role of Presence in Virtual Environments",
-  "g": "5gGSgcUAAAAJ",
-  "o": "A5073802250"
- },
- {
-  "n": "Ronald T. Azuma",
-  "i": "Intel",
-  "c": "United States",
-  "f": [
-   "AR systems & tracking",
-   "Displays & graphics"
-  ],
-  "p": 10,
-  "x": 20109,
-  "t": "A Survey of Augmented Reality",
-  "g": "3-VYNGabp80C",
-  "o": "A5054445163"
- },
- {
-  "n": "Jeremy N. Bailenson",
-  "i": "Stanford University",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Embodiment & avatars",
-   "Learning & training"
-  ],
-  "p": 130,
-  "x": 13418,
-  "t": "Immersive Virtual Environment Technology as a Methodological Tool for Social Psychology",
-  "g": "w_JYUtkAAAAJ",
-  "o": "A5084294553"
- },
- {
-  "n": "Guido Makransky",
-  "i": "University of Copenhagen",
-  "c": "Denmark",
-  "f": [
-   "Learning & training",
-   "Presence & immersion"
-  ],
-  "p": 46,
-  "x": 11669,
-  "t": "The Cognitive Affective Model of Immersive Learning (CAMIL)",
-  "g": "syi-4TwAAAAJ",
-  "o": "A5082800592"
- },
- {
-  "n": "Maria V. Sanchez-Vives",
-  "i": "ICREA / IDIBAPS, Barcelona",
-  "c": "Spain",
-  "f": [
-   "Embodiment & avatars",
-   "Cognitive neuroscience",
-   "Presence & immersion"
-  ],
-  "p": 44,
-  "x": 10620,
-  "t": "Enhancing Our Lives with Immersive Virtual Reality",
-  "g": "XrLVv8UAAAAJ",
-  "o": "A5019304045"
- },
- {
-  "n": "Timothy Jung",
-  "i": "Manchester Metropolitan University",
-  "c": "United Kingdom",
-  "f": [
-   "Marketing, tourism & consumer XR",
-   "Cultural heritage"
-  ],
-  "p": 44,
-  "x": 10064,
-  "t": "Exploring Consumer Behavior in Virtual Reality Tourism Using an Extended Stimulus-Organism-Response Model",
-  "g": "2pDHo4cAAAAJ",
-  "o": "A5088987245"
- },
- {
-  "n": "Steven Feiner",
-  "i": "Columbia University",
-  "c": "United States",
-  "f": [
-   "AR systems & tracking",
-   "3D interaction & input",
-   "Visualization"
-  ],
-  "p": 44,
-  "x": 9651,
-  "t": "Recent advances in augmented reality",
-  "g": "PogsVkYAAAAJ",
-  "o": "A5011020333"
- },
- {
-  "n": "Richard E. Mayer",
-  "i": "University of California, Santa Barbara",
-  "c": "United States",
-  "f": [
-   "Learning & training"
-  ],
-  "p": 30,
-  "x": 9061,
-  "t": "Adding immersive virtual reality to a science lab simulation causes more presence but less learning",
-  "g": "o5doXYoAAAAJ",
-  "o": "A5008608861"
- },
- {
-  "n": "Blair MacIntyre",
-  "i": "Northeastern University",
-  "c": "United States",
-  "f": [
-   "AR systems & tracking",
-   "Games & metaverse",
-   "Learning & training"
-  ],
-  "p": 26,
-  "x": 8738,
-  "t": "Recent advances in augmented reality",
-  "g": "UA3tyKwAAAAJ",
-  "o": "A5070357435"
- },
- {
-  "n": "M. Claudia tom Dieck",
-  "i": "Manchester Metropolitan University",
-  "c": "United Kingdom",
-  "f": [
-   "Marketing, tourism & consumer XR",
-   "Cultural heritage"
-  ],
-  "p": 35,
-  "x": 8486,
-  "t": "Virtual reality, presence, and attitude change: Empirical evidence from tourism",
-  "g": "HMEpMCEAAAAJ",
-  "o": "A5029556769"
- },
- {
-  "n": "Giuseppe Riva",
-  "i": "Università Cattolica del Sacro Cuore",
-  "c": "Italy",
-  "f": [
-   "Presence & immersion",
-   "Health & therapy",
-   "Emotion & wellbeing"
-  ],
-  "p": 240,
-  "x": 8440,
-  "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
-  "g": "8KqSpwMAAAAJ",
-  "o": "A5043804253"
- },
- {
-  "n": "Mark Billinghurst",
-  "i": "University of Auckland",
-  "c": "New Zealand",
-  "f": [
-   "AR systems & tracking",
-   "Collaboration & telepresence",
-   "3D interaction & input"
-  ],
-  "p": 123,
-  "x": 8325,
-  "t": "A Survey of Augmented Reality",
-  "g": "S-J_ItYAAAAJ",
-  "o": "A5021195349"
- },
- {
-  "n": "Mariano Alcañiz",
-  "i": "Universitat Politècnica de València",
-  "c": "Spain",
-  "f": [
-   "Presence & immersion",
-   "Emotion & wellbeing",
-   "Health & therapy"
-  ],
-  "p": 126,
-  "x": 8077,
-  "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
-  "g": "0pUmceMAAAAJ",
-  "o": "A5018207578"
- },
- {
-  "n": "Jim Blascovich",
-  "i": "University of California, Santa Barbara",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Presence & immersion"
-  ],
-  "p": 35,
-  "x": 7177,
-  "t": "Immersive Virtual Environment Technology as a Methodological Tool for Social Psychology",
-  "g": "bjwZXqsAAAAJ",
-  "o": "A5069494411"
- },
- {
-  "n": "Larry F. Hodges",
-  "i": "Clemson University",
-  "c": "United States",
-  "f": [
-   "Health & therapy",
-   "3D interaction & input",
-   "Social VR & virtual humans"
-  ],
-  "p": 53,
-  "x": 6911,
-  "t": "Effectiveness of computer-generated (virtual reality) graded exposure in the treatment of acrophobia",
-  "g": "plbm7ncAAAAJ",
-  "o": "A5090693390"
- },
- {
-  "n": "Philipp A. Rauschnabel",
-  "i": "Universität der Bundeswehr München",
-  "c": "Germany",
-  "f": [
-   "Marketing, tourism & consumer XR",
-   "Games & metaverse"
-  ],
-  "p": 27,
-  "x": 6368,
-  "t": "What is XR? Towards a Framework for Augmented and Virtual Reality",
-  "g": "VxJgJAEAAAAJ",
-  "o": "A5030459068"
- },
- {
-  "n": "Anthony Steed",
-  "i": "University College London",
-  "c": "United Kingdom",
-  "f": [
-   "Presence & immersion",
-   "Collaboration & telepresence",
-   "Embodiment & avatars"
-  ],
-  "p": 74,
-  "x": 6267,
-  "t": "Depth of Presence in Virtual Environments",
-  "g": "mPvFg_8AAAAJ",
-  "o": "A5071447827"
- },
- {
-  "n": "Frank Biocca",
-  "i": "Michigan State University",
-  "c": "United States",
-  "f": [
-   "Presence & immersion",
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 23,
-  "x": 6205,
-  "t": "The Effect of the Agency and Anthropomorphism on Users' Sense of Telepresence, Copresence, and Social Presence in Virtual Environments",
-  "g": "yRkAiZAAAAAJ",
-  "o": "A5020382851"
- },
- {
-  "n": "Albert \"Skip\" Rizzo",
-  "i": "University of Southern California",
-  "c": "United States",
-  "f": [
-   "Health & therapy",
-   "Social VR & virtual humans"
-  ],
-  "p": 83,
-  "x": 5977,
-  "t": "The application of virtual reality technology in rehabilitation",
-  "g": "cTZ7Bg8AAAAJ",
-  "o": "A5108357279"
- },
- {
-  "n": "Doug A. Bowman",
-  "i": "Virginia Tech",
-  "c": "United States",
-  "f": [
-   "3D interaction & input",
-   "Presence & immersion",
-   "Learning & training"
-  ],
-  "p": 70,
-  "x": 5899,
-  "t": "Virtual Reality: How Much Immersion Is Enough?",
-  "g": "KXCqonwAAAAJ",
-  "o": "A5069853790"
- },
- {
-  "n": "Andrea Gaggioli",
-  "i": "Università Cattolica del Sacro Cuore",
-  "c": "Italy",
-  "f": [
-   "Emotion & wellbeing",
-   "Presence & immersion",
-   "Health & therapy"
-  ],
-  "p": 76,
-  "x": 5767,
-  "t": "Affective Interactions Using Virtual Reality: The Link between Presence and Emotions",
-  "g": "Wr_ptHkAAAAJ",
-  "o": "A5071914909"
- },
- {
-  "n": "Dieter Schmalstieg",
-  "i": "University of Stuttgart",
-  "c": "Germany",
-  "f": [
-   "AR systems & tracking",
-   "Visualization",
-   "Collaboration & telepresence"
-  ],
-  "p": 93,
-  "x": 4181,
-  "t": "Mathematics and geometry education with collaborative augmented reality",
-  "g": "xXu8K6IAAAAJ",
-  "o": "A5048047909"
- },
- {
-  "n": "Pietro Cipresso",
-  "i": "University of Turin",
-  "c": "Italy",
-  "f": [
-   "Emotion & wellbeing",
-   "Health & therapy",
-   "Presence & immersion"
-  ],
-  "p": 43,
-  "x": 4151,
-  "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
-  "g": "KlMURZIAAAAJ",
-  "o": "A5001227155"
- },
- {
-  "n": "Stéphane Bouchard",
-  "i": "Université du Québec en Outaouais",
-  "c": "Canada",
-  "f": [
-   "Health & therapy",
-   "Presence & immersion"
-  ],
-  "p": 96,
-  "x": 4016,
-  "t": "Virtual reality compared with in vivo exposure in the treatment of social anxiety disorder",
-  "g": "Ec6t6n0AAAAJ",
-  "o": "A5005886235"
- },
- {
-  "n": "Konstantina Kilteni",
-  "i": "Radboud University Nijmegen",
-  "c": "Netherlands",
-  "f": [
-   "Embodiment & avatars",
-   "Cognitive neuroscience"
-  ],
-  "p": 7,
-  "x": 3991,
-  "t": "The Sense of Embodiment in Virtual Reality",
-  "g": "EqOJ2UYAAAAJ",
-  "o": "A5007216905"
- },
- {
-  "n": "Olaf Blanke",
-  "i": "École Polytechnique Fédérale de Lausanne",
-  "c": "Switzerland",
-  "f": [
-   "Embodiment & avatars",
-   "Cognitive neuroscience"
-  ],
-  "p": 43,
-  "x": 3664,
-  "t": "First Person Experience of Body Transfer in Virtual Reality",
-  "g": "Wgqbs30AAAAJ",
-  "o": "A5087845806"
- },
- {
-  "n": "Gun A. Lee",
-  "i": "University of South Australia",
-  "c": "Australia",
-  "f": [
-   "Collaboration & telepresence",
-   "AR systems & tracking",
-   "3D interaction & input"
-  ],
-  "p": 37,
-  "x": 3512,
-  "t": "A Survey of Augmented Reality",
-  "g": "OF-YumwAAAAJ",
-  "o": "A5020160332"
- },
- {
-  "n": "Fabrizia Mantovani",
-  "i": "University of Milano-Bicocca",
-  "c": "Italy",
-  "f": [
-   "Presence & immersion",
-   "Health & therapy",
-   "Learning & training"
-  ],
-  "p": 24,
-  "x": 3414,
-  "t": "Affective Interactions Using Virtual Reality: The Link between Presence and Emotions",
-  "g": "Hr22QMEAAAAJ",
-  "o": "A5102905533"
- },
- {
-  "n": "Luca Chittaro",
-  "i": "University of Udine",
-  "c": "Italy",
-  "f": [
-   "Learning & training",
-   "Presence & immersion",
-   "3D interaction & input"
-  ],
-  "p": 40,
-  "x": 3246,
-  "t": "Effects of Different Types of Virtual Reality Display on Presence and Learning in a Safety Training Scenario",
-  "g": "arLCDBkAAAAJ",
-  "o": "A5039334766"
- },
- {
-  "n": "Anatole Lécuyer",
-  "i": "Inria Rennes",
-  "c": "France",
-  "f": [
-   "Haptics & multisensory",
-   "Embodiment & avatars",
-   "3D interaction & input"
-  ],
-  "p": 52,
-  "x": 3168,
-  "t": "OpenViBE: An Open-Source Software Platform to Design, Test, and Use Brain–Computer Interfaces in Real and Virtual Environments",
-  "g": "x5rdD4IAAAAJ",
-  "o": "A5090150936"
- },
- {
-  "n": "Ryan P. McMahan",
-  "i": "Virginia Tech",
-  "c": "United States",
-  "f": [
-   "3D interaction & input",
-   "Presence & immersion",
-   "Learning & training"
-  ],
-  "p": 21,
-  "x": 3122,
-  "t": "Virtual Reality: How Much Immersion Is Enough?",
-  "g": "inGtCcMAAAAJ",
-  "o": "A5079813153"
- },
- {
-  "n": "Heinrich H. Bülthoff",
-  "i": "Max Planck Institute for Biological Cybernetics",
-  "c": "Germany",
-  "f": [
-   "Perception & cybersickness",
-   "Embodiment & avatars",
-   "Cognitive neuroscience"
-  ],
-  "p": 57,
-  "x": 3070,
-  "t": "Render me real? Investigating the effect of render style on the perception of animated virtual humans",
-  "g": "34eszXwAAAAJ",
-  "o": "A5000138876"
- },
- {
-  "n": "Steve Benford",
-  "i": "University of Nottingham",
-  "c": "United Kingdom",
-  "f": [
-   "Collaboration & telepresence",
-   "Games & metaverse",
-   "Social VR & virtual humans"
-  ],
-  "p": 49,
-  "x": 3060,
-  "t": "MASSIVE: a collaborative virtual environment for teleconferencing",
-  "g": "80XCmMgAAAAJ",
-  "o": "A5086725824"
- },
- {
-  "n": "Thomas D. Parsons",
-  "i": "Arizona State University",
-  "c": "United States",
-  "f": [
-   "Health & therapy",
-   "Cognitive neuroscience"
-  ],
-  "p": 59,
-  "x": 3039,
-  "t": "Sex differences in mental rotation and spatial rotation in a virtual environment",
-  "g": "pG-NfsYAAAAJ",
-  "o": "A5011947087"
- },
- {
-  "n": "Nassir Navab",
-  "i": "Technical University of Munich",
-  "c": "Germany",
-  "f": [
-   "AR systems & tracking",
-   "Health & therapy",
-   "Displays & graphics"
-  ],
-  "p": 73,
-  "x": 3026,
-  "t": "Advanced Medical Displays: A Literature Review of Augmented Reality",
-  "g": "kzoVUPYAAAAJ",
-  "o": "A5046896448"
- },
- {
-  "n": "Marc Erich Latoschik",
-  "i": "University of Würzburg",
-  "c": "Germany",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans",
-   "Presence & immersion"
-  ],
-  "p": 64,
-  "x": 2995,
-  "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
-  "g": "AbyxansAAAAJ",
-  "o": "A5069021763"
- },
- {
-  "n": "Bruce H. Thomas",
-  "i": "University of South Australia",
-  "c": "Australia",
-  "f": [
-   "AR systems & tracking",
-   "Visualization",
-   "Games & metaverse"
-  ],
-  "p": 44,
-  "x": 2942,
-  "t": "ARQuake: the outdoor augmented reality gaming system",
-  "g": "1qChpEwAAAAJ",
-  "o": "A5070284079"
- },
- {
-  "n": "Fotis Liarokapis",
-  "i": "CYENS Centre of Excellence",
-  "c": "Cyprus",
-  "f": [
-   "Cultural heritage",
-   "Learning & training",
-   "Presence & immersion"
-  ],
-  "p": 56,
-  "x": 2886,
-  "t": "Virtual museums, a survey and some issues for consideration",
-  "g": "snY7XXkAAAAJ",
-  "o": "A5015928985"
- },
- {
-  "n": "Domna Banakou",
-  "i": "New York University Abu Dhabi",
-  "c": "United Arab Emirates",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 27,
-  "x": 2855,
-  "t": "Illusory ownership of a virtual child body causes overestimation of object sizes and implicit attitude changes",
-  "g": "svvHLiYAAAAJ",
-  "o": "A5082990701"
- },
- {
-  "n": "Mina C. Johnson-Glenberg",
-  "i": "Arizona State University",
-  "c": "United States",
-  "f": [
-   "Learning & training",
-   "Embodiment & avatars"
-  ],
-  "p": 15,
-  "x": 2837,
-  "t": "Emboldened by Embodiment: Six Precepts for Research on Embodied Learning and Mixed Reality",
-  "g": "_wO9SC4AAAAJ",
-  "o": "A5062435962"
- },
- {
-  "n": "Hirokazu Kato",
-  "i": "Nara Institute of Science and Technology",
-  "c": "Japan",
-  "f": [
-   "AR systems & tracking",
-   "Collaboration & telepresence",
-   "Learning & training"
-  ],
-  "p": 46,
-  "x": 2817,
-  "t": "Collaborative augmented reality",
-  "g": "zlyaC60AAAAJ",
-  "o": "A5086350450"
- },
- {
-  "n": "Nadia Magnenat-Thalmann",
-  "i": "University of Geneva",
-  "c": "Switzerland",
-  "f": [
-   "Social VR & virtual humans",
-   "Displays & graphics",
-   "Cultural heritage"
-  ],
-  "p": 116,
-  "x": 2797,
-  "t": "A survey of mobile and wireless technologies for augmented reality systems",
-  "g": "zSucrdMAAAAJ",
-  "o": "A5015798012"
- },
- {
-  "n": "Holger Regenbrecht",
-  "i": "University of Otago",
-  "c": "New Zealand",
-  "f": [
-   "Presence & immersion",
-   "AR systems & tracking",
-   "Collaboration & telepresence"
-  ],
-  "p": 34,
-  "x": 2736,
-  "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
-  "g": "RyTlTtoAAAAJ",
-  "o": "A5075245856"
- },
- {
-  "n": "Nick Yee",
-  "i": "Quantic Foundry",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Embodiment & avatars",
-   "Games & metaverse"
-  ],
-  "p": 9,
-  "x": 2669,
-  "t": "The Unbearable Likeness of Being Digital: The Persistence of Nonverbal Social Norms in Online Virtual Environments",
-  "g": "u3aDTAYAAAAJ",
-  "o": "A5078448852"
- },
- {
-  "n": "Tobias Höllerer",
-  "i": "University of California, Santa Barbara",
-  "c": "United States",
-  "f": [
-   "AR systems & tracking",
-   "3D interaction & input",
-   "Visualization"
-  ],
-  "p": 35,
-  "x": 2609,
-  "t": "A touring machine: Prototyping 3D mobile augmented reality systems for exploring the urban environment",
-  "g": "008lr2cAAAAJ",
-  "o": "A5028885566"
- },
- {
-  "n": "Joseph L. Gabbard",
-  "i": "Virginia Tech",
-  "c": "United States",
-  "f": [
-   "Perception & cybersickness",
-   "AR systems & tracking",
-   "3D interaction & input"
-  ],
-  "p": 43,
-  "x": 2601,
-  "t": "A Survey of Usability Evaluation in Virtual Environments: Classification and Comparison of Methods",
-  "g": "FOEC4ocAAAAJ",
-  "o": "A5008584137"
- },
- {
-  "n": "Jesse Fox",
-  "i": "The Ohio State University",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 15,
-  "x": 2576,
-  "t": "Virtual Self-Modeling: The Effects of Vicarious Reinforcement and Identification on Exercise Behaviors",
-  "g": "OKjB3QgAAAAJ",
-  "o": "A5023578906"
- },
- {
-  "n": "Doron Friedman",
-  "i": "Reichman University",
-  "c": "Israel",
-  "f": [
-   "Social VR & virtual humans",
-   "Embodiment & avatars",
-   "Presence & immersion"
-  ],
-  "p": 37,
-  "x": 2523,
-  "t": "Immersive Journalism: Immersive Virtual Reality for the First-Person Experience of News",
-  "g": "a-DKoqUAAAAJ",
-  "o": "A5049267104"
- },
- {
-  "n": "Alice Chirico",
-  "i": "Università Cattolica del Sacro Cuore",
-  "c": "Italy",
-  "f": [
-   "Emotion & wellbeing",
-   "Presence & immersion"
-  ],
-  "p": 31,
-  "x": 2503,
-  "t": "Effectiveness of Immersive Videos in Inducing Awe: An Experimental Study",
-  "g": "5eK5bgYAAAAJ",
-  "o": "A5073675088"
- },
- {
-  "n": "Sun Joo (Grace) Ahn",
-  "i": "University of Georgia",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans",
-   "Health & therapy"
-  ],
-  "p": 38,
-  "x": 2478,
-  "t": "Experiencing Nature: Embodying Animals in Immersive Virtual Environments Increases Inclusion of Nature in Self and Involvement With Nature",
-  "g": "A7xzcncAAAAJ",
-  "o": "A5007172408"
- },
- {
-  "n": "Mary C. Whitton",
-  "i": "University of North Carolina at Chapel Hill",
-  "c": "United States",
-  "f": [
-   "Presence & immersion",
-   "Locomotion",
-   "Haptics & multisensory"
-  ],
-  "p": 19,
-  "x": 2456,
-  "t": "Revisiting Milgram and Kishino's Reality-Virtuality Continuum",
-  "g": "0oYt_RMAAAAJ",
-  "o": "A5053155534"
- },
- {
-  "n": "Benjamin Lok",
-  "i": "University of Florida",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Learning & training",
-   "Health & therapy"
-  ],
-  "p": 106,
-  "x": 2308,
-  "t": "The use of virtual patients to teach medical students history taking and communication skills",
-  "g": "QclQnxIAAAAJ",
-  "o": "A5003177202"
- },
- {
-  "n": "Ferran Argelaguet",
-  "i": "Inria Rennes",
-  "c": "France",
-  "f": [
-   "3D interaction & input",
-   "Embodiment & avatars",
-   "Perception & cybersickness"
-  ],
-  "p": 25,
-  "x": 2154,
-  "t": "A survey of 3D object selection techniques for virtual environments",
-  "g": "h8NkiJcAAAAJ",
-  "o": "A5057100275"
- },
- {
-  "n": "Gerard Jounghyun Kim",
-  "i": "Korea University",
-  "c": "South Korea",
-  "f": [
-   "3D interaction & input",
-   "Presence & immersion",
-   "Learning & training"
-  ],
-  "p": 47,
-  "x": 2102,
-  "t": "A SWOT Analysis of the Field of Virtual Reality Rehabilitation and Therapy",
-  "g": "7UCco8IAAAAJ",
-  "o": "A5022834069"
- },
- {
-  "n": "Adrian David Cheok",
-  "i": "Anhui Jianzhu University",
-  "c": "China",
-  "f": [
-   "Games & metaverse",
-   "Haptics & multisensory",
-   "Learning & training"
-  ],
-  "p": 37,
-  "x": 2050,
-  "t": "Virtual reality and mixed reality for virtual learning environments",
-  "g": "mP3TUx4AAAAJ",
-  "o": "A5013649214"
- },
- {
-  "n": "Frank Steinicke",
-  "i": "Universität Hamburg",
-  "c": "Germany",
-  "f": [
-   "Locomotion",
-   "Perception & cybersickness",
-   "3D interaction & input"
-  ],
-  "p": 66,
-  "x": 2034,
-  "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
-  "g": "bmRsMpUAAAAJ",
-  "o": "A5056266983"
- },
- {
-  "n": "Xueni (Sylvia) Pan",
-  "i": "Goldsmiths, University of London",
-  "c": "United Kingdom",
-  "f": [
-   "Social VR & virtual humans",
-   "Presence & immersion",
-   "Learning & training"
-  ],
-  "p": 25,
-  "x": 2034,
-  "t": "Why and how to use virtual reality to study human social interaction: The challenges of exploring a new research landscape",
-  "g": "2G7W4QUAAAAJ",
-  "o": "A5049232311"
- },
- {
-  "n": "Tobias Langlotz",
-  "i": "Aarhus University",
-  "c": "Denmark",
-  "f": [
-   "AR systems & tracking",
-   "Displays & graphics",
-   "3D interaction & input"
-  ],
-  "p": 23,
-  "x": 1984,
-  "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
-  "g": "2KnwGqUAAAAJ",
-  "o": "A5090400484"
- },
- {
-  "n": "Hai-Ning Liang",
-  "i": "Hong Kong University of Science and Technology (Guangzhou)",
-  "c": "China",
-  "f": [
-   "3D interaction & input",
-   "Games & metaverse",
-   "Perception & cybersickness"
-  ],
-  "p": 69,
-  "x": 1922,
-  "t": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality",
-  "g": "UJPH5ioAAAAJ",
-  "o": "A5031886887"
- },
- {
-  "n": "Daniel Roth",
-  "i": "Technical University of Munich",
-  "c": "Germany",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 19,
-  "x": 1813,
-  "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
-  "g": "YonEz-cAAAAJ",
-  "o": "A5028687545"
- },
- {
-  "n": "Ruggiero Lovreglio",
-  "i": "Massey University",
-  "c": "New Zealand",
-  "f": [
-   "Learning & training"
-  ],
-  "p": 25,
-  "x": 1796,
-  "t": "Prototyping virtual reality serious games for building earthquake preparedness: The Auckland City Hospital case study",
-  "g": "03rvMKoAAAAJ",
-  "o": "A5065203284"
- },
- {
-  "n": "Henry Fuchs",
-  "i": "University of North Carolina at Chapel Hill",
-  "c": "United States",
-  "f": [
-   "Displays & graphics",
-   "AR systems & tracking",
-   "Collaboration & telepresence"
-  ],
-  "p": 28,
-  "x": 1752,
-  "t": "Merging virtual objects with the real world: seeing ultrasound imagery within the patient",
-  "g": "guhwcP8AAAAJ",
-  "o": "A5014889758"
- },
- {
-  "n": "Rabindra Ratan",
-  "i": "Michigan State University",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "Games & metaverse",
-   "Learning & training"
-  ],
-  "p": 23,
-  "x": 1720,
-  "t": "Augmented Versus Virtual Reality in Education: An Exploratory Study Examining Science Knowledge Retention",
-  "g": "jE9vLG0AAAAJ",
-  "o": "A5031709228"
- },
- {
-  "n": "Thomas W. Schubert",
-  "i": "University of Oslo",
-  "c": "Norway",
-  "f": [
-   "Presence & immersion"
-  ],
-  "p": 6,
-  "x": 1702,
-  "t": "The sense of presence in virtual environments: A three-component scale measuring spatial presence, involvement, and realness",
-  "g": "7KRAhcQAAAAJ",
-  "o": "A5030914393"
- },
- {
-  "n": "J. Edward Swan II",
-  "i": "Mississippi State University",
-  "c": "United States",
-  "f": [
-   "Perception & cybersickness",
-   "AR systems & tracking"
-  ],
-  "p": 21,
-  "x": 1670,
-  "t": "User-centered design and evaluation of virtual environments",
-  "g": "nEkOy0sAAAAJ",
-  "o": "A5050639579"
- },
- {
-  "n": "Stephen Palmisano",
-  "i": "University of Wollongong",
-  "c": "Australia",
-  "f": [
-   "Perception & cybersickness",
-   "Presence & immersion"
-  ],
-  "p": 30,
-  "x": 1568,
-  "t": "Effects of steering locomotion and teleporting on cybersickness and presence in HMD-based virtual reality",
-  "g": "5A517ooAAAAJ",
-  "o": "A5031997741"
- },
- {
-  "n": "Alexander Klippel",
-  "i": "Wageningen University & Research",
-  "c": "Netherlands",
-  "f": [
-   "Learning & training",
-   "Visualization",
-   "Presence & immersion"
-  ],
-  "p": 34,
-  "x": 1529,
-  "t": "Immersive Virtual Reality as an Effective Tool for Second Language Vocabulary Learning",
-  "g": "nWA-fzcAAAAJ",
-  "o": "A5020947068"
- },
- {
-  "n": "Maximino Bessa",
-  "i": "University of Trás-os-Montes and Alto Douro",
-  "c": "Portugal",
-  "f": [
-   "Presence & immersion",
-   "Haptics & multisensory",
-   "Perception & cybersickness"
-  ],
-  "p": 43,
-  "x": 1526,
-  "t": "A multisensory virtual experience model for thematic tourism: A Port wine tourism application proposal",
-  "g": "xTEtRzkAAAAJ",
-  "o": "A5077507793"
- },
- {
-  "n": "Betty J. Mohler",
-  "i": "Amazon (Germany)",
-  "c": "Germany",
-  "f": [
-   "Perception & cybersickness",
-   "Embodiment & avatars"
-  ],
-  "p": 48,
-  "x": 1514,
-  "t": "The Effect of Viewing a Self-Avatar on Distance Judgments in an HMD-Based Virtual Environment",
-  "g": "fjAWIaAAAAAJ",
-  "o": "A5110605258"
- },
- {
-  "n": "Mario Botsch",
-  "i": "TU Dortmund University",
-  "c": "Germany",
-  "f": [
-   "Embodiment & avatars",
-   "Displays & graphics"
-  ],
-  "p": 32,
-  "x": 1501,
-  "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
-  "g": "VSiwBoYAAAAJ",
-  "o": "A5033450578"
- },
- {
-  "n": "Mar Gonzalez-Franco",
-  "i": "Google",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "3D interaction & input",
-   "Haptics & multisensory"
-  ],
-  "p": 17,
-  "x": 1495,
-  "t": "Avatar Embodiment. A Standardized Questionnaire",
-  "g": "fqhP7dcAAAAJ",
-  "o": "A5023820234"
- },
- {
-  "n": "Simon Richir",
-  "i": "Arts et Métiers",
-  "c": "France",
-  "f": [
-   "Presence & immersion",
-   "Embodiment & avatars"
-  ],
-  "p": 38,
-  "x": 1483,
-  "t": "First- and Third-Person Perspectives in Immersive Virtual Environments: Presence and Performance Analysis of Embodied Users",
-  "g": "fwLy2skAAAAJ",
-  "o": "A5011324963"
- },
- {
-  "n": "Per Ola Kristensson",
-  "i": "University of Cambridge",
-  "c": "United Kingdom",
-  "f": [
-   "3D interaction & input",
-   "Accessibility",
-   "Visualization"
-  ],
-  "p": 34,
-  "x": 1477,
-  "t": "Inclusive Immersion: a review of efforts to improve accessibility in virtual reality, augmented reality and the metaverse",
-  "g": "mH69Wm4AAAAJ",
-  "o": "A5042452579"
- },
- {
-  "n": "Charles E. Hughes",
-  "i": "University of Central Florida",
-  "c": "United States",
-  "f": [
-   "Learning & training",
-   "Social VR & virtual humans"
-  ],
-  "p": 33,
-  "x": 1472,
-  "t": "Mixed reality in education, entertainment, and training",
-  "g": "pbb9CG4AAAAJ",
-  "o": "A5050861892"
- },
- {
-  "n": "Wijnand IJsselsteijn",
-  "i": "Eindhoven University of Technology",
-  "c": "Netherlands",
-  "f": [
-   "Presence & immersion",
-   "Embodiment & avatars"
-  ],
-  "p": 13,
-  "x": 1446,
-  "t": "What's wrong with virtual trees? Restoring from stress in a mediated environment",
-  "g": "0JNTD4cAAAAJ",
-  "o": "A5006886273"
- },
- {
-  "n": "Gerhard Reitmayr",
-  "i": "Qualcomm",
-  "c": "United States",
-  "f": [
-   "AR systems & tracking"
-  ],
-  "p": 17,
-  "x": 1394,
-  "t": "Real-Time Detection and Tracking for Augmented Reality on Mobile Phones",
-  "g": "IVFjU50AAAAJ",
-  "o": "A5028328207"
- },
- {
-  "n": "Sabarish V. Babu",
-  "i": "Clemson University",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Locomotion",
-   "Perception & cybersickness"
-  ],
-  "p": 44,
-  "x": 1389,
-  "t": "Comparison of path visualizations and cognitive measures relative to travel technique in a virtual environment",
-  "g": "72RvQTgAAAAJ",
-  "o": "A5048214533"
- },
- {
-  "n": "Fabrizio Lamberti",
-  "i": "Politecnico di Torino",
-  "c": "Italy",
-  "f": [
-   "Learning & training",
-   "3D interaction & input",
-   "AR systems & tracking"
-  ],
-  "p": 45,
-  "x": 1374,
-  "t": "Building Trust in Autonomous Vehicles: Role of Virtual Reality Driving Simulators in HMI Design",
-  "g": "w-x8r1QAAAAJ",
-  "o": "A5007824853"
- },
- {
-  "n": "George Papagiannakis",
-  "i": "University of Crete / FORTH",
-  "c": "Greece",
-  "f": [
-   "Displays & graphics",
-   "Cultural heritage",
-   "Learning & training"
-  ],
-  "p": 29,
-  "x": 1322,
-  "t": "A survey of mobile and wireless technologies for augmented reality systems",
-  "g": "rUfyI3MAAAAJ",
-  "o": "A5049722294"
- },
- {
-  "n": "Kyle Johnsen",
-  "i": "University of Georgia",
-  "c": "United States",
-  "f": [
-   "Social VR & virtual humans",
-   "Learning & training"
-  ],
-  "p": 34,
-  "x": 1293,
-  "t": "The use of virtual patients to teach medical students history taking and communication skills",
-  "g": "tUaCR10AAAAJ",
-  "o": "A5026499095"
- },
- {
-  "n": "Christian Sandor",
-  "i": "Université Paris-Saclay / CNRS",
-  "c": "France",
-  "f": [
-   "AR systems & tracking",
-   "3D interaction & input",
-   "Learning & training"
-  ],
-  "p": 27,
-  "x": 1232,
-  "t": "Augmented reality as multimedia: the case for situated vocabulary learning",
-  "g": "88vBLhsAAAAJ",
-  "o": "A5031058918"
- },
- {
-  "n": "Stefanie Zollmann",
-  "i": "Aarhus University",
-  "c": "Denmark",
-  "f": [
-   "AR systems & tracking",
-   "Visualization"
-  ],
-  "p": 12,
-  "x": 1225,
-  "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
-  "g": "1RVYZVMAAAAJ",
-  "o": "A5047556150"
- },
- {
-  "n": "Andrea Stevenson Won",
-  "i": "Cornell University",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans",
-   "Learning & training"
-  ],
-  "p": 36,
-  "x": 1192,
-  "t": "Homuncular Flexibility in Virtual Reality",
-  "g": "3lliiesAAAAJ",
-  "o": "A5084061899"
- },
- {
-  "n": "Tabitha C. Peck",
-  "i": "Davidson College",
-  "c": "United States",
-  "f": [
-   "Embodiment & avatars",
-   "Locomotion"
-  ],
-  "p": 12,
-  "x": 1143,
-  "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
-  "g": "0SuFupQAAAAJ",
-  "o": "A5090060844"
- },
- {
-  "n": "Richard Skarbez",
-  "i": "La Trobe University",
-  "c": "Australia",
-  "f": [
-   "Presence & immersion",
-   "Visualization"
-  ],
-  "p": 13,
-  "x": 980,
-  "t": "Revisiting Milgram and Kishino's Reality-Virtuality Continuum",
-  "g": "u5OvLekAAAAJ",
-  "o": "A5067445633"
- },
- {
-  "n": "Tilo Hartmann",
-  "i": "Vrije Universiteit Amsterdam",
-  "c": "Netherlands",
-  "f": [
-   "Presence & immersion",
-   "Social VR & virtual humans",
-   "Games & metaverse"
-  ],
-  "p": 11,
-  "x": 908,
-  "t": "Psychological benefits of using social virtual reality platforms during the covid-19 pandemic: The role of social and spatial presence",
-  "g": "tSnM30gAAAAJ",
-  "o": "A5036866790"
- },
- {
-  "n": "Bigna Lenggenhager",
-  "i": "University of Konstanz",
-  "c": "Germany",
-  "f": [
-   "Embodiment & avatars",
-   "Cognitive neuroscience"
-  ],
-  "p": 30,
-  "x": 878,
-  "t": "Seeing and identifying with a virtual body decreases pain perception",
-  "g": "pgLjsPEAAAAJ",
-  "o": "A5055476058"
- },
- {
-  "n": "Ronan Boulic",
-  "i": "École Polytechnique Fédérale de Lausanne",
-  "c": "Switzerland",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans",
-   "Displays & graphics"
-  ],
-  "p": 25,
-  "x": 869,
-  "t": "Characterizing first and third person viewpoints and their alternation for embodied interaction in virtual reality",
-  "g": "krc1CacAAAAJ",
-  "o": "A5054047316"
- },
- {
-  "n": "Robert W. Lindeman",
-  "i": "University of Canterbury",
-  "c": "New Zealand",
-  "f": [
-   "Haptics & multisensory",
-   "3D interaction & input",
-   "Games & metaverse"
-  ],
-  "p": 32,
-  "x": 852,
-  "t": "Wearable vibrotactile systems for virtual contact and information display",
-  "g": "50jH5EUAAAAJ",
-  "o": "A5010587031"
- },
- {
-  "n": "Woontack Woo",
-  "i": "Korea Advanced Institute of Science and Technology",
-  "c": "South Korea",
-  "f": [
-   "AR systems & tracking",
-   "Cultural heritage",
-   "3D interaction & input"
-  ],
-  "p": 50,
-  "x": 848,
-  "t": "A usability study of multimodal input in an augmented reality environment",
-  "g": "s3Z4Q1oAAAAJ",
-  "o": "A5023177829"
- },
- {
-  "n": "Regina Kaplan-Rakowski",
-  "i": "University of North Texas",
-  "c": "United States",
-  "f": [
-   "Learning & training"
-  ],
-  "p": 20,
-  "x": 839,
-  "t": "The impact of high-immersion virtual reality on foreign language anxiety",
-  "g": "pNzIi8IAAAAJ",
-  "o": "A5070423757"
- },
- {
-  "n": "Bobby Bodenheimer",
-  "i": "Vanderbilt University",
-  "c": "United States",
-  "f": [
-   "Perception & cybersickness",
-   "Locomotion"
-  ],
-  "p": 23,
-  "x": 805,
-  "t": "A Comparison of Distance Estimation in HMD-Based Virtual Environments with Different HMD-Based Conditions",
-  "g": "hI4XguUAAAAJ",
-  "o": "A5018177297"
- },
- {
-  "n": "Steven M. LaValle",
-  "i": "University of Oulu",
-  "c": "Finland",
-  "f": [
-   "Perception & cybersickness",
-   "Collaboration & telepresence"
-  ],
-  "p": 9,
-  "x": 731,
-  "t": "Can Simulated Nature Support Mental Health? Comparing Short, Single-Doses of 360-Degree Nature Videos in Virtual Reality",
-  "g": "72e5VYEAAAAJ",
-  "o": "A5065104734"
- },
- {
-  "n": "Ludovic Hoyet",
-  "i": "Inria Rennes",
-  "c": "France",
-  "f": [
-   "Embodiment & avatars",
-   "Social VR & virtual humans"
-  ],
-  "p": 17,
-  "x": 688,
-  "t": "Avatar and Sense of Embodiment: Studying the Relative Preference Between Appearance, Control and Point of View",
-  "g": "KvBk07AAAAAJ",
-  "o": "A5032618673"
- },
- {
-  "n": "Victoria Interrante",
-  "i": "University of Minnesota",
-  "c": "United States",
-  "f": [
-   "Perception & cybersickness",
-   "Locomotion",
-   "Embodiment & avatars"
-  ],
-  "p": 31,
-  "x": 676,
-  "t": "The Influence of Avatar Representation on Interpersonal Communication in Virtual Social Environments",
-  "g": "vQQOZVgAAAAJ",
-  "o": "A5086764360"
- },
- {
-  "n": "Geoffrey Gorisse",
-  "i": "Arts et Métiers",
-  "c": "France",
-  "f": [
-   "Embodiment & avatars",
-   "Presence & immersion"
-  ],
-  "p": 12,
-  "x": 669,
-  "t": "First- and Third-Person Perspectives in Immersive Virtual Environments: Presence and Performance Analysis of Embodied Users",
-  "g": "UVfLH64AAAAJ",
-  "o": "A5063365669"
- },
- {
-  "n": "Kiyoshi Kiyokawa",
-  "i": "Nara Institute of Science and Technology",
-  "c": "Japan",
-  "f": [
-   "Displays & graphics",
-   "AR systems & tracking",
-   "Collaboration & telepresence"
-  ],
-  "p": 36,
-  "x": 625,
-  "t": "Collaboration in Augmented Reality",
-  "g": "Za5kSocAAAAJ",
-  "o": "A5022749721"
- },
- {
-  "n": "Carolin Wienrich",
-  "i": "University of Würzburg",
-  "c": "Germany",
-  "f": [
-   "Embodiment & avatars",
-   "Presence & immersion"
-  ],
-  "p": 26,
-  "x": 591,
-  "t": "Behavioral Framework of Immersive Technologies (BehaveFIT)",
-  "g": "3O8K2pIAAAAJ",
-  "o": "A5011213220"
- },
- {
-  "n": "Eyal Ofek",
-  "i": "University of Birmingham",
-  "c": "United Kingdom",
-  "f": [
-   "3D interaction & input",
-   "Haptics & multisensory"
-  ],
-  "p": 11,
-  "x": 582,
-  "t": "The Office of the Future: Virtual, Portable, and Global",
-  "g": "UvirJPEAAAAJ",
-  "o": "A5075016938"
- },
- {
-  "n": "Gudrun Klinker",
-  "i": "Technical University of Munich",
-  "c": "Germany",
-  "f": [
-   "AR systems & tracking",
-   "3D interaction & input"
-  ],
-  "p": 25,
-  "x": 552,
-  "t": "Evaluation of an Augmented Reality Supported Picking System Under Practical Conditions",
-  "g": "NJreCkoAAAAJ",
-  "o": "A5018034703"
- },
- {
-  "n": "Laura Aymerich-Franch",
-  "i": "Universitat Pompeu Fabra",
-  "c": "Spain",
-  "f": [
-   "Embodiment & avatars",
-   "Presence & immersion",
-   "Social VR & virtual humans"
-  ],
-  "p": 14,
-  "x": 505,
-  "t": "The Relationship between Virtual Self Similarity and Social Anxiety",
-  "g": "0YcwQh8AAAAJ",
-  "o": "A5025757957"
- },
- {
-  "n": "Michiteru Kitazaki",
-  "i": "Toyohashi University of Technology",
-  "c": "Japan",
-  "f": [
-   "Embodiment & avatars",
-   "Perception & cybersickness",
-   "Locomotion"
-  ],
-  "p": 34,
-  "x": 504,
-  "t": "Illusory body ownership of an invisible body interpolated between virtual hands and feet via visual-motor synchronicity",
-  "g": "t8hgTMoAAAAJ",
-  "o": "A5057009043"
- },
- {
-  "n": "Evan Suma Rosenberg",
-  "i": "University of Minnesota",
-  "c": "United States",
-  "f": [
-   "Locomotion",
-   "Perception & cybersickness"
-  ],
-  "p": 8,
-  "x": 472,
-  "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
-  "g": "Hg0rPkAAAAAJ",
-  "o": "A5063130930"
- },
- {
-  "n": "Takuji Narumi",
-  "i": "The University of Tokyo",
-  "c": "Japan",
-  "f": [
-   "Embodiment & avatars",
-   "Haptics & multisensory",
-   "Perception & cybersickness"
-  ],
-  "p": 24,
-  "x": 400,
-  "t": "Virtual Co-Embodiment: Evaluation of the Sense of Agency While Sharing the Control of a Virtual Body Among Two Individuals",
-  "g": "yXOFssEAAAAJ",
-  "o": "A5083186761"
- },
- {
-  "n": "Masahiko Inami",
-  "i": "The University of Tokyo",
-  "c": "Japan",
-  "f": [
-   "Embodiment & avatars",
-   "Haptics & multisensory"
-  ],
-  "p": 16,
-  "x": 374,
-  "t": "Illusory body ownership of an invisible body interpolated between virtual hands and feet via visual-motor synchronicity",
-  "g": "5YgNqfYAAAAJ",
-  "o": "A5001678024"
- },
- {
-  "n": "David Lindlbauer",
-  "i": "Carnegie Mellon University",
-  "c": "United States",
-  "f": [
-   "3D interaction & input",
-   "AR systems & tracking"
-  ],
-  "p": 7,
-  "x": 237,
-  "t": "A Survey on Remote Assistance and Training in Mixed Reality Environments",
-  "g": "DBkNLiwAAAAJ",
-  "o": "A5058551017"
- },
- {
-  "n": "Eduardo Velloso",
-  "i": "The University of Sydney",
-  "c": "Australia",
-  "f": [
-   "3D interaction & input"
-  ],
-  "p": 10,
-  "x": 205,
-  "t": "Fully-Occluded Target Selection in Virtual Reality",
-  "g": "yHHlOiQAAAAJ",
-  "o": "A5087672786"
- }
-]
+{
+ "main": [
+  {
+   "n": "Mel Slater",
+   "i": "Universitat de Barcelona",
+   "c": "Spain",
+   "f": [
+    "Presence & immersion",
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 213,
+   "x": 29279,
+   "t": "A Framework for Immersive Virtual Environments (FIVE): Speculations on the Role of Presence in Virtual Environments",
+   "g": "5gGSgcUAAAAJ",
+   "o": "A5073802250"
+  },
+  {
+   "n": "Ronald T. Azuma",
+   "i": "Intel",
+   "c": "United States",
+   "f": [
+    "AR systems & tracking",
+    "Displays & graphics"
+   ],
+   "p": 10,
+   "x": 20109,
+   "t": "A Survey of Augmented Reality",
+   "g": "3-VYNGabp80C",
+   "o": "A5054445163"
+  },
+  {
+   "n": "Jeremy N. Bailenson",
+   "i": "Stanford University",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Embodiment & avatars",
+    "Learning & training"
+   ],
+   "p": 130,
+   "x": 13418,
+   "t": "Immersive Virtual Environment Technology as a Methodological Tool for Social Psychology",
+   "g": "w_JYUtkAAAAJ",
+   "o": "A5084294553"
+  },
+  {
+   "n": "Guido Makransky",
+   "i": "University of Copenhagen",
+   "c": "Denmark",
+   "f": [
+    "Learning & training",
+    "Presence & immersion"
+   ],
+   "p": 46,
+   "x": 11669,
+   "t": "The Cognitive Affective Model of Immersive Learning (CAMIL)",
+   "g": "syi-4TwAAAAJ",
+   "o": "A5082800592"
+  },
+  {
+   "n": "Maria V. Sanchez-Vives",
+   "i": "ICREA / IDIBAPS, Barcelona",
+   "c": "Spain",
+   "f": [
+    "Embodiment & avatars",
+    "Cognitive neuroscience",
+    "Presence & immersion"
+   ],
+   "p": 44,
+   "x": 10620,
+   "t": "Enhancing Our Lives with Immersive Virtual Reality",
+   "g": "XrLVv8UAAAAJ",
+   "o": "A5019304045"
+  },
+  {
+   "n": "Timothy Jung",
+   "i": "Manchester Metropolitan University",
+   "c": "United Kingdom",
+   "f": [
+    "Marketing, tourism & consumer XR",
+    "Cultural heritage"
+   ],
+   "p": 44,
+   "x": 10064,
+   "t": "Exploring Consumer Behavior in Virtual Reality Tourism Using an Extended Stimulus-Organism-Response Model",
+   "g": "2pDHo4cAAAAJ",
+   "o": "A5088987245"
+  },
+  {
+   "n": "Steven Feiner",
+   "i": "Columbia University",
+   "c": "United States",
+   "f": [
+    "AR systems & tracking",
+    "3D interaction & input",
+    "Visualization"
+   ],
+   "p": 44,
+   "x": 9651,
+   "t": "Recent advances in augmented reality",
+   "g": "PogsVkYAAAAJ",
+   "o": "A5011020333"
+  },
+  {
+   "n": "Richard E. Mayer",
+   "i": "University of California, Santa Barbara",
+   "c": "United States",
+   "f": [
+    "Learning & training"
+   ],
+   "p": 30,
+   "x": 9061,
+   "t": "Adding immersive virtual reality to a science lab simulation causes more presence but less learning",
+   "g": "o5doXYoAAAAJ",
+   "o": "A5008608861"
+  },
+  {
+   "n": "Blair MacIntyre",
+   "i": "Northeastern University",
+   "c": "United States",
+   "f": [
+    "AR systems & tracking",
+    "Games & metaverse",
+    "Learning & training"
+   ],
+   "p": 26,
+   "x": 8738,
+   "t": "Recent advances in augmented reality",
+   "g": "UA3tyKwAAAAJ",
+   "o": "A5070357435"
+  },
+  {
+   "n": "M. Claudia tom Dieck",
+   "i": "Manchester Metropolitan University",
+   "c": "United Kingdom",
+   "f": [
+    "Marketing, tourism & consumer XR",
+    "Cultural heritage"
+   ],
+   "p": 35,
+   "x": 8486,
+   "t": "Virtual reality, presence, and attitude change: Empirical evidence from tourism",
+   "g": "HMEpMCEAAAAJ",
+   "o": "A5029556769"
+  },
+  {
+   "n": "Giuseppe Riva",
+   "i": "Università Cattolica del Sacro Cuore",
+   "c": "Italy",
+   "f": [
+    "Presence & immersion",
+    "Health & therapy",
+    "Emotion & wellbeing"
+   ],
+   "p": 240,
+   "x": 8440,
+   "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
+   "g": "8KqSpwMAAAAJ",
+   "o": "A5043804253"
+  },
+  {
+   "n": "Mark Billinghurst",
+   "i": "University of Auckland",
+   "c": "New Zealand",
+   "f": [
+    "AR systems & tracking",
+    "Collaboration & telepresence",
+    "3D interaction & input"
+   ],
+   "p": 123,
+   "x": 8325,
+   "t": "A Survey of Augmented Reality",
+   "g": "S-J_ItYAAAAJ",
+   "o": "A5021195349"
+  },
+  {
+   "n": "Mariano Alcañiz",
+   "i": "Universitat Politècnica de València",
+   "c": "Spain",
+   "f": [
+    "Presence & immersion",
+    "Emotion & wellbeing",
+    "Health & therapy"
+   ],
+   "p": 126,
+   "x": 8077,
+   "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
+   "g": "0pUmceMAAAAJ",
+   "o": "A5018207578"
+  },
+  {
+   "n": "Jim Blascovich",
+   "i": "University of California, Santa Barbara",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Presence & immersion"
+   ],
+   "p": 35,
+   "x": 7177,
+   "t": "Immersive Virtual Environment Technology as a Methodological Tool for Social Psychology",
+   "g": "bjwZXqsAAAAJ",
+   "o": "A5069494411"
+  },
+  {
+   "n": "Larry F. Hodges",
+   "i": "Clemson University",
+   "c": "United States",
+   "f": [
+    "Health & therapy",
+    "3D interaction & input",
+    "Social VR & virtual humans"
+   ],
+   "p": 53,
+   "x": 6911,
+   "t": "Effectiveness of computer-generated (virtual reality) graded exposure in the treatment of acrophobia",
+   "g": "plbm7ncAAAAJ",
+   "o": "A5090693390"
+  },
+  {
+   "n": "Philipp A. Rauschnabel",
+   "i": "Universität der Bundeswehr München",
+   "c": "Germany",
+   "f": [
+    "Marketing, tourism & consumer XR",
+    "Games & metaverse"
+   ],
+   "p": 27,
+   "x": 6368,
+   "t": "What is XR? Towards a Framework for Augmented and Virtual Reality",
+   "g": "VxJgJAEAAAAJ",
+   "o": "A5030459068"
+  },
+  {
+   "n": "Anthony Steed",
+   "i": "University College London",
+   "c": "United Kingdom",
+   "f": [
+    "Presence & immersion",
+    "Collaboration & telepresence",
+    "Embodiment & avatars"
+   ],
+   "p": 74,
+   "x": 6267,
+   "t": "Depth of Presence in Virtual Environments",
+   "g": "mPvFg_8AAAAJ",
+   "o": "A5071447827"
+  },
+  {
+   "n": "Frank Biocca",
+   "i": "Michigan State University",
+   "c": "United States",
+   "f": [
+    "Presence & immersion",
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 23,
+   "x": 6205,
+   "t": "The Effect of the Agency and Anthropomorphism on Users' Sense of Telepresence, Copresence, and Social Presence in Virtual Environments",
+   "g": "yRkAiZAAAAAJ",
+   "o": "A5020382851"
+  },
+  {
+   "n": "Albert \"Skip\" Rizzo",
+   "i": "University of Southern California",
+   "c": "United States",
+   "f": [
+    "Health & therapy",
+    "Social VR & virtual humans"
+   ],
+   "p": 83,
+   "x": 5977,
+   "t": "The application of virtual reality technology in rehabilitation",
+   "g": "cTZ7Bg8AAAAJ",
+   "o": "A5108357279"
+  },
+  {
+   "n": "Doug A. Bowman",
+   "i": "Virginia Tech",
+   "c": "United States",
+   "f": [
+    "3D interaction & input",
+    "Presence & immersion",
+    "Learning & training"
+   ],
+   "p": 70,
+   "x": 5899,
+   "t": "Virtual Reality: How Much Immersion Is Enough?",
+   "g": "KXCqonwAAAAJ",
+   "o": "A5069853790"
+  },
+  {
+   "n": "Andrea Gaggioli",
+   "i": "Università Cattolica del Sacro Cuore",
+   "c": "Italy",
+   "f": [
+    "Emotion & wellbeing",
+    "Presence & immersion",
+    "Health & therapy"
+   ],
+   "p": 76,
+   "x": 5767,
+   "t": "Affective Interactions Using Virtual Reality: The Link between Presence and Emotions",
+   "g": "Wr_ptHkAAAAJ",
+   "o": "A5071914909"
+  },
+  {
+   "n": "Dieter Schmalstieg",
+   "i": "University of Stuttgart",
+   "c": "Germany",
+   "f": [
+    "AR systems & tracking",
+    "Visualization",
+    "Collaboration & telepresence"
+   ],
+   "p": 93,
+   "x": 4181,
+   "t": "Mathematics and geometry education with collaborative augmented reality",
+   "g": "xXu8K6IAAAAJ",
+   "o": "A5048047909"
+  },
+  {
+   "n": "Pietro Cipresso",
+   "i": "University of Turin",
+   "c": "Italy",
+   "f": [
+    "Emotion & wellbeing",
+    "Health & therapy",
+    "Presence & immersion"
+   ],
+   "p": 43,
+   "x": 4151,
+   "t": "The Past, Present, and Future of Virtual and Augmented Reality Research: A Network and Cluster Analysis of the Literature",
+   "g": "KlMURZIAAAAJ",
+   "o": "A5001227155"
+  },
+  {
+   "n": "Stéphane Bouchard",
+   "i": "Université du Québec en Outaouais",
+   "c": "Canada",
+   "f": [
+    "Health & therapy",
+    "Presence & immersion"
+   ],
+   "p": 96,
+   "x": 4016,
+   "t": "Virtual reality compared with in vivo exposure in the treatment of social anxiety disorder",
+   "g": "Ec6t6n0AAAAJ",
+   "o": "A5005886235"
+  },
+  {
+   "n": "Konstantina Kilteni",
+   "i": "Radboud University Nijmegen",
+   "c": "Netherlands",
+   "f": [
+    "Embodiment & avatars",
+    "Cognitive neuroscience"
+   ],
+   "p": 7,
+   "x": 3991,
+   "t": "The Sense of Embodiment in Virtual Reality",
+   "g": "EqOJ2UYAAAAJ",
+   "o": "A5007216905"
+  },
+  {
+   "n": "Olaf Blanke",
+   "i": "École Polytechnique Fédérale de Lausanne",
+   "c": "Switzerland",
+   "f": [
+    "Embodiment & avatars",
+    "Cognitive neuroscience"
+   ],
+   "p": 43,
+   "x": 3664,
+   "t": "First Person Experience of Body Transfer in Virtual Reality",
+   "g": "Wgqbs30AAAAJ",
+   "o": "A5087845806"
+  },
+  {
+   "n": "Gun A. Lee",
+   "i": "University of South Australia",
+   "c": "Australia",
+   "f": [
+    "Collaboration & telepresence",
+    "AR systems & tracking",
+    "3D interaction & input"
+   ],
+   "p": 37,
+   "x": 3512,
+   "t": "A Survey of Augmented Reality",
+   "g": "OF-YumwAAAAJ",
+   "o": "A5020160332"
+  },
+  {
+   "n": "Fabrizia Mantovani",
+   "i": "University of Milano-Bicocca",
+   "c": "Italy",
+   "f": [
+    "Presence & immersion",
+    "Health & therapy",
+    "Learning & training"
+   ],
+   "p": 24,
+   "x": 3414,
+   "t": "Affective Interactions Using Virtual Reality: The Link between Presence and Emotions",
+   "g": "Hr22QMEAAAAJ",
+   "o": "A5102905533"
+  },
+  {
+   "n": "Luca Chittaro",
+   "i": "University of Udine",
+   "c": "Italy",
+   "f": [
+    "Learning & training",
+    "Presence & immersion",
+    "3D interaction & input"
+   ],
+   "p": 40,
+   "x": 3246,
+   "t": "Effects of Different Types of Virtual Reality Display on Presence and Learning in a Safety Training Scenario",
+   "g": "arLCDBkAAAAJ",
+   "o": "A5039334766"
+  },
+  {
+   "n": "Anatole Lécuyer",
+   "i": "Inria Rennes",
+   "c": "France",
+   "f": [
+    "Haptics & multisensory",
+    "Embodiment & avatars",
+    "3D interaction & input"
+   ],
+   "p": 52,
+   "x": 3168,
+   "t": "OpenViBE: An Open-Source Software Platform to Design, Test, and Use Brain–Computer Interfaces in Real and Virtual Environments",
+   "g": "x5rdD4IAAAAJ",
+   "o": "A5090150936"
+  },
+  {
+   "n": "Ryan P. McMahan",
+   "i": "Virginia Tech",
+   "c": "United States",
+   "f": [
+    "3D interaction & input",
+    "Presence & immersion",
+    "Learning & training"
+   ],
+   "p": 21,
+   "x": 3122,
+   "t": "Virtual Reality: How Much Immersion Is Enough?",
+   "g": "inGtCcMAAAAJ",
+   "o": "A5079813153"
+  },
+  {
+   "n": "Heinrich H. Bülthoff",
+   "i": "Max Planck Institute for Biological Cybernetics",
+   "c": "Germany",
+   "f": [
+    "Perception & cybersickness",
+    "Embodiment & avatars",
+    "Cognitive neuroscience"
+   ],
+   "p": 57,
+   "x": 3070,
+   "t": "Render me real? Investigating the effect of render style on the perception of animated virtual humans",
+   "g": "34eszXwAAAAJ",
+   "o": "A5000138876"
+  },
+  {
+   "n": "Steve Benford",
+   "i": "University of Nottingham",
+   "c": "United Kingdom",
+   "f": [
+    "Collaboration & telepresence",
+    "Games & metaverse",
+    "Social VR & virtual humans"
+   ],
+   "p": 49,
+   "x": 3060,
+   "t": "MASSIVE: a collaborative virtual environment for teleconferencing",
+   "g": "80XCmMgAAAAJ",
+   "o": "A5086725824"
+  },
+  {
+   "n": "Thomas D. Parsons",
+   "i": "Arizona State University",
+   "c": "United States",
+   "f": [
+    "Health & therapy",
+    "Cognitive neuroscience"
+   ],
+   "p": 59,
+   "x": 3039,
+   "t": "Sex differences in mental rotation and spatial rotation in a virtual environment",
+   "g": "pG-NfsYAAAAJ",
+   "o": "A5011947087"
+  },
+  {
+   "n": "Nassir Navab",
+   "i": "Technical University of Munich",
+   "c": "Germany",
+   "f": [
+    "AR systems & tracking",
+    "Health & therapy",
+    "Displays & graphics"
+   ],
+   "p": 73,
+   "x": 3026,
+   "t": "Advanced Medical Displays: A Literature Review of Augmented Reality",
+   "g": "kzoVUPYAAAAJ",
+   "o": "A5046896448"
+  },
+  {
+   "n": "Marc Erich Latoschik",
+   "i": "University of Würzburg",
+   "c": "Germany",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans",
+    "Presence & immersion"
+   ],
+   "p": 64,
+   "x": 2995,
+   "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
+   "g": "AbyxansAAAAJ",
+   "o": "A5069021763"
+  },
+  {
+   "n": "Bruce H. Thomas",
+   "i": "University of South Australia",
+   "c": "Australia",
+   "f": [
+    "AR systems & tracking",
+    "Visualization",
+    "Games & metaverse"
+   ],
+   "p": 44,
+   "x": 2942,
+   "t": "ARQuake: the outdoor augmented reality gaming system",
+   "g": "1qChpEwAAAAJ",
+   "o": "A5070284079"
+  },
+  {
+   "n": "Fotis Liarokapis",
+   "i": "CYENS Centre of Excellence",
+   "c": "Cyprus",
+   "f": [
+    "Cultural heritage",
+    "Learning & training",
+    "Presence & immersion"
+   ],
+   "p": 56,
+   "x": 2886,
+   "t": "Virtual museums, a survey and some issues for consideration",
+   "g": "snY7XXkAAAAJ",
+   "o": "A5015928985"
+  },
+  {
+   "n": "Domna Banakou",
+   "i": "New York University Abu Dhabi",
+   "c": "United Arab Emirates",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 27,
+   "x": 2855,
+   "t": "Illusory ownership of a virtual child body causes overestimation of object sizes and implicit attitude changes",
+   "g": "svvHLiYAAAAJ",
+   "o": "A5082990701"
+  },
+  {
+   "n": "Mina C. Johnson-Glenberg",
+   "i": "Arizona State University",
+   "c": "United States",
+   "f": [
+    "Learning & training",
+    "Embodiment & avatars"
+   ],
+   "p": 15,
+   "x": 2837,
+   "t": "Emboldened by Embodiment: Six Precepts for Research on Embodied Learning and Mixed Reality",
+   "g": "_wO9SC4AAAAJ",
+   "o": "A5062435962"
+  },
+  {
+   "n": "Hirokazu Kato",
+   "i": "Nara Institute of Science and Technology",
+   "c": "Japan",
+   "f": [
+    "AR systems & tracking",
+    "Collaboration & telepresence",
+    "Learning & training"
+   ],
+   "p": 46,
+   "x": 2817,
+   "t": "Collaborative augmented reality",
+   "g": "zlyaC60AAAAJ",
+   "o": "A5086350450"
+  },
+  {
+   "n": "Nadia Magnenat-Thalmann",
+   "i": "University of Geneva",
+   "c": "Switzerland",
+   "f": [
+    "Social VR & virtual humans",
+    "Displays & graphics",
+    "Cultural heritage"
+   ],
+   "p": 116,
+   "x": 2797,
+   "t": "A survey of mobile and wireless technologies for augmented reality systems",
+   "g": "zSucrdMAAAAJ",
+   "o": "A5015798012"
+  },
+  {
+   "n": "Holger Regenbrecht",
+   "i": "University of Otago",
+   "c": "New Zealand",
+   "f": [
+    "Presence & immersion",
+    "AR systems & tracking",
+    "Collaboration & telepresence"
+   ],
+   "p": 34,
+   "x": 2736,
+   "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
+   "g": "RyTlTtoAAAAJ",
+   "o": "A5075245856"
+  },
+  {
+   "n": "Nick Yee",
+   "i": "Quantic Foundry",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Embodiment & avatars",
+    "Games & metaverse"
+   ],
+   "p": 9,
+   "x": 2669,
+   "t": "The Unbearable Likeness of Being Digital: The Persistence of Nonverbal Social Norms in Online Virtual Environments",
+   "g": "u3aDTAYAAAAJ",
+   "o": "A5078448852"
+  },
+  {
+   "n": "Tobias Höllerer",
+   "i": "University of California, Santa Barbara",
+   "c": "United States",
+   "f": [
+    "AR systems & tracking",
+    "3D interaction & input",
+    "Visualization"
+   ],
+   "p": 35,
+   "x": 2609,
+   "t": "A touring machine: Prototyping 3D mobile augmented reality systems for exploring the urban environment",
+   "g": "008lr2cAAAAJ",
+   "o": "A5028885566"
+  },
+  {
+   "n": "Joseph L. Gabbard",
+   "i": "Virginia Tech",
+   "c": "United States",
+   "f": [
+    "Perception & cybersickness",
+    "AR systems & tracking",
+    "3D interaction & input"
+   ],
+   "p": 43,
+   "x": 2601,
+   "t": "A Survey of Usability Evaluation in Virtual Environments: Classification and Comparison of Methods",
+   "g": "FOEC4ocAAAAJ",
+   "o": "A5008584137"
+  },
+  {
+   "n": "Jesse Fox",
+   "i": "The Ohio State University",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 15,
+   "x": 2576,
+   "t": "Virtual Self-Modeling: The Effects of Vicarious Reinforcement and Identification on Exercise Behaviors",
+   "g": "OKjB3QgAAAAJ",
+   "o": "A5023578906"
+  },
+  {
+   "n": "Doron Friedman",
+   "i": "Reichman University",
+   "c": "Israel",
+   "f": [
+    "Social VR & virtual humans",
+    "Embodiment & avatars",
+    "Presence & immersion"
+   ],
+   "p": 37,
+   "x": 2523,
+   "t": "Immersive Journalism: Immersive Virtual Reality for the First-Person Experience of News",
+   "g": "a-DKoqUAAAAJ",
+   "o": "A5049267104"
+  },
+  {
+   "n": "Alice Chirico",
+   "i": "Università Cattolica del Sacro Cuore",
+   "c": "Italy",
+   "f": [
+    "Emotion & wellbeing",
+    "Presence & immersion"
+   ],
+   "p": 31,
+   "x": 2503,
+   "t": "Effectiveness of Immersive Videos in Inducing Awe: An Experimental Study",
+   "g": "5eK5bgYAAAAJ",
+   "o": "A5073675088"
+  },
+  {
+   "n": "Sun Joo (Grace) Ahn",
+   "i": "University of Georgia",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans",
+    "Health & therapy"
+   ],
+   "p": 38,
+   "x": 2478,
+   "t": "Experiencing Nature: Embodying Animals in Immersive Virtual Environments Increases Inclusion of Nature in Self and Involvement With Nature",
+   "g": "A7xzcncAAAAJ",
+   "o": "A5007172408"
+  },
+  {
+   "n": "Mary C. Whitton",
+   "i": "University of North Carolina at Chapel Hill",
+   "c": "United States",
+   "f": [
+    "Presence & immersion",
+    "Locomotion",
+    "Haptics & multisensory"
+   ],
+   "p": 19,
+   "x": 2456,
+   "t": "Revisiting Milgram and Kishino's Reality-Virtuality Continuum",
+   "g": "0oYt_RMAAAAJ",
+   "o": "A5053155534"
+  },
+  {
+   "n": "Benjamin Lok",
+   "i": "University of Florida",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Learning & training",
+    "Health & therapy"
+   ],
+   "p": 106,
+   "x": 2308,
+   "t": "The use of virtual patients to teach medical students history taking and communication skills",
+   "g": "QclQnxIAAAAJ",
+   "o": "A5003177202"
+  },
+  {
+   "n": "Ferran Argelaguet",
+   "i": "Inria Rennes",
+   "c": "France",
+   "f": [
+    "3D interaction & input",
+    "Embodiment & avatars",
+    "Perception & cybersickness"
+   ],
+   "p": 25,
+   "x": 2154,
+   "t": "A survey of 3D object selection techniques for virtual environments",
+   "g": "h8NkiJcAAAAJ",
+   "o": "A5057100275"
+  },
+  {
+   "n": "Gerard Jounghyun Kim",
+   "i": "Korea University",
+   "c": "South Korea",
+   "f": [
+    "3D interaction & input",
+    "Presence & immersion",
+    "Learning & training"
+   ],
+   "p": 47,
+   "x": 2102,
+   "t": "A SWOT Analysis of the Field of Virtual Reality Rehabilitation and Therapy",
+   "g": "7UCco8IAAAAJ",
+   "o": "A5022834069"
+  },
+  {
+   "n": "Adrian David Cheok",
+   "i": "Anhui Jianzhu University",
+   "c": "China",
+   "f": [
+    "Games & metaverse",
+    "Haptics & multisensory",
+    "Learning & training"
+   ],
+   "p": 37,
+   "x": 2050,
+   "t": "Virtual reality and mixed reality for virtual learning environments",
+   "g": "mP3TUx4AAAAJ",
+   "o": "A5013649214"
+  },
+  {
+   "n": "Frank Steinicke",
+   "i": "Universität Hamburg",
+   "c": "Germany",
+   "f": [
+    "Locomotion",
+    "Perception & cybersickness",
+    "3D interaction & input"
+   ],
+   "p": 66,
+   "x": 2034,
+   "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
+   "g": "bmRsMpUAAAAJ",
+   "o": "A5056266983"
+  },
+  {
+   "n": "Xueni (Sylvia) Pan",
+   "i": "Goldsmiths, University of London",
+   "c": "United Kingdom",
+   "f": [
+    "Social VR & virtual humans",
+    "Presence & immersion",
+    "Learning & training"
+   ],
+   "p": 25,
+   "x": 2034,
+   "t": "Why and how to use virtual reality to study human social interaction: The challenges of exploring a new research landscape",
+   "g": "2G7W4QUAAAAJ",
+   "o": "A5049232311"
+  },
+  {
+   "n": "Tobias Langlotz",
+   "i": "Aarhus University",
+   "c": "Denmark",
+   "f": [
+    "AR systems & tracking",
+    "Displays & graphics",
+    "3D interaction & input"
+   ],
+   "p": 23,
+   "x": 1984,
+   "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
+   "g": "2KnwGqUAAAAJ",
+   "o": "A5090400484"
+  },
+  {
+   "n": "Hai-Ning Liang",
+   "i": "Hong Kong University of Science and Technology (Guangzhou)",
+   "c": "China",
+   "f": [
+    "3D interaction & input",
+    "Games & metaverse",
+    "Perception & cybersickness"
+   ],
+   "p": 69,
+   "x": 1922,
+   "t": "Effect of Frame Rate on User Experience, Performance, and Simulator Sickness in Virtual Reality",
+   "g": "UJPH5ioAAAAJ",
+   "o": "A5031886887"
+  },
+  {
+   "n": "Daniel Roth",
+   "i": "Technical University of Munich",
+   "c": "Germany",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 19,
+   "x": 1813,
+   "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
+   "g": "YonEz-cAAAAJ",
+   "o": "A5028687545"
+  },
+  {
+   "n": "Ruggiero Lovreglio",
+   "i": "Massey University",
+   "c": "New Zealand",
+   "f": [
+    "Learning & training"
+   ],
+   "p": 25,
+   "x": 1796,
+   "t": "Prototyping virtual reality serious games for building earthquake preparedness: The Auckland City Hospital case study",
+   "g": "03rvMKoAAAAJ",
+   "o": "A5065203284"
+  },
+  {
+   "n": "Henry Fuchs",
+   "i": "University of North Carolina at Chapel Hill",
+   "c": "United States",
+   "f": [
+    "Displays & graphics",
+    "AR systems & tracking",
+    "Collaboration & telepresence"
+   ],
+   "p": 28,
+   "x": 1752,
+   "t": "Merging virtual objects with the real world: seeing ultrasound imagery within the patient",
+   "g": "guhwcP8AAAAJ",
+   "o": "A5014889758"
+  },
+  {
+   "n": "Rabindra Ratan",
+   "i": "Michigan State University",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "Games & metaverse",
+    "Learning & training"
+   ],
+   "p": 23,
+   "x": 1720,
+   "t": "Augmented Versus Virtual Reality in Education: An Exploratory Study Examining Science Knowledge Retention",
+   "g": "jE9vLG0AAAAJ",
+   "o": "A5031709228"
+  },
+  {
+   "n": "Thomas W. Schubert",
+   "i": "University of Oslo",
+   "c": "Norway",
+   "f": [
+    "Presence & immersion"
+   ],
+   "p": 6,
+   "x": 1702,
+   "t": "The sense of presence in virtual environments: A three-component scale measuring spatial presence, involvement, and realness",
+   "g": "7KRAhcQAAAAJ",
+   "o": "A5030914393"
+  },
+  {
+   "n": "J. Edward Swan II",
+   "i": "Mississippi State University",
+   "c": "United States",
+   "f": [
+    "Perception & cybersickness",
+    "AR systems & tracking"
+   ],
+   "p": 21,
+   "x": 1670,
+   "t": "User-centered design and evaluation of virtual environments",
+   "g": "nEkOy0sAAAAJ",
+   "o": "A5050639579"
+  },
+  {
+   "n": "Stephen Palmisano",
+   "i": "University of Wollongong",
+   "c": "Australia",
+   "f": [
+    "Perception & cybersickness",
+    "Presence & immersion"
+   ],
+   "p": 30,
+   "x": 1568,
+   "t": "Effects of steering locomotion and teleporting on cybersickness and presence in HMD-based virtual reality",
+   "g": "5A517ooAAAAJ",
+   "o": "A5031997741"
+  },
+  {
+   "n": "Alexander Klippel",
+   "i": "Wageningen University & Research",
+   "c": "Netherlands",
+   "f": [
+    "Learning & training",
+    "Visualization",
+    "Presence & immersion"
+   ],
+   "p": 34,
+   "x": 1529,
+   "t": "Immersive Virtual Reality as an Effective Tool for Second Language Vocabulary Learning",
+   "g": "nWA-fzcAAAAJ",
+   "o": "A5020947068"
+  },
+  {
+   "n": "Maximino Bessa",
+   "i": "University of Trás-os-Montes and Alto Douro",
+   "c": "Portugal",
+   "f": [
+    "Presence & immersion",
+    "Haptics & multisensory",
+    "Perception & cybersickness"
+   ],
+   "p": 43,
+   "x": 1526,
+   "t": "A multisensory virtual experience model for thematic tourism: A Port wine tourism application proposal",
+   "g": "xTEtRzkAAAAJ",
+   "o": "A5077507793"
+  },
+  {
+   "n": "Betty J. Mohler",
+   "i": "Amazon (Germany)",
+   "c": "Germany",
+   "f": [
+    "Perception & cybersickness",
+    "Embodiment & avatars"
+   ],
+   "p": 48,
+   "x": 1514,
+   "t": "The Effect of Viewing a Self-Avatar on Distance Judgments in an HMD-Based Virtual Environment",
+   "g": "fjAWIaAAAAAJ",
+   "o": "A5110605258"
+  },
+  {
+   "n": "Mario Botsch",
+   "i": "TU Dortmund University",
+   "c": "Germany",
+   "f": [
+    "Embodiment & avatars",
+    "Displays & graphics"
+   ],
+   "p": 32,
+   "x": 1501,
+   "t": "The Impact of Avatar Personalization and Immersion on Virtual Body Ownership, Presence, and Emotional Response",
+   "g": "VSiwBoYAAAAJ",
+   "o": "A5033450578"
+  },
+  {
+   "n": "Mar Gonzalez-Franco",
+   "i": "Google",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "3D interaction & input",
+    "Haptics & multisensory"
+   ],
+   "p": 17,
+   "x": 1495,
+   "t": "Avatar Embodiment. A Standardized Questionnaire",
+   "g": "fqhP7dcAAAAJ",
+   "o": "A5023820234"
+  },
+  {
+   "n": "Simon Richir",
+   "i": "Arts et Métiers",
+   "c": "France",
+   "f": [
+    "Presence & immersion",
+    "Embodiment & avatars"
+   ],
+   "p": 38,
+   "x": 1483,
+   "t": "First- and Third-Person Perspectives in Immersive Virtual Environments: Presence and Performance Analysis of Embodied Users",
+   "g": "fwLy2skAAAAJ",
+   "o": "A5011324963"
+  },
+  {
+   "n": "Per Ola Kristensson",
+   "i": "University of Cambridge",
+   "c": "United Kingdom",
+   "f": [
+    "3D interaction & input",
+    "Accessibility",
+    "Visualization"
+   ],
+   "p": 34,
+   "x": 1477,
+   "t": "Inclusive Immersion: a review of efforts to improve accessibility in virtual reality, augmented reality and the metaverse",
+   "g": "mH69Wm4AAAAJ",
+   "o": "A5042452579"
+  },
+  {
+   "n": "Charles E. Hughes",
+   "i": "University of Central Florida",
+   "c": "United States",
+   "f": [
+    "Learning & training",
+    "Social VR & virtual humans"
+   ],
+   "p": 33,
+   "x": 1472,
+   "t": "Mixed reality in education, entertainment, and training",
+   "g": "pbb9CG4AAAAJ",
+   "o": "A5050861892"
+  },
+  {
+   "n": "Wijnand IJsselsteijn",
+   "i": "Eindhoven University of Technology",
+   "c": "Netherlands",
+   "f": [
+    "Presence & immersion",
+    "Embodiment & avatars"
+   ],
+   "p": 13,
+   "x": 1446,
+   "t": "What's wrong with virtual trees? Restoring from stress in a mediated environment",
+   "g": "0JNTD4cAAAAJ",
+   "o": "A5006886273"
+  },
+  {
+   "n": "Gerhard Reitmayr",
+   "i": "Qualcomm",
+   "c": "United States",
+   "f": [
+    "AR systems & tracking"
+   ],
+   "p": 17,
+   "x": 1394,
+   "t": "Real-Time Detection and Tracking for Augmented Reality on Mobile Phones",
+   "g": "IVFjU50AAAAJ",
+   "o": "A5028328207"
+  },
+  {
+   "n": "Sabarish V. Babu",
+   "i": "Clemson University",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Locomotion",
+    "Perception & cybersickness"
+   ],
+   "p": 44,
+   "x": 1389,
+   "t": "Comparison of path visualizations and cognitive measures relative to travel technique in a virtual environment",
+   "g": "72RvQTgAAAAJ",
+   "o": "A5048214533"
+  },
+  {
+   "n": "Fabrizio Lamberti",
+   "i": "Politecnico di Torino",
+   "c": "Italy",
+   "f": [
+    "Learning & training",
+    "3D interaction & input",
+    "AR systems & tracking"
+   ],
+   "p": 45,
+   "x": 1374,
+   "t": "Building Trust in Autonomous Vehicles: Role of Virtual Reality Driving Simulators in HMI Design",
+   "g": "w-x8r1QAAAAJ",
+   "o": "A5007824853"
+  },
+  {
+   "n": "George Papagiannakis",
+   "i": "University of Crete / FORTH",
+   "c": "Greece",
+   "f": [
+    "Displays & graphics",
+    "Cultural heritage",
+    "Learning & training"
+   ],
+   "p": 29,
+   "x": 1322,
+   "t": "A survey of mobile and wireless technologies for augmented reality systems",
+   "g": "rUfyI3MAAAAJ",
+   "o": "A5049722294"
+  },
+  {
+   "n": "Kyle Johnsen",
+   "i": "University of Georgia",
+   "c": "United States",
+   "f": [
+    "Social VR & virtual humans",
+    "Learning & training"
+   ],
+   "p": 34,
+   "x": 1293,
+   "t": "The use of virtual patients to teach medical students history taking and communication skills",
+   "g": "tUaCR10AAAAJ",
+   "o": "A5026499095"
+  },
+  {
+   "n": "Christian Sandor",
+   "i": "Université Paris-Saclay / CNRS",
+   "c": "France",
+   "f": [
+    "AR systems & tracking",
+    "3D interaction & input",
+    "Learning & training"
+   ],
+   "p": 27,
+   "x": 1232,
+   "t": "Augmented reality as multimedia: the case for situated vocabulary learning",
+   "g": "88vBLhsAAAAJ",
+   "o": "A5031058918"
+  },
+  {
+   "n": "Stefanie Zollmann",
+   "i": "Aarhus University",
+   "c": "Denmark",
+   "f": [
+    "AR systems & tracking",
+    "Visualization"
+   ],
+   "p": 12,
+   "x": 1225,
+   "t": "Towards Pervasive Augmented Reality: Context-Awareness in Augmented Reality",
+   "g": "1RVYZVMAAAAJ",
+   "o": "A5047556150"
+  },
+  {
+   "n": "Andrea Stevenson Won",
+   "i": "Cornell University",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans",
+    "Learning & training"
+   ],
+   "p": 36,
+   "x": 1192,
+   "t": "Homuncular Flexibility in Virtual Reality",
+   "g": "3lliiesAAAAJ",
+   "o": "A5084061899"
+  },
+  {
+   "n": "Tabitha C. Peck",
+   "i": "Davidson College",
+   "c": "United States",
+   "f": [
+    "Embodiment & avatars",
+    "Locomotion"
+   ],
+   "p": 12,
+   "x": 1143,
+   "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
+   "g": "0SuFupQAAAAJ",
+   "o": "A5090060844"
+  },
+  {
+   "n": "Richard Skarbez",
+   "i": "La Trobe University",
+   "c": "Australia",
+   "f": [
+    "Presence & immersion",
+    "Visualization"
+   ],
+   "p": 13,
+   "x": 980,
+   "t": "Revisiting Milgram and Kishino's Reality-Virtuality Continuum",
+   "g": "u5OvLekAAAAJ",
+   "o": "A5067445633"
+  },
+  {
+   "n": "Tilo Hartmann",
+   "i": "Vrije Universiteit Amsterdam",
+   "c": "Netherlands",
+   "f": [
+    "Presence & immersion",
+    "Social VR & virtual humans",
+    "Games & metaverse"
+   ],
+   "p": 11,
+   "x": 908,
+   "t": "Psychological benefits of using social virtual reality platforms during the covid-19 pandemic: The role of social and spatial presence",
+   "g": "tSnM30gAAAAJ",
+   "o": "A5036866790"
+  },
+  {
+   "n": "Bigna Lenggenhager",
+   "i": "University of Konstanz",
+   "c": "Germany",
+   "f": [
+    "Embodiment & avatars",
+    "Cognitive neuroscience"
+   ],
+   "p": 30,
+   "x": 878,
+   "t": "Seeing and identifying with a virtual body decreases pain perception",
+   "g": "pgLjsPEAAAAJ",
+   "o": "A5055476058"
+  },
+  {
+   "n": "Ronan Boulic",
+   "i": "École Polytechnique Fédérale de Lausanne",
+   "c": "Switzerland",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans",
+    "Displays & graphics"
+   ],
+   "p": 25,
+   "x": 869,
+   "t": "Characterizing first and third person viewpoints and their alternation for embodied interaction in virtual reality",
+   "g": "krc1CacAAAAJ",
+   "o": "A5054047316"
+  },
+  {
+   "n": "Robert W. Lindeman",
+   "i": "University of Canterbury",
+   "c": "New Zealand",
+   "f": [
+    "Haptics & multisensory",
+    "3D interaction & input",
+    "Games & metaverse"
+   ],
+   "p": 32,
+   "x": 852,
+   "t": "Wearable vibrotactile systems for virtual contact and information display",
+   "g": "50jH5EUAAAAJ",
+   "o": "A5010587031"
+  },
+  {
+   "n": "Woontack Woo",
+   "i": "Korea Advanced Institute of Science and Technology",
+   "c": "South Korea",
+   "f": [
+    "AR systems & tracking",
+    "Cultural heritage",
+    "3D interaction & input"
+   ],
+   "p": 50,
+   "x": 848,
+   "t": "A usability study of multimodal input in an augmented reality environment",
+   "g": "s3Z4Q1oAAAAJ",
+   "o": "A5023177829"
+  },
+  {
+   "n": "Regina Kaplan-Rakowski",
+   "i": "University of North Texas",
+   "c": "United States",
+   "f": [
+    "Learning & training"
+   ],
+   "p": 20,
+   "x": 839,
+   "t": "The impact of high-immersion virtual reality on foreign language anxiety",
+   "g": "pNzIi8IAAAAJ",
+   "o": "A5070423757"
+  },
+  {
+   "n": "Bobby Bodenheimer",
+   "i": "Vanderbilt University",
+   "c": "United States",
+   "f": [
+    "Perception & cybersickness",
+    "Locomotion"
+   ],
+   "p": 23,
+   "x": 805,
+   "t": "A Comparison of Distance Estimation in HMD-Based Virtual Environments with Different HMD-Based Conditions",
+   "g": "hI4XguUAAAAJ",
+   "o": "A5018177297"
+  },
+  {
+   "n": "Steven M. LaValle",
+   "i": "University of Oulu",
+   "c": "Finland",
+   "f": [
+    "Perception & cybersickness",
+    "Collaboration & telepresence"
+   ],
+   "p": 9,
+   "x": 731,
+   "t": "Can Simulated Nature Support Mental Health? Comparing Short, Single-Doses of 360-Degree Nature Videos in Virtual Reality",
+   "g": "72e5VYEAAAAJ",
+   "o": "A5065104734"
+  },
+  {
+   "n": "Ludovic Hoyet",
+   "i": "Inria Rennes",
+   "c": "France",
+   "f": [
+    "Embodiment & avatars",
+    "Social VR & virtual humans"
+   ],
+   "p": 17,
+   "x": 688,
+   "t": "Avatar and Sense of Embodiment: Studying the Relative Preference Between Appearance, Control and Point of View",
+   "g": "KvBk07AAAAAJ",
+   "o": "A5032618673"
+  },
+  {
+   "n": "Victoria Interrante",
+   "i": "University of Minnesota",
+   "c": "United States",
+   "f": [
+    "Perception & cybersickness",
+    "Locomotion",
+    "Embodiment & avatars"
+   ],
+   "p": 31,
+   "x": 676,
+   "t": "The Influence of Avatar Representation on Interpersonal Communication in Virtual Social Environments",
+   "g": "vQQOZVgAAAAJ",
+   "o": "A5086764360"
+  },
+  {
+   "n": "Geoffrey Gorisse",
+   "i": "Arts et Métiers",
+   "c": "France",
+   "f": [
+    "Embodiment & avatars",
+    "Presence & immersion"
+   ],
+   "p": 12,
+   "x": 669,
+   "t": "First- and Third-Person Perspectives in Immersive Virtual Environments: Presence and Performance Analysis of Embodied Users",
+   "g": "UVfLH64AAAAJ",
+   "o": "A5063365669"
+  },
+  {
+   "n": "Kiyoshi Kiyokawa",
+   "i": "Nara Institute of Science and Technology",
+   "c": "Japan",
+   "f": [
+    "Displays & graphics",
+    "AR systems & tracking",
+    "Collaboration & telepresence"
+   ],
+   "p": 36,
+   "x": 625,
+   "t": "Collaboration in Augmented Reality",
+   "g": "Za5kSocAAAAJ",
+   "o": "A5022749721"
+  },
+  {
+   "n": "Carolin Wienrich",
+   "i": "University of Würzburg",
+   "c": "Germany",
+   "f": [
+    "Embodiment & avatars",
+    "Presence & immersion"
+   ],
+   "p": 26,
+   "x": 591,
+   "t": "Behavioral Framework of Immersive Technologies (BehaveFIT)",
+   "g": "3O8K2pIAAAAJ",
+   "o": "A5011213220"
+  },
+  {
+   "n": "Eyal Ofek",
+   "i": "University of Birmingham",
+   "c": "United Kingdom",
+   "f": [
+    "3D interaction & input",
+    "Haptics & multisensory"
+   ],
+   "p": 11,
+   "x": 582,
+   "t": "The Office of the Future: Virtual, Portable, and Global",
+   "g": "UvirJPEAAAAJ",
+   "o": "A5075016938"
+  },
+  {
+   "n": "Gudrun Klinker",
+   "i": "Technical University of Munich",
+   "c": "Germany",
+   "f": [
+    "AR systems & tracking",
+    "3D interaction & input"
+   ],
+   "p": 25,
+   "x": 552,
+   "t": "Evaluation of an Augmented Reality Supported Picking System Under Practical Conditions",
+   "g": "NJreCkoAAAAJ",
+   "o": "A5018034703"
+  },
+  {
+   "n": "Laura Aymerich-Franch",
+   "i": "Universitat Pompeu Fabra",
+   "c": "Spain",
+   "f": [
+    "Embodiment & avatars",
+    "Presence & immersion",
+    "Social VR & virtual humans"
+   ],
+   "p": 14,
+   "x": 505,
+   "t": "The Relationship between Virtual Self Similarity and Social Anxiety",
+   "g": "0YcwQh8AAAAJ",
+   "o": "A5025757957"
+  },
+  {
+   "n": "Michiteru Kitazaki",
+   "i": "Toyohashi University of Technology",
+   "c": "Japan",
+   "f": [
+    "Embodiment & avatars",
+    "Perception & cybersickness",
+    "Locomotion"
+   ],
+   "p": 34,
+   "x": 504,
+   "t": "Illusory body ownership of an invisible body interpolated between virtual hands and feet via visual-motor synchronicity",
+   "g": "t8hgTMoAAAAJ",
+   "o": "A5057009043"
+  },
+  {
+   "n": "Evan Suma Rosenberg",
+   "i": "University of Minnesota",
+   "c": "United States",
+   "f": [
+    "Locomotion",
+    "Perception & cybersickness"
+   ],
+   "p": 8,
+   "x": 472,
+   "t": "15 Years of Research on Redirected Walking in Immersive Virtual Environments",
+   "g": "Hg0rPkAAAAAJ",
+   "o": "A5063130930"
+  },
+  {
+   "n": "Takuji Narumi",
+   "i": "The University of Tokyo",
+   "c": "Japan",
+   "f": [
+    "Embodiment & avatars",
+    "Haptics & multisensory",
+    "Perception & cybersickness"
+   ],
+   "p": 24,
+   "x": 400,
+   "t": "Virtual Co-Embodiment: Evaluation of the Sense of Agency While Sharing the Control of a Virtual Body Among Two Individuals",
+   "g": "yXOFssEAAAAJ",
+   "o": "A5083186761"
+  },
+  {
+   "n": "Masahiko Inami",
+   "i": "The University of Tokyo",
+   "c": "Japan",
+   "f": [
+    "Embodiment & avatars",
+    "Haptics & multisensory"
+   ],
+   "p": 16,
+   "x": 374,
+   "t": "Illusory body ownership of an invisible body interpolated between virtual hands and feet via visual-motor synchronicity",
+   "g": "5YgNqfYAAAAJ",
+   "o": "A5001678024"
+  },
+  {
+   "n": "David Lindlbauer",
+   "i": "Carnegie Mellon University",
+   "c": "United States",
+   "f": [
+    "3D interaction & input",
+    "AR systems & tracking"
+   ],
+   "p": 7,
+   "x": 237,
+   "t": "A Survey on Remote Assistance and Training in Mixed Reality Environments",
+   "g": "DBkNLiwAAAAJ",
+   "o": "A5058551017"
+  },
+  {
+   "n": "Eduardo Velloso",
+   "i": "The University of Sydney",
+   "c": "Australia",
+   "f": [
+    "3D interaction & input"
+   ],
+   "p": 10,
+   "x": 205,
+   "t": "Fully-Occluded Target Selection in Virtual Reality",
+   "g": "yHHlOiQAAAAJ",
+   "o": "A5087672786"
+  }
+ ],
+ "environment_storytelling": [
+  {
+   "n": "Gustav Bøg Petersen",
+   "i": "Stanford University",
+   "c": "United States",
+   "f": [
+    "Climate & sustainability",
+    "Environmental learning"
+   ],
+   "p": 12,
+   "x": 3658,
+   "t": "The virtual field trip: Investigating how to optimize immersive virtual learning in climate change education",
+   "g": "QCU3NvwAAAAJ",
+   "o": "A5012695740"
+  },
+  {
+   "n": "Eric Klopfer",
+   "i": "Massachusetts Institute of Technology",
+   "c": "United States",
+   "f": [
+    "Environmental learning",
+    "Place-based AR"
+   ],
+   "p": 11,
+   "x": 2574,
+   "t": "Environmental Detectives—the development of an augmented reality platform for environmental simulations",
+   "g": "hnJ7PQgAAAAJ",
+   "o": "A5034996425"
+  },
+  {
+   "n": "Fabio Bruno",
+   "i": "University of Calabria",
+   "c": "Italy",
+   "f": [
+    "Underwater heritage",
+    "Heritage & place storytelling"
+   ],
+   "p": 35,
+   "x": 2235,
+   "t": "Virtual Reality with 360-Video Storytelling in Cultural Heritage: Study of Presence, Engagement, and Immersion",
+   "g": "LI0TrF4AAAAJ",
+   "o": "A5072091689"
+  },
+  {
+   "n": "Dai-In Danny Han",
+   "i": "Zuyd University of Applied Sciences",
+   "c": "Netherlands",
+   "f": [
+    "Heritage & place storytelling",
+    "Place-based AR"
+   ],
+   "p": 17,
+   "x": 2115,
+   "t": "User experience model for augmented reality applications in urban heritage tourism",
+   "g": "qrxKSKgAAAAJ",
+   "o": "A5022468509"
+  },
+  {
+   "n": "Stella Sylaiou",
+   "i": "International Hellenic University",
+   "c": "Greece",
+   "f": [
+    "Heritage & place storytelling"
+   ],
+   "p": 18,
+   "x": 1831,
+   "t": "Exploring the relationship between presence and enjoyment in a virtual museum",
+   "g": "P_1PZ64AAAAJ",
+   "o": "A5039903960"
+  },
+  {
+   "n": "Bernhard E. Riecke",
+   "i": "Simon Fraser University",
+   "c": "Canada",
+   "f": [
+    "Awe & transformative experience"
+   ],
+   "p": 29,
+   "x": 1440,
+   "t": "Are You Awed Yet? How Virtual Reality Gives Us Awe and Goose Bumps",
+   "g": "TiR8mnoAAAAJ",
+   "o": "A5016706227"
+  },
+  {
+   "n": "Minhua Ma",
+   "i": "Falmouth University",
+   "c": "United Kingdom",
+   "f": [
+    "Heritage & place storytelling"
+   ],
+   "p": 13,
+   "x": 1398,
+   "t": "A Review of Augmented Reality Applications for History Education and Heritage Visualisation",
+   "g": "56vU0rZFgmcC",
+   "o": "A5026161106"
+  },
+  {
+   "n": "Amy M. Kamarainen",
+   "i": "Harvard University",
+   "c": "United States",
+   "f": [
+    "Environmental learning",
+    "Place-based AR"
+   ],
+   "p": 17,
+   "x": 1287,
+   "t": "EcoMOBILE: Integrating augmented reality and probeware with environmental education field trips",
+   "g": "Wh9J_PIAAAAJ",
+   "o": "A5041314907"
+  },
+  {
+   "n": "Massimiliano Masullo",
+   "i": "University of Campania \"Luigi Vanvitelli\"",
+   "c": "Italy",
+   "f": [
+    "Soundscapes & urban environments"
+   ],
+   "p": 18,
+   "x": 970,
+   "t": "Immersive virtual reality and environmental noise assessment: An innovative audio–visual approach",
+   "g": "TBpCsxMAAAAJ",
+   "o": "A5029479345"
+  },
+  {
+   "n": "Luigi Maffei",
+   "i": "University of Campania \"Luigi Vanvitelli\"",
+   "c": "Italy",
+   "f": [
+    "Soundscapes & urban environments"
+   ],
+   "p": 17,
+   "x": 956,
+   "t": "Immersive virtual reality in community planning: Acoustic and visual congruence of simulated vs real world",
+   "g": "7cnDBTQAAAAJ",
+   "o": "A5024555080"
+  },
+  {
+   "n": "Selma Rizvić",
+   "i": "University of Sarajevo",
+   "c": "Bosnia and Herzegovina",
+   "f": [
+    "Heritage & place storytelling",
+    "Narrative & cinematic XR"
+   ],
+   "p": 18,
+   "x": 905,
+   "t": "Time Travel to the Past of Bosnia and Herzegovina through Virtual and Augmented Reality",
+   "g": "NviTEr8AAAAJ",
+   "o": "A5071240479"
+  },
+  {
+   "n": "Miguel Barreda-Ángeles",
+   "i": "European Commission (JRC)",
+   "c": "Belgium",
+   "f": [
+    "Immersive journalism",
+    "Narrative & cinematic XR"
+   ],
+   "p": 13,
+   "x": 838,
+   "t": "Virtual reality storytelling as a double-edged sword: Immersive presentation of nonfiction 360°-video is associated with impaired cognitive information processing",
+   "g": "FwNZHw0AAAAJ",
+   "o": "A5004637915"
+  },
+  {
+   "n": "Fabrizio Banfi",
+   "i": "Politecnico di Milano",
+   "c": "Italy",
+   "f": [
+    "Heritage & place storytelling"
+   ],
+   "p": 15,
+   "x": 681,
+   "t": "HBIM, 3D drawing and virtual reality for archaeological sites and ancient ruins",
+   "g": "7OiG1RQAAAAJ",
+   "o": "A5049184075"
+  },
+  {
+   "n": "Anna Carolina Muller Queiroz",
+   "i": "University of Miami",
+   "c": "United States",
+   "f": [
+    "Ocean & marine",
+    "Environmental learning"
+   ],
+   "p": 11,
+   "x": 632,
+   "t": "Participatory research on using virtual reality to teach ocean acidification: a study in the marine education community",
+   "g": "pySPg4IAAAAJ",
+   "o": "A5083226965"
+  },
+  {
+   "n": "Dušanka Bošković",
+   "i": "University of Sarajevo",
+   "c": "Bosnia and Herzegovina",
+   "f": [
+    "Heritage & place storytelling",
+    "Narrative & cinematic XR"
+   ],
+   "p": 6,
+   "x": 558,
+   "t": "Assessing User Experience and Cognitive Workload in Virtual Reality Digital Storytelling",
+   "g": "nJgWCXoAAAAJ",
+   "o": "A5014553261"
+  },
+  {
+   "n": "Adéla Plechatá",
+   "i": "University of Copenhagen",
+   "c": "Denmark",
+   "f": [
+    "Climate & sustainability"
+   ],
+   "p": 11,
+   "x": 484,
+   "t": "A randomized trial testing the effectiveness of virtual reality as a tool for pro-environmental dietary change",
+   "g": "-v2-BnIAAAAJ",
+   "o": "A5033382897"
+  },
+  {
+   "n": "Antonio Miguel Martínez-Graña",
+   "i": "Universidad de Salamanca",
+   "c": "Spain",
+   "f": [
+    "Geoscience & landscape",
+    "Heritage & place storytelling"
+   ],
+   "p": 13,
+   "x": 480,
+   "t": "A virtual tour of geological heritage: Valourising geodiversity using Google Earth and QR code",
+   "g": "YxqghUkAAAAJ",
+   "o": "A5049338292"
+  },
+  {
+   "n": "Gareth W. Young",
+   "i": "Trinity College Dublin",
+   "c": "Ireland",
+   "f": [
+    "Narrative & cinematic XR",
+    "Heritage & place storytelling"
+   ],
+   "p": 10,
+   "x": 470,
+   "t": "Volumetric Video in Augmented Reality Applications for Museological Narratives: A User Study for the Long Room in the Library of Trinity College Dublin",
+   "g": "nXkdkZsAAAAJ",
+   "o": "A5080792245"
+  },
+  {
+   "n": "Géraldine Fauville",
+   "i": "University of Gothenburg",
+   "c": "Sweden",
+   "f": [
+    "Ocean & marine",
+    "Climate & sustainability",
+    "Environmental learning"
+   ],
+   "p": 12,
+   "x": 457,
+   "t": "Underwater virtual reality for marine education and ocean literacy: technological and psychological potentials",
+   "g": "wVe76C8AAAAJ",
+   "o": "A5061859531"
+  },
+  {
+   "n": "Lúcia Pombo",
+   "i": "University of Aveiro",
+   "c": "Portugal",
+   "f": [
+    "Environmental learning",
+    "Place-based AR"
+   ],
+   "p": 19,
+   "x": 423,
+   "t": "Evaluation of a Mobile Augmented Reality Game Application as an Outdoor Learning Tool",
+   "g": "BQSYHDIAAAAJ",
+   "o": "A5050181637"
+  },
+  {
+   "n": "Claudio Aguayo",
+   "i": "Auckland University of Technology",
+   "c": "New Zealand",
+   "f": [
+    "Environmental learning"
+   ],
+   "p": 17,
+   "x": 411,
+   "t": "Using mixed reality (XR) immersive learning to enhance environmental education",
+   "g": "nPseM4EAAAAJ",
+   "o": "A5057098419"
+  },
+  {
+   "n": "Kath Dooley",
+   "i": "University of South Australia",
+   "c": "Australia",
+   "f": [
+    "Narrative & cinematic XR"
+   ],
+   "p": 10,
+   "x": 296,
+   "t": "Storytelling with virtual reality in 360-degrees: a new screen grammar",
+   "g": "BY8idCgAAAAJ",
+   "o": "A5015355406"
+  },
+  {
+   "n": "Jin Yong Jeon",
+   "i": "Hanyang University",
+   "c": "South Korea",
+   "f": [
+    "Soundscapes & urban environments",
+    "Nature & restoration"
+   ],
+   "p": 12,
+   "x": 293,
+   "t": "Psycho-physiological restoration with audio-visual interactions through virtual reality simulations of…",
+   "g": "HhKf49QAAAAJ",
+   "o": "A5070079294"
+  },
+  {
+   "n": "Hyun In Jo",
+   "i": "Hyundai Motor Group",
+   "c": "South Korea",
+   "f": [
+    "Soundscapes & urban environments"
+   ],
+   "p": 7,
+   "x": 276,
+   "t": "Perception of urban soundscape and landscape using different visual environment reproduction methods…",
+   "g": "SYxrXlsAAAAJ",
+   "o": "A5011834183"
+  },
+  {
+   "n": "Daniel Pimentel",
+   "i": "University of Oregon",
+   "c": "United States",
+   "f": [
+    "Conservation & wildlife",
+    "Embodiment & perspective"
+   ],
+   "p": 9,
+   "x": 267,
+   "t": "The effects of embodying wildlife in virtual reality on conservation behaviors",
+   "g": "r1F4HmwAAAAJ",
+   "o": "A5088500104"
+  },
+  {
+   "n": "Alexandros Kleftodimos",
+   "i": "University of Western Macedonia",
+   "c": "Greece",
+   "f": [
+    "Heritage & place storytelling",
+    "Place-based AR"
+   ],
+   "p": 8,
+   "x": 254,
+   "t": "Location-Based Augmented Reality for Cultural Heritage Communication and Education: The Doltso District Application",
+   "g": "YllVpqwAAAAJ",
+   "o": "A5016536147"
+  },
+  {
+   "n": "Sophie Lecheler",
+   "i": "University of Vienna",
+   "c": "Austria",
+   "f": [
+    "Immersive journalism"
+   ],
+   "p": 7,
+   "x": 245,
+   "t": "Feeling the News? The Differential Effects of Immersive Journalism on Emotional Response",
+   "g": "V0Q6j-YAAAAJ",
+   "o": "A5091054007"
+  },
+  {
+   "n": "Néill O'Dwyer",
+   "i": "Trinity College Dublin",
+   "c": "Ireland",
+   "f": [
+    "Narrative & cinematic XR",
+    "Heritage & place storytelling"
+   ],
+   "p": 9,
+   "x": 221,
+   "t": "Virtual Play: Beckettian Experiments in Virtual Reality",
+   "g": "si__lXIAAAAJ",
+   "o": "A5081975353"
+  },
+  {
+   "n": "Fabrizio Galeazzi",
+   "i": "Anglia Ruskin University",
+   "c": "United Kingdom",
+   "f": [
+    "Heritage & place storytelling",
+    "Narrative & cinematic XR"
+   ],
+   "p": 8,
+   "x": 219,
+   "t": "Earthquakes, communities and heritage: Telling stories of resilience through co-designed immersive media",
+   "g": "FwP-4WwAAAAJ",
+   "o": "A5042117655"
+  },
+  {
+   "n": "Maria C. R. Harrington",
+   "i": "University of Central Florida",
+   "c": "United States",
+   "f": [
+    "Nature & restoration",
+    "Environmental learning"
+   ],
+   "p": 8,
+   "x": 216,
+   "t": "The Virtual Trillium Trail and the empirical effects of Freedom and Fidelity on discovery-based learning",
+   "g": "6OAQVyQAAAAJ",
+   "o": "A5011711539"
+  },
+  {
+   "n": "Sanne Kruikemeier",
+   "i": "Wageningen University & Research",
+   "c": "Netherlands",
+   "f": [
+    "Immersive journalism"
+   ],
+   "p": 5,
+   "x": 213,
+   "t": "A first-person promise? A content-analysis of immersive journalistic productions",
+   "g": "gc-jdSYAAAAJ",
+   "o": "A5084456812"
+  },
+  {
+   "n": "Gunnar Liestøl",
+   "i": "University of Oslo",
+   "c": "Norway",
+   "f": [
+    "Heritage & place storytelling",
+    "Place-based AR",
+    "Underwater heritage"
+   ],
+   "p": 7,
+   "x": 173,
+   "t": "Augmented Reality Storytelling – Narrative Design and Reconstruction of a Historical Event in situ",
+   "g": "tEYb3AcAAAAJ",
+   "o": "A5025138995"
+  },
+  {
+   "n": "Kata Szita",
+   "i": "Dublin City University",
+   "c": "Ireland",
+   "f": [
+    "Narrative & cinematic XR"
+   ],
+   "p": 5,
+   "x": 137,
+   "t": "The Effects of Cinematic Virtual Reality on Viewing Experience and the Recollection of Narrative Elements",
+   "g": "Hilg_XQAAAAJ",
+   "o": "A5022824955"
+  },
+  {
+   "n": "Hannah Greber",
+   "i": "University of Vienna",
+   "c": "Austria",
+   "f": [
+    "Immersive journalism"
+   ],
+   "p": 6,
+   "x": 129,
+   "t": "The Worthwhileness of Immersive Journalism—Taking on an Audience Perspective",
+   "g": "YDmu-rYAAAAJ",
+   "o": "A5067472893"
+  },
+  {
+   "n": "Francisco-Julián Martínez-Cano",
+   "i": "Universidad Miguel Hernández de Elche",
+   "c": "Spain",
+   "f": [
+    "Narrative & cinematic XR"
+   ],
+   "p": 8,
+   "x": 37,
+   "t": "The Stigma Machine: A Study of the Prosocial Impact of Immersive VR Narratives on Youth in Spain and Canada",
+   "g": "e92FszoAAAAJ",
+   "o": "A5029072310"
+  },
+  {
+   "n": "Eugene Kukshinov",
+   "i": "University of Waterloo",
+   "c": "Canada",
+   "f": [
+    "Narrative & cinematic XR"
+   ],
+   "p": 6,
+   "x": 33,
+   "t": "Experiential Challenges of and Opportunities for Applying Immersive Technologies with Storytelling",
+   "g": "cKhBtCMAAAAJ",
+   "o": "A5051155150"
+  },
+  {
+   "n": "Joshua A. Fisher",
+   "i": "Ball State University",
+   "c": "United States",
+   "f": [
+    "Narrative & cinematic XR",
+    "Immersive journalism"
+   ],
+   "p": 5,
+   "x": 19,
+   "t": "Epistemic Rhetoric in Virtual Reality Interactive Factual Narratives",
+   "g": "HMhjrdYAAAAJ",
+   "o": "A5049794653"
+  },
+  {
+   "n": "Hannes Rall",
+   "i": "Nanyang Technological University",
+   "c": "Singapore",
+   "f": [
+    "Narrative & cinematic XR",
+    "Heritage & place storytelling"
+   ],
+   "p": 8,
+   "x": 14,
+   "t": "Transforming Singaporean Wayang Kulit for Virtual Reality: A case study in translating traditional artforms to immersive media",
+   "g": "kjeOMOQAAAAJ",
+   "o": "A5087180937"
+  }
+ ]
+}
