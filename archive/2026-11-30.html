@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Monday 30 November 2026</span><span>15 minute read</span><span>Covers 28–30 Nov</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>A UK opposition party wants camera glasses sold only to people with a certified vision impairment, and the government says it is already weighing limits on where they are worn and who can buy them.</li>
+    <li>Twelve years of photographs of Atlantic manta rays off the Yucatán show one in five carrying injuries, most of the human-caused ones from fishing gear, inside protected areas as well as outside.</li>
+    <li>IEEE VR 2027 paper decisions are due today, student volunteer applications open tomorrow, and the 3DUI Contest wants team registrations by 11 December.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Policy</span>
+    <h3>UK Liberal Democrats want camera glasses sold only to people with sight loss</h3>
+    <p>The BBC reports this morning that the Liberal Democrats are asking the UK government to restrict smart-glasses sales before Christmas. Under the party's plan a buyer would need an NHS certificate of vision impairment, selling or passing the glasses on to anyone else would be an offence, and every pair sold would need a recording light and shutter sound that cannot be disabled.</p>
+    <p>This is an opposition proposal, not a bill. The government's position is unchanged from earlier this month, when equalities minister Satvir Kaur said it was looking at restricting the glasses in certain settings and restricting sales to certain users. Meta says its recording light cannot be switched off and that tampering disables the camera.</p>
+    <p class="why"><b>Why it matters</b> Headlines saying the UK "may ban smart glasses" run ahead of the facts, but two of the three largest parties now talk about sales limits. The same question reaches campus: a classroom or lab rule on camera glasses is worth writing before students arrive wearing them. I read a mirror of the BBC article, not the BBC page.</p>
+    <div class="src"><a href="https://shango.media/bbc-restrict-sale-of-smart-glasses-before-its-too-late-say-lib-dems-12100263">BBC (mirror)</a><a href="https://idevice.com/uk-weighs-limits-on-who-can-buy-smart-glasses-with-cameras">iDevice</a><a href="https://9to5mac.com/2026/11/30/uk-may-ban-smart-glasses-as-worldwide-backlash-continues-ahead-of-apples-launch/">9to5Mac (headline only)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Rumour · Hardware</span>
+    <h3>Pico's Space Pro leaks again, two days before its launch event</h3>
+    <p>Road to VR reports that product renders surfaced in a design-awards listing, found by the leaker known as Nori; the listing has since been made private. They show a slim headset with pancake lenses and a separate compute puck on a cable. The listing reportedly gave a weight on the head of 264 g and a 105° field of view. Benchmark results spotted separately suggest a Snapdragon 8 Elite Gen 5 in the puck.</p>
+    <p class="why"><b>Why it matters</b> All of this is unconfirmed. If the weight holds, it is roughly half a Quest 3, bought by moving the battery and processor to the pocket. Price and countries are still unknown; the Beijing event is on 2 December at 14:30 local time.</p>
+    <div class="src"><a href="https://roadtovr.com/pico-space-pro-vr-image-leak-dec-2026/">Road to VR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Samsung's Android XR glasses: on sale 10 December, but order today and wait</h3>
+    <p>VR.org checked the US order pages on Sunday. Every pair ordered now, without prescription lenses, shows an estimated ship date of 14 December or later. Most Gentle Monster colours quote late December and a few quote February or March; Warby Parker's wide Reid frame has slipped to 18 January. Prices start at $395 (Warby Parker) and run $449 to $489 (Gentle Monster).</p>
+    <p class="why"><b>Why it matters</b> These are store estimates, not delivery promises, but they suggest early stock is spoken for. Anyone planning to have a pair in hand for a spring course should order soon.</p>
+    <div class="src"><a href="https://vr.org/articles/samsung-android-xr-glasses-preorders-ship-december-14-gentle-monster-warby-parker-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Steam Link's beta now streams PC VR from Intel Arc graphics</h3>
+    <p>The SteamVR 2.19.5 beta, posted on 25 November, adds Steam Link support for Intel Arc, Iris and recent UHD graphics. Valve calls the build a candidate for full release. Intel's own support page still says VR is unsupported on Arc cards. The only field report VR.org found is one owner of an Arc B580 describing occasional stutter in <i>Half-Life: Alyx</i> at high settings, with no frame rates.</p>
+    <p class="why"><b>Why it matters</b> Budget PCs and many laptops in teaching labs carry Intel graphics. One anecdote is not a benchmark, so test before relying on it.</p>
+    <div class="src"><a href="https://vr.org/articles/steam-link-intel-arc-support-steamvr-2-19-5-beta-b580-owner-test-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>This week</h3>
+    <ul class="short">
+      <li><b>Today</b> Meta's Quest 3S holiday price ($296.99) ends. I/ITSEC, the military simulation and training show, opens in Orlando and runs to 3 December.</li>
+      <li><b>2 Dec</b> Pico's Space Pro event, 14:30 Beijing time (22:30 Pacific on the 1st).</li>
+      <li><b>3 Dec</b> <i>Fabula Rasa</i> and <i>Tin Hearts</i> Act 1 (a $5.99 preorder) reach Quest at 10:00 Pacific; Walkabout's Valhalla Splash arrives the same day.</li>
+      <li><b>10 Dec</b> Samsung's glasses go on general sale; The Game Awards air that evening.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Conservation</span>
+    <h3>One in five Yucatán manta rays carries an injury, and protected areas are not sparing them</h3>
+    <p>Jane Vinesky and colleagues identified 237 Atlantic manta rays from photographs taken at four sites off Mexico's Yucatán Peninsula between 2010 and 2022. Forty-eight were injured. Twenty-five of those had wounds judged to be human-caused, 22 of them from fishing gear. Nine had lost a cephalic lobe, one of the paddle-like fins that funnel plankton into the mouth. Two of the four sites lie inside protected areas, yet injury risk did not differ significantly among the three sites with enough rays to compare.</p>
+    <p class="why"><b>Why it matters</b> The species was only recently recognised as distinct, so baseline data are scarce. The count is a minimum: photographs record survivors only, surveys were seasonal, and causes were inferred from wound shape. Published today in <i>Frontiers in Fish Science</i>; read from the press release.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1153056">EurekAlert</a><a href="https://doi.org/10.3389/frish.2026.1970593">Frontiers in Fish Science</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Deep sea · Ocean tech</span>
+    <h3>The glass salp: the first salp known to live only in the deep</h3>
+    <p>Salps are transparent, barrel-shaped drifters, usually found grazing on algae near the surface. MBARI's remotely operated vehicles first filmed an unfamiliar one in Monterey Bay more than 20 years ago, and Larry Madin, of Woods Hole and MBARI, has now formally described it as <i>Vitreosalpa gemini</i>. It has been seen between 280 and 2,200 metres in Monterey Canyon, off the Pacific Northwest and in the Gulf of California. It swims slowly, forms chains of up to 20 clones, carries twin embryos, and eats detritus and single-celled animals instead of phytoplankton.</p>
+    <p class="why"><b>Why it matters</b> Salps move carbon downward quickly through heavy faecal pellets; a species that feeds at depth is a link in that chain nobody had counted. In <i>Marine Biodiversity</i>; read from Eco Magazine's reprint of the MBARI release, which gives no exact observation count.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/mbari-robots-uncover-first-deep-sea-only-salp-species">Eco Magazine</a><a href="https://www.mbari.org/news/mbari-technology-reveals-remarkable-new-species-of-deep-sea-salp/">MBARI</a><a href="https://doi.org/10.1007/s12526-026-01709-2">Marine Biodiversity</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Behaviour</span>
+    <h3>Sociable dolphins with steady company live longer</h3>
+    <p>Kelley Meehan and colleagues at the University of Queensland analysed 40 years of sightings of 457 Indo-Pacific bottlenose dolphins in Shark Bay, Western Australia, each followed for 2 to 35 years. Individuals that were consistently more sociable, and whose group sizes varied less, lived longer.</p>
+    <p class="why"><b>Why it matters</b> It is a correlation: healthier dolphins may simply socialise more, and each animal was watched for only about five minutes a day on average. In <i>PLOS Biology</i>, 24 November; read from the press release.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1151439">EurekAlert</a><a href="https://doi.org/10.1371/journal.pbio.3004022">PLOS Biology</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Deep sea · Symbiosis</span>
+    <h3>A mud-dwelling mollusc keeps its bacteria in many-layered "dragon balls"</h3>
+    <p><i>Chaetoderma shenloong</i> is a shell-less, worm-shaped mollusc that lives tens of centimetres down in oxygen-free mud at methane seeps in the South China Sea. A team led from Ocean University of China found that cells in its digestive gland hold spheres about 12 micrometres across, wrapped in more than 20 membrane layers, each housing hundreds of sulfur-oxidising bacteria of a single species. The authors call the spheres "dracospheres" and argue they are a new organelle.</p>
+    <p class="why"><b>Why it matters</b> How the spheres work, as a larder or as an oxygen barrier, is untested, since no live animals were studied, and the "organelle" label may be disputed. In <i>Nature Communications</i>; ScienceDaily carried it this weekend. I read a news report from 18 November.</p>
+    <div class="src"><a href="https://www.natureworldnews.com/articles/73921/20261118/deep-sea-mollusk-survives-oxygen-free-mud-farming-bacteria-inside-tiny-dragonball-compartments.htm">Nature World News</a><a href="https://doi.org/10.1038/s41467-026-78965-0">Nature Communications</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Carbon</b> Fresh coverage of an October <i>Science</i> paper from Scripps: stickier, more viscous "marine snow" resists bacterial breakdown, and the team estimates it carries over six times more carbon to depth. The figure is from lab work and simulation. <a href="https://weather.com/2026/11/29/science/environment/gooey-ocean-snow-carries-6-times-more-carbon-to-the-deep-sea">Weather.com</a> <a href="https://doi.org/10.1126/science.adx4170">Science</a></li>
+    <li><b>Pollution</b> Microplastics turned up in the gills or gut of 95 of 120 fish, from four species, landed at Sohar in Oman. Edible tissue was not tested. <a href="https://www.eurekalert.org/news-releases/1153191">EurekAlert</a></li>
+    <li><b>New species</b> A deep-sea bramble shark from the Indian Ocean, <i>Echinorhinus roinee</i>, has been described in the <i>Records of the Zoological Survey of India</i>. Aggregator summary of a Mongabay report only. <a href="https://themorning.science/story/new-to-science-deep-sea-shark-species-found-in-indian-ocean-b807f93651f14de1">The Morning Science</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>IEEE VR: decisions due today, and three more calls open or close before the holidays</h3>
+    <p>The papers page still lists initial notifications for 30 November; it carries no notice that they have gone out. Beyond the poster dates in yesterday's brief (abstract on 2 December, two-page PDF on 7 December), three calls were not covered before. The 3DUI Contest, themed "Beyond Shared Reality: 3D User Interfaces for Shared Spatial Interaction", needs team registration by 11 December and a two-page abstract with a 3 to 5 minute video by 16 December; teams may have up to ten members. Panel proposals are due on 18 December. Student volunteer applications open tomorrow and close on 9 January, though the form is not yet linked.</p>
+    <p class="why"><b>Why it matters</b> For CHI 2027, the conference's own page confirms the dates I gave second-hand yesterday: resubmissions on 3 December and final notifications on 17 December.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/contribute/papers/">Papers</a><a href="https://ieeevr.org/2027/contribute/3dui-contest/">3DUI Contest</a><a href="https://ieeevr.org/2027/contribute/Panels/">Panels</a><a href="https://ieeevr.org/2027/contribute/student-volunteers/">Student volunteers</a><a href="https://chi2027.acm.org/authors/papers/">CHI papers</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Brain input · Pilot</span>
+    <h3>Selecting objects in mixed reality with brain signals: feasible, barely</h3>
+    <p>arXiv's newest listing is still Thursday's, so today's papers are from earlier in November. Pan and colleagues tested a brain-computer interface in a headset: 25 targets in a 5×5 grid briefly disappear by row and column, and the brain's P300 response to the attended target, read from three scalp electrodes, picks the cell. Six adults took part. The decoder chose the right cell in 18 of 48 held-out trials, where chance would give about two. Using the real objects as cues, instead of uniform spheres, made no measurable difference (9 of 24 correct either way).</p>
+    <p class="why"><b>Why it matters</b> About 38% accuracy is far from usable, and six people cannot show whether cue design matters, as the authors say.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.13906">arXiv 2611.13906</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Education · Experiment</span>
+    <h3>Adaptive VR against plain VR against the classroom, with 120 pupils</h3>
+    <p>Srinivasa and colleagues assigned 120 secondary pupils (mean age 14.3) from three Indian schools to a solar-system lesson delivered one of three ways: Quest 2 VR whose difficulty adapts from interaction logs, the same VR without adaptation, or ordinary teaching. Knowledge was tested up to a month later. The abstract reports mean gains of 38.4, 31.2 and 10.7, without saying outright which group is which, and significantly better one-month retention.</p>
+    <p class="why"><b>Why it matters</b> A one-month follow-up and a plain-VR control are both rarer than they should be. The interesting comparison is the small gap between the two VR groups, and the abstract gives no test for it.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.13774">arXiv 2611.13774</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Wellbeing</b> "Reflective Nature Experiences in Virtual Reality" (Ghasemi and colleagues): an accessible nature scene with guided breathing; in a ten-person pilot, continuous movement felt more immersive than teleporting. No statistics in the abstract. <a href="https://arxiv.org/abs/2611.08167">arXiv 2611.08167</a></li>
+      <li><b>Vision paper</b> "From XR Sketches to CAD: Preserving Design Intent with AI" (Trudi Di Qi): six pages on telling a wobbly stroke from a deliberate one when turning headset sketches into editable CAD. No study; submitted to a workshop at IEEE AIxVR 2027. <a href="https://arxiv.org/abs/2611.20245">arXiv 2611.20245</a></li>
+      <li><b>Perception</b> "Audiovisual Disparities in VR: Impact on Spatial Perception" (Bernal-Berdun and colleagues): people readily notice a sound placed away from its visual source in controlled tests, but much less once they have a task to do. No sample size in the abstract; the DOI points to ISMAR 2025. <a href="https://arxiv.org/abs/2611.09238">arXiv 2611.09238</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 30 November 2026. A fairly quiet Monday after the US holiday weekend: UploadVR's feed shows nothing newer than Friday, and arXiv's cs.HC listing has not updated since 26 November, so the research papers are from earlier this month. Many pages could not be opened in this run (UploadVR's front page, The Ghost Howls, 9to5Google's Android XR guide, AR Insider, Auganix, the EurekAlert front page, BrightSurf, phys.org, NOC, and article pages at 9to5Mac, the BBC, WHOI, Scripps, ScienceDaily and Frontiers), so some items rest on a press release, a mirror or a secondary report; each says what was read. Rumours are labelled. Research items are summarised from abstracts or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
