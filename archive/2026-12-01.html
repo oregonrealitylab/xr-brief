@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Tuesday 1 December 2026</span><span>15 minute read</span><span>Covers 28 Nov – 1 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Somnium Space will turn its social VR world into a launcher for PC VR mods on 17 December, with Flat2VR Studios as launch partner, while Pico unveils its Space Pro headset tonight, Pacific time.</li>
+    <li>A month-long Atlantic expedition found sunken Sargassum in every seafloor photograph taken below 4 km, adding more than three times the carbon that the animals living there normally hold.</li>
+    <li>IEEE VR 2027 poster abstracts are due tomorrow, demos on 7 December and tutorials on 9 December; the student volunteer form that was due to open today is still marked "TBA".</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Somnium Space becomes a front door for PC VR mods</h3>
+    <p>At its Connect event in Prague on 28 November, Somnium Space announced Dreamport: a launcher inside its social VR platform for finding, downloading and starting PC VR mods of flat-screen games, in your avatar and with friends. It arrives on 17 December. Flat2VR Studios is the launch partner, starting with <i>Roboquest VR</i> and <i>I Am Your Beast VR</i> in December. Community-made Dreamports are free, but users must own the underlying game, and the files stay on their own PC.</p>
+    <p class="why"><b>Why it matters</b> VR mods are among the richest PC VR content and among the hardest to install, so a single launcher is a real convenience for a lab. Neither outlet has tried it, and how mods are vetted is unstated. Somnium is restricted to adults.</p>
+    <div class="src"><a href="https://roadtovr.com/somnium-space-pc-vr-mod-launcher/">Road to VR</a><a href="https://vr.org/articles/somnium-space-dreamport-pc-vr-mod-launcher-december-17-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Hardware · Update</span>
+    <h3>Pico Space Pro: the event is tonight, and one well-known developer has already left</h3>
+    <p>Pico's launch event starts at 14:30 Beijing time on 2 December, which is 22:30 Pacific tonight. New since yesterday's leak item: a JD.com listing, screenshotted by the Chinese outlet AR Circle, reportedly shows sales opening the same day, and the US reseller Knoxlabs has pulled a $2,899 enterprise listing at Pico's request. Pico itself has claimed MicroOLED displays near 4,000 pixels per inch and 12 ms latency; price and weight are unannounced.</p>
+    <p>Meanwhile <i>Walkabout Mini Golf</i>'s next course lands on 3 December everywhere except Pico: its studio said on 10 November that testing and release costs there now exceed what it earns.</p>
+    <p class="why"><b>Why it matters</b> The retail listings are second-hand reports, and $2,899 was a reseller's enterprise price, not Pico's. Check the software library before buying hardware for a course.</p>
+    <div class="src"><a href="https://vr.org/articles/walkabout-mini-golf-valhalla-splash-december-3-skips-pico-space-pro-event-2026">VR.org</a><a href="https://vr.org/vr-release-dates">VR.org release dates</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Snap says its Specs are "starting to ship"</h3>
+    <p>VR.org noticed that Snap's store FAQ changed around Thanksgiving. Preorder customers will be emailed an invitation to complete their purchase as stock becomes available; new orders ship in early 2027. Specs cost $2,195, or $2,395 with the cellular charging case. Snap has issued no press release and given no unit numbers.</p>
+    <p class="why"><b>Why it matters</b> True see-through AR glasses are reaching paying customers in the same month as Samsung's far cheaper camera glasses, at more than five times the price. A quiet FAQ edit, with no announcement, suggests small volumes.</p>
+    <div class="src"><a href="https://vr.org/articles/snap-specs-starting-to-ship-preorders-new-orders-early-2027">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>A Windows desktop on Quest over a plain USB-C cable</h3>
+    <p>Recent versions of Microsoft's Mixed Reality Link app let a Windows 11 PC stream its desktop to a Quest 3 or 3S through a USB-C data cable, with no Wi-Fi, QR code or PIN. Switch on "USB connection for apps" in the headset's Link settings, plug in, and pair. Microsoft announced it on 5 November.</p>
+    <p class="why"><b>Why it matters</b> Campus Wi-Fi is the usual reason wireless desktop streaming fails in a classroom. The feature is still rolling out, so check your own headsets.</p>
+    <div class="src"><a href="https://vr.org/articles/quest-virtual-display-mixed-reality-link-usb-cable-computer-inputs-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>The next ten days</h3>
+    <ul class="short">
+      <li><b>Tonight</b> Pico's Space Pro event, 22:30 Pacific.</li>
+      <li><b>3 Dec</b> VR Forever Awards winners, and the start of a SteamVR festival (to 9 December) with over 220 games. <i>Fabula Rasa</i>, <i>Tin Hearts</i> Act 1 and Valhalla Splash release.</li>
+      <li><b>7 Dec</b> Somnium Space returns to Steam in free early access.</li>
+      <li><b>Money</b> Virtuix, maker of the Omni One treadmill, reports $4.96 million in cash against a $6.4 million quarterly loss, with going-concern language, and its Marine Corps trainer has slipped to early 2027. <a href="https://vr.org/articles/virtuix-fireteam-trainer-quantico-early-2027-10-q-cash-5-million-2026">VR.org</a></li>
+      <li><b>10 Dec</b> The Game Awards, 16:30 Pacific. Best VR/AR nominees: <i>Forefront</i>, <i>Into the Radius 2</i>, <i>Little Nightmares VR</i>, <i>TMNT: Empire City</i> and <i>Thief VR</i>; voting closes on the 9th. Samsung's glasses go on sale.</li>
+      <li><b>About 11 Dec</b> Winners of Meta's VR Start developer competition. VR.org counted 2,105 entries, three times last year's; Meta has not confirmed the figure.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://roadtovr.com/vr-forever-awards-steam-discounts-dec-2026/">Road to VR: VR Forever</a><a href="https://roadtovr.com/game-awards-2026-best-vr-games/">Road to VR: Game Awards</a><a href="https://vr.org/articles/meta-vr-start-competition-2105-entries-20-prizes-one-in-three-web-2026">VR.org: VR Start</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>3 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Carbon · Deep sea</span>
+    <h3>Sinking Sargassum is carpeting the abyss beneath the Atlantic belt</h3>
+    <p>Linda Amaral-Zettler and colleagues at the Dutch sea research institute NIOZ spent a month in 2024 following the Great Atlantic Sargassum Belt from the surface to the seabed. Traps at 100 metres caught about 5 tonnes of the seaweed per square kilometre per day. Deeper than 4 km, Sargassum appeared in every seafloor photograph (an earlier survey found it in about one in seven), at an estimated 17 tonnes per square kilometre. That is roughly 380 milligrams of carbon per square metre, more than three times the carbon normally held in living things on that seabed.</p>
+    <p class="why"><b>Why it matters</b> This is a direct measure of where part of the belt ends up. It is not yet a carbon-storage claim: the seaweed loses about half its carbon on the way down, and what happens to the rest, and to the animals beneath it, is unknown. In <i>PNAS</i>, published yesterday; read from the press release, which does not give photo or trap counts.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1153820">EurekAlert</a><a href="http://dx.doi.org/10.1073/pnas.2616353123">PNAS</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Coastal</span>
+    <h3>Chesapeake Bay's 2026 dead zone was among the smallest on record</h3>
+    <p>The Virginia Institute of Marine Science's annual report card puts this summer's low-oxygen zone in the lowest 10% of years since 1985 for peak size and overall severity, and in the shortest 20% for duration. The spring forecast was almost exact: 530 cubic-kilometre-days predicted, 533 estimated. Likely causes: low river flow, a cooler and windier summer, and long-running nutrient cuts.</p>
+    <p class="why"><b>Why it matters</b> Good news with limits: the figures come from a daily model, weather did much of the work, and bottom water has warmed by about 2°F since the late 1980s. A report, not a journal paper.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1153864">EurekAlert</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Vents · Origins of life</span>
+    <h3>Hydrothermal chimney minerals make cyanide from an amino acid</h3>
+    <p>Zening Yang, Ryuhei Nakamura and colleagues at the Institute of Science Tokyo powdered copper-rich sulfide chimney rock from the Iheya North vent field in the Okinawa Trough and mixed it with glycine in alkaline, oxygen-free water. Free cyanide appeared within a day: about 451 nanomolar at 25°C, and about 3.4 times more at 10°C. Isotope labelling confirmed it came from the glycine.</p>
+    <p class="why"><b>Why it matters</b> Cyanide is a starting material in many proposed routes to life's building blocks; here it forms on the seafloor, and better in the cold. These are bench experiments, and the release's link to Enceladus is speculation. In <i>Communications Chemistry</i>, 25 November; read from the press release.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1153725">EurekAlert</a><a href="http://dx.doi.org/10.1038/s42004-026-02263-5">Communications Chemistry</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Climate</b> Deep reefs at 90 to 150 metres are losing their shelter: in simulated temperatures for 1993 to 2023, marine heatwaves reached more than half of tropical reef area in 8 of the 13 years from 2010. Simulation only; <i>Geophysical Research Letters</i>, reported 11 November. <a href="https://ecomagazine.com/news/coastal/deep-reefs-no-longer-safe-from-marine-heatwaves-study-finds/">Eco Magazine</a></li>
+    <li><b>New species</b> A scale worm, <i>Yaplagisca bidentata</i>, in a new genus, described from one specimen found on a glass sponge collected at 932 metres on Yap Seamount in 2014. <a href="https://www.eurekalert.org/news-releases/1153701">EurekAlert</a></li>
+    <li><b>Nutrients</b> From 418 aerosol samples on 21 cruises plus a model, organic nitrogen makes up about 27% of the nitrogen falling on the ocean from the air (12.8 million tonnes a year), a share most ocean models leave out. <i>Science</i>, 20 November. <a href="https://www.eurekalert.org/news-releases/1152829">EurekAlert</a></li>
+    <li><b>Caution</b> ScienceDaily's "lakes beneath the Red Sea", dated 25 November, describes a paper from June 2022. <a href="https://www.sciencedaily.com/releases/2026/11/261125045259.htm">ScienceDaily</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>IEEE VR 2027: poster abstracts tomorrow, two calls not yet covered, and a form still missing</h3>
+    <p>Poster titles and abstracts of 100 to 120 words are due tomorrow, 2 December, with the two-page PDF on 7 December. Two calls this brief has not covered: research demos need a two-page abstract, a layout sketch and a one-to-two-minute video by 7 December, and tutorial proposals are due on 9 December, with decisions on the 16th. Student volunteer applications were scheduled to open today and close on 9 January, but the page still lists the form as "TBA".</p>
+    <p class="why"><b>Why it matters</b> The papers page still lists initial notifications for 30 November without saying they went out; revised papers are due on 31 December. The CHI 2027 site could not be opened today.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/contribute/posters/">Posters</a><a href="https://ieeevr.org/2027/contribute/demos/">Demos</a><a href="https://ieeevr.org/2027/contribute/tutorials/">Tutorials</a><a href="https://ieeevr.org/2027/contribute/student-volunteers/">Student volunteers</a><a href="https://ieeevr.org/2027/contribute/papers/">Papers</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Cybersickness · Exploratory</span>
+    <h3>Does tinting the headset view ease cybersickness?</h3>
+    <p>Akantuge, Shaharyar and Rebenitsch laid red, green, blue or grey colour overlays over a VR treasure-hunt task, within subjects; 19 people were recruited and 16 completed all four sessions. Symptoms fell mid-session after the overlay came on in 58% of sessions. Green showed the most favourable symptom course and blue the least, yet blue was the overlay participants liked best, and grey was disliked for getting in the way.</p>
+    <p class="why"><b>Why it matters</b> A tint costs nothing and does not narrow the view. But 16 people, with no untinted comparison mentioned in the abstract, is a lead, not a result. The gap between what helped and what people preferred is the interesting part.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1947946/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Input · System</span>
+    <h3>MidasTUI: any object in your hand becomes a controller for smart glasses</h3>
+    <p>Wen Ying and colleagues use the glasses' own camera and a temporal classifier to notice when the wearer picks up and moves an everyday object, then decide whether it should act as a slider, a mouse or a keypad; an earbud case as a mouse is their example. They report that it generalises to new objects and new users, and that in a comparison study people found it less tiring and easier to control than mid-air gestures.</p>
+    <p class="why"><b>Why it matters</b> Display glasses are shipping without a settled input method. The abstract gives no participant count or numbers. arXiv's cs.HC listing still showed 26 November as its newest day when read today.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.34945">arXiv 2611.34945</a><a href="https://midastui.github.io/">Project page (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Training</b> "Virtual Reality Bites" (Pagano and colleagues, accepted in <i>Frontiers in Virtual Reality</i>): 47 people, randomised to a control scene, a be-the-dog perspective exercise or a tutorial, then asked to approach an aggressive virtual Labrador. Only the tutorial group kept further away than controls (p = 0.02); perspective-taking had no significant effect. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1943436/full">Frontiers</a></li>
+      <li><b>AR outdoors</b> "Evaluating Strategies for Multimodal Bidirectional Interactions between Pedestrians and AVs" (Clérigo and colleagues): a survey of 124 people favoured AR cues that make a self-driving vehicle's motion or warnings explicit, simple voice commands and familiar gestures. <a href="https://arxiv.org/abs/2611.33581">arXiv 2611.33581</a></li>
+      <li><b>Brain input</b> Baker and colleagues: EEG from 23 people doing a VR target-detection task predicted, before the response, whether a decision was correct at 61.4% (chance 50%), and only under high workload. Team benefits are simulated. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1971503/full">Frontiers</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 1 December 2026. A quiet day for XR: nothing dated 1 December could be read, so the industry section draws on 26–30 November stories not yet covered here. Many pages could not be opened in this run: the front pages of Road to VR, UploadVR, The Ghost Howls (and its 30 November roundup), 9to5Google's Android XR guide, AR Insider and Auganix; the listing pages of ScienceDaily, EurekAlert, The Morning Science, BrightSurf, NOC, Scripps, MBARI, Eco Magazine and phys.org; the IEEE VR and CHI 2027 home pages; and several arXiv abstracts. Articles were found by search instead, and each item says what was read. Second-hand reports are labelled. Research items are summarised from abstracts or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
