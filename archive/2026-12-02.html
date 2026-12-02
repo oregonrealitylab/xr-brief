@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Wednesday 2 December 2026</span><span>15 minute read</span><span>Covers 30 Nov – 2 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Pico's Space Pro launched in China today at 15,999 yuan (about $2,400): a 264-gram headset wired to a 390-gram pocket computer, with no date or price for any other country.</li>
+    <li>Metre-scale robot mapping of the Cascadia fault off Oregon and Northern California found fresh breaks in the seabed, evidence that great earthquakes there can rupture all the way up to the trench.</li>
+    <li>IEEE VR 2027's student volunteer form is now live, CHI 2027 revised papers are due tomorrow, and a 60-person study finds a gradual AR-to-VR transition raises presence only slightly over a hard cut.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Launch · Update</span>
+    <h3>Pico Space Pro is official: about $2,400 in China, and most of the weight is in your pocket</h3>
+    <p>Pico unveiled the headset in Beijing today and opened sales in China only. Road to VR and VR.org both report 15,999 yuan for 256GB and 17,499 yuan for 512GB. Pico's spec sheet lists two MicroOLED panels at 3,840 × 3,552 per eye, a 105° by 85° field of view, eye and hand input by default (controllers are a 699-yuan extra), and 2 to 2.5 hours of battery.</p>
+    <p>The headset weighs 264 grams because the processor and battery sit in a 390-gram tethered unit. Pico claims passthrough delay under 10 milliseconds.</p>
+    <p class="why"><b>Why it matters</b> This is the lightest high-resolution headset on sale, but the figures are Pico's own, neither outlet has worn it, and a launch outside China "next year" is a report, not an announcement.</p>
+    <div class="src"><a href="https://roadtovr.com/pico-space-pro-launch-date-specs-price/">Road to VR</a><a href="https://vr.org/articles/pico-space-pro-china-launch-15999-yuan-264-grams-no-us-date-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Google's "Glasses" companion app is out, nine days before the hardware</h3>
+    <p>Google released the phone app for its Android XR glasses yesterday on Android and iOS, in the US and South Korea. It handles pairing, gestures, Gemini and camera settings, and an Apps page offering Maps, Translate, Meet and YouTube Music. Android phones need Android 17 or later, on unnamed "select" devices.</p>
+    <p class="why"><b>Why it matters</b> iPhone support from the first day matters for a mixed classroom. The feature list (translation in 70+ languages, 3K video) comes from the store listing, not from testing.</p>
+    <div class="src"><a href="https://9to5google.com/2026/12/01/glasses-app-from-google/">9to5Google</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Policy</span>
+    <h3>A UK party wants camera glasses sold only to blind and partially sighted people</h3>
+    <p>On 30 November the Liberal Democrats proposed restricting sales of camera-equipped smart glasses to buyers with a vision-impairment certificate or NHS assessment and ending the "legitimate interest" basis for training AI on footage. It is not law: the party is not in government. The government's written answer of 24 November called a blanket ban disproportionate, though the Home Office says it is considering measures. Separately, the Australian state of Victoria has ordered students to switch off and store smart glasses in every school from 28 January 2027.</p>
+    <p class="why"><b>Why it matters</b> As written, the plan has no exception for research, teaching or workplace use. Worth watching if you have UK collaborators.</p>
+    <div class="src"><a href="https://vr.org/articles/uk-lib-dem-plan-camera-smart-glasses-blind-partially-sighted-buyers-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Mercedes will route calls and directions to Meta's glasses from 2027</h3>
+    <p>Mercedes-Benz and Meta announced yesterday that compatible Meta AI glasses will connect to Mercedes cars: calls, directions and messages go to the glasses while music stays on the speakers. The US rollout is planned for 2027 on models with the MB.OS system and a front passenger display. It is audio only, no glasses models are named, and the fine print says the technology is still in development.</p>
+    <p class="why"><b>Why it matters</b> VR.org points out that California and Florida laws from 1973 restrict headsets or listening devices while driving and say nothing about open-ear glasses. An untested question, and a ready-made seminar case.</p>
+    <div class="src"><a href="https://vr.org/articles/mercedes-benz-meta-ai-glasses-2027-models-features-headset-laws-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>The next two weeks</h3>
+    <ul class="short">
+      <li><b>3 Dec</b> VR Forever Awards and the SteamVR festival begin; <i>Fabula Rasa</i>, <i>Tin Hearts</i> Act 1 and <i>Walkabout Mini Golf</i>'s Valhalla Splash release.</li>
+      <li><b>This month</b> <i>Batman: Arkham Shadow</i> joins the Horizon+ subscription ($8 a month, with a one-month free trial). <a href="https://roadtovr.com/batman-arkham-shadow-horizon-plus-quest-3-free-trial/">Road to VR</a></li>
+      <li><b>8 Dec</b> VR Games Showcase, 11:00 Pacific on YouTube: more than 20 titles, mostly for 2027. <a href="https://roadtovr.com/vr-games-showcase-dec-26-games-quest-psvr-2-steam-frame/">Road to VR</a></li>
+      <li><b>9 Dec</b> The UK petition to ban recording glasses closes; it had about 11,000 of the 100,000 signatures needed for a debate.</li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses go on sale; The Game Awards, 16:30 Pacific.</li>
+      <li><b>14 Dec</b> <i>Iron Rebellion</i> arrives on PS VR2. <b>17 Dec</b> Somnium's Dreamport mod launcher.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Geology · Hazards</span>
+    <h3>The Cascadia fault leaves fresh scars on the seabed, right up to the trench</h3>
+    <p>Janet Watt of the US Geological Survey and colleagues at MBARI combined ship-based seismic imaging with metre-scale maps from two MBARI autonomous vehicles, gathered in 2021 and 2023 over central and southern Cascadia, about 3,000 metres down. They found fault scarps (sharp steps in the seafloor) and distinctively deformed sediment along the shallow frontal fault, and tied them to the deeper megathrust structure.</p>
+    <p class="why"><b>Why it matters</b> Whether slip reaches the trench strongly affects how large a tsunami is, and Cascadia's shallow fault has been hard to observe. The article gives no displacement figures or earthquake dates: a clue for hazard models, not a forecast. In <i>AGU Advances</i>; read from the institute's article.</p>
+    <div class="src"><a href="https://www.mbari.org/news/new-research-reveals-how-mega-earthquakes-alter-the-seafloor-in-the-pacific-northwest/">MBARI</a><a href="https://doi.org/10.1029/2026AV002400">AGU Advances</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Carbon · Ocean technology</span>
+    <h3>Water discharged by ocean carbon capture stressed mussels within 48 hours</h3>
+    <p>Direct ocean carbon capture strips dissolved carbon from seawater and returns water that is lower in carbon and higher in pH. Guy Hooper, Helen Findlay and colleagues at Plymouth Marine Laboratory and the University of Exeter kept Mediterranean mussels for 48 hours in water with 40%, 60% or 80% of that carbon removed. At 60% and 80% the mussels spawned in every tank and often clamped shut; at 80% their oxygen use fell 59%. At 40% there was no spawning. Most measures recovered after two days in ordinary seawater.</p>
+    <p class="why"><b>Why it matters</b> It is a first biological test of a technology now seeking permits. The limits are large: one batch of mussels, a short exposure during the natural spawning season, and mineral particles that clouded the water may be the real cause. Pilot-scale discharge should dilute within metres. In <i>ICES Journal of Marine Science</i>; read from a news report that gives no animal counts.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/world-first-study-finds-mussels-stressed-by-ocean-carbon-removal-technology/">Eco Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Climate</span>
+    <h3>Warming made an El Niño this strong about six times more likely, a study estimates</h3>
+    <p>Aditya Sengupta, Andrew King and Mandy Freund at the University of Melbourne compared climate-model runs of today's world with a pre-industrial one. Their index measures the central-eastern Pacific against the rest of the tropics, removing background warming. An event of the forecast strength moves from roughly once in 2,000 years to about once in 300.</p>
+    <p class="why"><b>Why it matters</b> Attribution is rarely attempted for El Niño itself. The range is wide (3 to 18 times), and the "strongest on record" framing rests on a forecast index value of 3.23°C, not on an observed peak. In <i>Environmental Research Letters</i>; read from a news report.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/climate-change-made-the-2026-el-nino-six-times-more-likely-study-finds/">Eco Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Marine mammals</span>
+    <h3>Southern resident killer whales eat more than Chinook salmon</h3>
+    <p>Anaïs Remili and colleagues, including NOAA scientists, matched fatty acids stored in the whales' blubber against those of salmon and other local fish. Blubber records diet over a longer period than prey scraps or faecal samples. Chinook is still the largest share, and its share rises when Chinook are abundant, but coho, chum and groundfish such as Pacific halibut contribute substantially.</p>
+    <p class="why"><b>Why it matters</b> Recovery plans for this population of 76 whales centre on Chinook; the authors argue for managing prey more broadly without downgrading Chinook. The report gives no diet percentages or sample sizes. In <i>Marine Mammal Science</i>.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/fatty-acid-study-reveals-broader-diet-of-southern-resident-killer-whales">Eco Magazine</a><a href="https://doi.org/10.1111/mms.70301">Marine Mammal Science</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Corals</b> Headline only: phys.org reports that one reef coral species showed signs of rapid adaptation to warming and a second did not. The article could not be opened, so species, place and method are unverified. <a href="https://themorning.science/story/one-reef-coral-species-showed-signs-of-rapid-adaptation-to-warming-but-another-d-b9796845cb87638a">The Morning Science</a></li>
+    <li><b>Headlines only</b> Woods Hole's news page leads with two undated releases that could not be opened: young emperor penguins meeting industrial krill fishing, and how an ecosystem forms on the sunken liner SS United States. <a href="https://www.whoi.edu/news-insights/">WHOI</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>IEEE VR volunteer form is live; CHI 2027 revisions are due tomorrow</h3>
+    <p>IEEE VR 2027 (Melbourne, 27 February to 3 March): the student volunteer page, which said "TBA" yesterday, now links an application form. It closes on 9 January, with decisions on 30 January; volunteers work 25 to 30 hours, and housing is not guaranteed. Poster abstracts are due today, with poster PDFs and demos on 7 December and tutorials on the 9th. The papers page still does not say whether the 30 November notifications went out.</p>
+    <p>CHI 2027 (Pittsburgh, 10 to 14 May): revised papers are due 3 December and decisions come on 17 December. Digital Experience Competition prototypes are due 4 December.</p>
+    <p class="why"><b>Why it matters</b> All deadlines are "anywhere on Earth" time. The CHI home page contradicts itself, with banners saying this week's two deadlines have passed beside countdowns still running; check the submission system.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/contribute/student-volunteers/">IEEE VR student volunteers</a><a href="https://ieeevr.org/2027/">IEEE VR 2027</a><a href="https://ieeevr.org/2027/contribute/papers/">Papers</a><a href="https://chi2027.acm.org/">CHI 2027</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Transitions · User study</span>
+    <h3>Stepping through a television from AR into VR: a small gain in presence</h3>
+    <p>Toru Kowada, Yuki Uranishi and colleagues built a transition around a physical TV that stays recognisable in both AR and VR, so users pass through it gradually instead of cutting to black. In a 2×2 between-subjects study with 60 people, the continuous transition scored 0.38 points higher on a 7-point presence questionnaire than the abrupt cut, with a 95% interval of 0.00 to 0.75. Doing the AR task three times instead of once made no clear difference.</p>
+    <p class="why"><b>Why it matters</b> An interval that touches zero is weak support, and the authors report it plainly. Submitted to TVCG, not yet reviewed.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.40252">arXiv 2611.40252</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Adaptive media</span>
+    <h3>FRAME VR: a film that recuts itself from your face, and almost nobody notices</h3>
+    <p>Swethasree Sribabu and colleagues run the whole system on a standalone headset: at each cut it compares the viewer's nose wrinkling and upper-lip raising with their resting face and picks the next scene. Across 36 viewers and three films, the scene moved in the intended direction on 36 of 51 usable choices (71%), but only 51 of 108 choice points were usable. Just 4 of 35 respondents thought a film had responded to them.</p>
+    <p class="why"><b>Why it matters</b> Headset face sensors can steer content without the viewer's awareness. That is the design goal, and it is also a consent question.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.41597">arXiv 2611.41597</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Medical AR</span>
+    <h3>Remote ultrasound guidance: a phone can stand in for the headset</h3>
+    <p>Elizabeth Klosa, Septimiu Salcudean and colleagues have an expert sonographer guide a novice's probe remotely. They replaced the mixed-reality headset with a smartphone, adding visual cues to make up for lost stereo depth. In a simulated scan, phone setups in which the novice aligned a virtual copy of the probe matched the headset on alignment error, usability and image quality; aligning the physical probe did worse.</p>
+    <p class="why"><b>Why it matters</b> If the phone result holds, tele-ultrasound gets far cheaper to deploy. The abstract gives no participant numbers.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.39152">arXiv 2611.39152</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim</h3>
+    <ul class="short">
+      <li><b>Immersive analytics</b> "Design Patterns for Ubiquitous, Immersive, and Situated Analytics" (Elmqvist, Butcher and Ritsos): 13 expert-curated patterns covering interaction at a distance, the analyst's body and sensemaking, demonstrated on one application. No user study. <a href="https://arxiv.org/abs/2611.40717">arXiv 2611.40717</a></li>
+      <li><b>Surgical planning</b> D'Angelo and colleagues: tablet AR for planning deep-brain-stimulation electrode paths. Lay users and clinicians (numbers not in the abstract) rated usability at 73.3 on the System Usability Scale, with sub-millimetre accuracy in about two minutes per path. <a href="https://arxiv.org/abs/2611.39957">arXiv 2611.39957</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 2 December 2026. The listing pages could not be fetched directly in this run, so most were reached through search. Not opened: 9to5Google's Android XR guide and the Auganix front page (one article from each was read), EurekAlert's home page, The Morning Science topic pages, NOC, Scripps, the Eco Magazine and phys.org listings, Nature and Science ocean pages, and individual arXiv abstract pages (arXiv items come from the abstracts on the 1 December listing). Second-hand reports are labelled. Research items are summarised from abstracts or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
