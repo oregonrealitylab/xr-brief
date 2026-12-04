@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Friday 4 December 2026</span><span>15 minute read</span><span>Covers 2 – 4 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Snap's $2,195 Specs AR glasses reached pre-order customers yesterday, and the first reviews measure about one hour of actual AR per charge.</li>
+    <li>In a 22-hour field experiment in a Norwegian bay, playing recorded offshore wind turbine noise underwater made some groups of phytoplankton grow several times faster; nobody yet knows why.</li>
+    <li>A paper accepted to IEEE VR 2027 lets headset users grab a whole region of objects at once with eyes and a half-closed pinch, the fastest of three triggers tested but the one most prone to firing by accident.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Snap Specs ship, and reviewers get about an hour of AR per charge</h3>
+    <p>Snap began shipping its standalone AR glasses to pre-order customers on 3 December: $2,195 in the US, £1,995 in the UK, €2,295 in France. New orders ship in early 2027. The glasses weigh roughly 135 grams, show a 51-degree field of view and launch with nearly 50 Lenses (Snap's word for apps).</p>
+    <p>Snap claims four hours of mixed use but "nearly one hour" of continuous AR. VR.org's summary of the first reviews matches the lower figure: Engadget's unit fell from full to 40% in about 30 minutes, and Android Authority estimated an hour of real use. Both report hand-tracking misfires.</p>
+    <p class="why"><b>Why it matters</b> This is the first consumer see-through AR computer with no puck or phone. Snap's developer documents say the glasses throttle frame rate as they heat up, so plan classroom or study sessions in tens of minutes. The review figures are second-hand; the reviews themselves were not opened.</p>
+    <div class="src"><a href="https://roadtovr.com/specs-ar-glasses-shipping-date-us-uk-france-2027/">Road to VR</a><a href="https://vr.org/articles/snap-specs-first-reviews-about-an-hour-of-ar-power-budget-2026">VR.org</a><a href="https://auganix.org/ar-news-snap-specs-ar-glasses-shipping">Auganix</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report</span>
+    <h3>Steam Frame climbs to 8.76% of Steam's VR headsets while VR use overall dips</h3>
+    <p>Valve's November hardware survey, as analysed by VR.org, puts Steam Frame at 8.76% of VR headsets seen on Steam, up 3.27 points in its second full month and fifth overall, just behind the Valve Index at 9.72%. Quest 3 leads at 25.80%. The share of all Steam users with any VR headset dropped from 1.75% to 1.58%.</p>
+    <p class="why"><b>Why it matters</b> Frame is growing inside a pool that shrank this month. The survey is optional, counts connected headsets, not sales, and Valve often revises it: October's Frame figure was later changed from 4.13% to 5.49%.</p>
+    <div class="src"><a href="https://vr.org/articles/steam-frame-november-survey-8-76-percent-vr-share-falls-1-58-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Policy</span>
+    <h3>UK Liberal Democrats propose selling camera glasses only to blind and partially sighted people</h3>
+    <p>The plan, published on 30 November, would restrict camera-equipped smart glasses to buyers with a vision-impairment certificate or an NHS low-vision assessment, end the "legitimate interest" basis for training AI on glasses footage, and require tamper-proof hardware. The party is not in government, so nothing changes for now. A week earlier the government said a blanket ban on recording glasses would not be proportionate.</p>
+    <p class="why"><b>Why it matters</b> The plan names no exemption for research, education or workplace use. A related petition closes on 9 December with about 11,000 of the 100,000 signatures needed for a debate.</p>
+    <div class="src"><a href="https://vr.org/articles/uk-lib-dem-plan-camera-smart-glasses-blind-partially-sighted-buyers-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Input</span>
+    <h3>KiWear's $299 gesture ring works as a Bluetooth mouse for glasses and headsets</h3>
+    <p>The 5-gram ceramic ring presents itself as a standard Bluetooth mouse and keyboard, so it can drive anything that accepts one. UploadVR's pre-release testing, relayed by VR.org, got it working with Xreal, Viture and Rokid display glasses, Quest 3, PCs, Macs and iPhones; a RayNeo X2 would not connect. Backers pay $299 against a $399 list price.</p>
+    <p class="why"><b>Why it matters</b> Display glasses still lack a good pocketable input device. Gestures work only on the index finger of the dominant hand, control is relayed through a phone, and the promised game modes and gesture developer kit have not shipped.</p>
+    <div class="src"><a href="https://vr.org/articles/kiwear-ring-299-gesture-control-index-finger-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>The next ten days</h3>
+    <ul class="short">
+      <li><b>Out now</b> Google's "Glasses" companion app is on the Play Store and App Store ahead of next week's launch. It needs Android 17 or later and is limited to the US and South Korea. <a href="https://9to5google.com/2026/12/01/glasses-app-from-google/">9to5Google</a></li>
+      <li><b>7 Dec</b> Somnium Space returns to Steam as free early access. <b>8 Dec</b> VR Games Showcase. <b>9 Dec</b> The VR Forever sale on Steam ends.</li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses go on sale (new orders are estimated to ship from the 14th); <i>Outlanders VR</i> on Quest and PC; <i>Bad Inmate</i> on PS VR2; UploadVR Showcase at 13:00 Pacific. <a href="https://www.uploadvr.com/december-upcoming-vr-games-2026-quest-pc-vr-ps-vr2-more/">UploadVR</a></li>
+      <li><b>14 Dec</b> <i>Iron Rebellion</i> on PS VR2; a new free heist for <i>Payday: Aces High</i>.</li>
+      <li><b>Headline only</b> Co-op shooter <i>Drifters: Blackout Crew</i> is dated 14 January for Quest and PC VR. <a href="https://roadtovr.com/">Road to VR</a></li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Noise · Plankton</span>
+    <h3>Wind turbine hum made phytoplankton grow faster in a Norwegian bay</h3>
+    <p>Justine Courboulès and colleagues at the Norwegian University of Science and Technology played a 22-hour recording from a North Sea wind farm through an underwater speaker in Hopavågen, a sheltered bay, at levels they say occur 500 to 1,000 metres from turbines. A sandbank kept a nearby patch quiet for comparison. Growth rate inferred from the pigment of small green algae was 369% higher at the louder spot and 521% higher at the quieter one; a diatom pigment rose 70 to 81%. Grazing by zooplankton did not change.</p>
+    <p class="why"><b>Why it matters</b> Phytoplankton are the base of the food web, and the noise effects of offshore wind have mostly been studied in mammals and fish. This is one bay for less than a day, with growth read from pigments; the release gives no replicate counts and the authors call their resonance explanation unproven. Paper in <i>Scientific Reports</i> (September); press release this week.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154157">EurekAlert</a><a href="https://www.nature.com/articles/s41598-026-71531-0">Scientific Reports</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Climate · Corals</span>
+    <h3>Pacific reef scientists brace for bleaching under a record El Niño</h3>
+    <p>New Zealand's Science Media Centre published an expert Q&amp;A today, prompted by a World Meteorological Organization forecast of marine heatwaves across the Pacific. Aleluia Taise-Uili (National University of Samoa) and Shubha Singh (Pacific regional environment programme, SPREP) expect widespread bleaching on vulnerable reefs, more disease and slower growth. Coral cover takes years to decades to return.</p>
+    <p class="why"><b>Why it matters</b> A heatwave cannot be stopped once it forms; only local pressures such as runoff and overfishing can be eased. The piece gives no temperature or index figures, so treat it as expert expectation, not a forecast.</p>
+    <div class="src"><a href="https://www.sciencemediacentre.co.nz/2026/12/04/super-el-nino-could-bleach-pacific-coral-reefs-expert-qa/">Science Media Centre NZ</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Deep sea · Antarctic</span>
+    <h3>Less sea ice above, fewer seafloor species below</h3>
+    <p>Davide Di Franco, Angelika Brandt and colleagues, with the British Antarctic Survey, analysed isopods (small seafloor crustaceans related to woodlice) from the Atlantic side of the Southern Ocean: 214 species from 403 to 4,976 metres depth, matched to 14 years of sea-ice records. Species richness rose with ice cover (correlation 0.56). Sixty-eight species, about a third, turned up only under heavy ice, and just over half of those were new to science.</p>
+    <p class="why"><b>Why it matters</b> It ties surface ice to life several kilometres down, presumably through the food that sinks from ice-edge blooms. The pattern is a correlation across sampling stations, not a record of loss over time. In <i>Biology Letters</i> (November), covered by phys.org this week; abstract only.</p>
+    <div class="src"><a href="https://nora.nerc.ac.uk/id/eprint/531424/">NERC archive</a><a href="https://doi.org/10.1098/rsbl.2026.0309">Biology Letters</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Geology · Ice</span>
+    <h3>Old rock structures may steer warm water toward East Antarctic glaciers</h3>
+    <p>Masakazu Fujii and Yoshifumi Nogi of Japan's National Institute of Polar Research mapped the seabed of Lützow-Holm Bay from the icebreaker <i>Shirase</i> over three summers, adding older soundings made through holes in the sea ice. The new chart shows deep troughs separated by shallow sills. The trough leading to Shirase Glacier opens at about 740 metres, while those at three neighbouring glaciers open at 480 to 580 metres. One trough lines up with a geological boundary seen in magnetic surveys.</p>
+    <p class="why"><b>Why it matters</b> Trough depth decides whether warm deep water can reach a glacier front. The study measured the seabed, not water flow or melt, and the link to ancient geology is an alignment on a map. In <i>Scientific Reports</i>; read from the press release.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1153559">EurekAlert</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Swordfish</b> Satellite tags on 34 North Atlantic swordfish (3,666 days of data) logged 39 dives below 1,000 metres, well under their usual 600-metre hunting depth. The Woods Hole-led team suggests the fish may be sampling water layers for navigation cues; that is a hypothesis. In <i>Marine Biology</i>; November release. <a href="https://www.newswise.com/articles/swordfish-may-be-using-deep-dives-to-navigate-the-open-ocean">Newswise</a></li>
+    <li><b>Reefs</b> The 2026 Mesoamerican Reef Report Card reportedly finds coral cover across Mexico, Belize, Guatemala and Honduras fell from 17% in 2023 to 9% in 2025. Second-hand: news coverage only, report not opened. <a href="https://www.natureworldnews.com/articles/74196/20261202/mesoamerican-reef-report-card-finds-coral-cover-nearly-halved-just-two-years.htm">Nature World News</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>CHI 2027 prototypes due today; another quiet arXiv day</h3>
+    <p>CHI 2027 (Pittsburgh, 10 to 14 May): Digital Experience Competition submissions are due today, 4 December, "anywhere on Earth" time. Paper decisions arrive on 17 December. Posters, interactive demos and the student research competition are all due 21 January.</p>
+    <p>Today's arXiv listing had 33 entries (14 new), of which two are clearly XR; both are below. The IEEE VR 2027 site could not be opened again, but one of today's papers is marked as accepted there, so decisions appear to be out.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://arxiv.org/list/cs.HC/new">arXiv cs.HC, 4 Dec</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Input · IEEE VR 2027</span>
+    <h3>AreaCatcher: select a whole region of objects with eyes and a small finger gesture</h3>
+    <p>Jinwook Kim, Ken Pfeuffer and colleagues extend the look-and-pinch selection used on current headsets to many objects at once. A held hand posture switches into a temporary area-selection mode (a "quasi-mode"), and the user then marks out a region. They compared three ways to enter the mode (a half-closed pinch, a thumb tap on the finger, a middle-finger pinch), each with the area marked by hand or by gaze.</p>
+    <p class="why"><b>Why it matters</b> The half-pinch was fastest but triggered by accident more often. Participants preferred it combined with gaze-drawn areas, which cut hand movement, errors and effort. The abstract gives no participant count. Accepted to IEEE VR 2027.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2612.05181">arXiv 2612.05181</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Smart glasses · Dataset</span>
+    <h3>EgoPVA: when does a glasses wearer need to look precisely, and at what?</h3>
+    <p>Yuhong Zhang, Tzyy-Ping Jung and colleagues release 220 recordings (23.9 hours) from Meta's Project Aria research glasses with video, motion and gaze data, some with mobile EEG. The benchmark asks models to decide whether a moment requires precise visual attention, to locate the target, and to classify those intervals from brain signals. Without training on the task, most open models did no better than always answering "yes". Fine-tuning one raised accuracy from 67.2% to 87.2%, and 71% of its target guesses landed within 5% of image width, up from 26%.</p>
+    <p class="why"><b>Why it matters</b> Moments when the eye must be on a known target could let glasses recalibrate eye tracking silently. This is a benchmark; the abstract does not say how many people were recorded.</p>
+    <div class="src"><a href="https://arxiv.org/list/cs.HC/new">arXiv 2612.04747 (via listing)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim (titles only; not read)</h3>
+    <ul class="short">
+      <li><b>Education · title only</b> "Do virtual peer questions support learning in VR classrooms? An Exploratory Study" by Li, Caetano, Höllerer and Sra, published 2 December in <i>Frontiers in Virtual Reality</i>. The article page would not open. <a href="https://www.frontiersin.org/journals/virtual-reality/articles">Frontiers listing</a></li>
+      <li><b>Social VR · title only</b> "First AI–agent contact and next-day return in a commercial metaverse: a sequential observational field study" by Hiroi, Imai, Yanagawa and Hiraki, published 30 November in the same journal. <a href="https://www.frontiersin.org/journals/virtual-reality/articles">Frontiers listing</a></li>
+      </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 4 December 2026. Listing pages could only be reached after a web search returned them. Not opened: the Skarredghost, AR Insider and 9to5Google Android XR guide front pages (one 9to5Google article was read), EurekAlert's home page (its marine topic page was read), both ScienceDaily topic pages, The Morning Science, BrightSurf, NOC, Scripps, the Eco Magazine and phys.org listings, Nature and Science ocean pages, the IEEE VR 2027 site and Frontiers article pages. The arXiv "recent" list was stale, ending at 26 November. Second-hand reports are labelled. Research items are summarised from abstracts or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
