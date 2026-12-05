@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Saturday 5 December 2026</span><span>15 minute read</span><span>Covers 3 – 5 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>On a quiet Saturday for hardware, UploadVR's review calls KAT's $1,499 C3 Ultra a sound VR treadmill at about half the price of its only consumer rival, though it fixes none of the things people dislike about treadmills.</li>
+    <li>MBARI and Italian partners laid 514 metres of optical fibre across the crater floor of Kolumbo, the submerged volcano beside Santorini, and used it as 135 seismic sensors for nearly a week.</li>
+    <li>A two-week study with 84 people found that watching a concert in stereoscopic 180° video on a Vision Pro left viewers feeling closer to the performers for about a week longer than the flat version did, but the two groups also watched in different settings.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Review</span>
+    <h3>KAT Walk C3 Ultra: a decent VR treadmill at half the usual price</h3>
+    <p>UploadVR's James Tocchio reviewed KAT's new slide-in-place treadmill on 3 December. It costs $1,499, or $1,699 for a version that charges the headset while you play; the review puts that at roughly half the price of the Virtuix Omni One. The floor does not move. You wear low-friction shoes with sensors, lean into a waist harness and slide your feet on a one-metre dish.</p>
+    <p>It works with SteamVR on a PC, and with about 100 Quest games through an adapter sold separately. The reviewer liked the harness and the larger platform. He found backward walking unnatural, the sliding noisy for anyone nearby, and assembly a one-to-three-hour job.</p>
+    <p class="why"><b>Why it matters</b> For a locomotion lab this is the cheapest current way to get walking-in-place hardware. The review's verdict is that it will not convert anyone who already dislikes treadmills.</p>
+    <div class="src"><a href="https://www.uploadvr.com/kat-walk-c3-ultra-review-good-vr-treadmill-great-price/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Awards</span>
+    <h3>Forefront takes Game of the Year at the VR Forever awards</h3>
+    <p>The winners were announced on 3 December as the Steam festival opened. <i>Forefront</i> won Game of the Year, <i>Bootstrap Island</i> best single-player, <i>Dungeons of Eternity</i> best multiplayer, <i>Walkabout Mini Golf</i> best ongoing game, <i>Payday: Aces High</i> most anticipated and <i>UnLoop VR</i> hidden gem. The sale covers more than 220 PC VR games and ends on 9 December; VR.org found four of the six winners discounted and <i>Half-Life: Alyx</i> at $15.</p>
+    <p class="why"><b>Why it matters</b> A cheap week to stock a PC VR teaching library. The awards consider only games with a Steam version. <i>Forefront</i> is also nominated for Best VR/AR at The Game Awards on 10 December.</p>
+    <div class="src"><a href="https://vr.org/articles/vr-forever-awards-2026-winners-forefront-steamvr-festival-prices-2026">VR.org</a><a href="https://roadtovr.com/vr-forever-steam-sale-discounts-pc-vr-2026/">Road to VR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report</span>
+    <h3>Ray-Ban Meta calls reportedly stop routing on some phones after Android 17</h3>
+    <p>VR.org's weekly roundup, citing Android Authority, says some Motorola and Nothing owners can no longer take phone calls through their Ray-Ban Meta glasses since updating to Android 17. Motorola is said to be investigating, and Nothing to have a fix in its December update.</p>
+    <p class="why"><b>Why it matters</b> Glasses depend on the phone's operating system for basic functions, and Google's own glasses arrive on Thursday requiring Android 17 or later. Second-hand: the Android Authority report was not opened.</p>
+    <div class="src"><a href="https://vr.org/articles/this-week-in-vr-2026-12-04">VR.org weekly roundup</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>Two announcements: a free wizard school and a Da Vinci sequel</h3>
+    <p><i>Discovery of Magic</i>, from Midow Studios, is a free-to-play multiplayer role-playing game due in early access on Quest and SteamVR in early 2027. Spells are cast by tracing patterns with a wand, and how accurately you trace sets their strength.</p>
+    <p>Blue Brain Games announced <i>The House of Da Vinci VR: The Apprentice's Path</i> for Quest, PC VR and PS VR2, a sequel to its 2024 puzzle game. There is no date, price or gameplay footage yet.</p>
+    <div class="src"><a href="https://www.uploadvr.com/discovery-of-magic-casts-you-as-a-student-wizard-in-vr/">UploadVR (Discovery of Magic)</a><a href="https://www.uploadvr.com/the-house-of-da-vinci-vr-the-apprentices-path-coming-to-quest-pc-vr-playstation-vr2/">UploadVR (Da Vinci)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>The next two weeks</h3>
+    <ul class="short">
+      <li><b>7 Dec</b> Somnium Space returns to Steam as free early access. <b>8 Dec</b> VR Games Showcase, 11:00 Pacific.</li>
+      <li><b>9 Dec</b> The VR Forever sale ends, and voting for The Game Awards closes.</li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses go on sale from $395, and Gemini 4 Live reaches them; <i>Outlanders VR</i> on Quest and PC; <i>Bad Inmate</i> on PS VR2; UploadVR Showcase at 13:00 Pacific; The Game Awards.</li>
+      <li><b>About 11 Dec</b> Meta is due to name the 20 winners of its hands-only VR Start competition (2,105 entries by VR.org's count).</li>
+      <li><b>14 Dec</b> <i>Iron Rebellion</i> on PS VR2; a free heist for <i>Payday: Aces High</i>. <b>17 Dec</b> Somnium's Dreamport mod launcher opens.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://vr.org/articles/this-week-in-vr-2026-12-04">VR.org weekly roundup</a><a href="https://vr.org/articles/meta-vr-start-competition-2105-entries-20-prizes-one-in-three-web-2026">VR.org (VR Start)</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Ocean tech · Volcano</span>
+    <h3>A fibre-optic cable listens inside the crater next to Santorini</h3>
+    <p>MBARI and Italy's National Research Council spent 30 October to 12 November on the research vessel <i>Gaia Blu</i> at Kolumbo, a submerged volcano 7 km north-east of Santorini that last erupted in 1650. A small remotely operated vehicle laid 514 metres of optical fibre across the crater floor at 500 metres depth. MBARI's Geo-Sense system fires laser pulses down the fibre and reads tiny changes in the returning light as ground motion, which turned the cable into 135 sensors. It recorded for nearly seven days and picked up an earthquake 25 km away.</p>
+    <p>The team also made eight dives and collected sediment, gas and rock.</p>
+    <p class="why"><b>Why it matters</b> The area had more than 28,000 earthquakes in early 2025. So far this is a report that the equipment worked. Whether the fibre can detect changes in venting or rising magma is the question the data are meant to answer, and analysis will take months.</p>
+    <div class="src"><a href="https://www.mbari.org/news/innovative-mbari-technology-reveals-the-secrets-of-an-underwater-volcano-in-greece/">MBARI</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Fisheries · Fronts</span>
+    <h3>Update: the squid study behind Thursday's brief, with numbers</h3>
+    <p>Woods Hole's full release is now out. Mei Sato and colleagues worked aboard the commercial trawler <i>Dyrsten</i> in summer 2023, with its captain as a co-author. Over 18 fishing trips they clipped a temperature and salinity probe to the net, collecting 270 water profiles, while the boat's echosounder tracked squid schools. Shortfin squid made up 96.7% of the catch by weight. The schools sat in the warm, salty water of the front at the edge of the continental shelf and moved with it from day to day, mainly from June to early August.</p>
+    <p class="why"><b>Why it matters</b> No scientific survey is dedicated to this species, so managers know little about where it is or how much there is. The study covers one boat and one summer and shows an association. In <i>Limnology and Oceanography Letters</i>.</p>
+    <div class="src"><a href="https://www.whoi.edu/press-room/news-release/squid-shifts/">WHOI</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Deep sea · Second-hand</span>
+    <h3>A deep-sea anglerfish is reportedly filmed feeding for the first time</h3>
+    <p>Phys.org reported on 4 December that researchers filmed a live female anglerfish, caught off Namibia, taking prey. According to summaries of that article, the footage shows the fish snapping its mouth and gill chambers open so that the inrush of water carries the prey in whole. Until now, feeding in these fish had been inferred from anatomy.</p>
+    <p class="why"><b>Why it matters</b> Direct observations of deep-sea anglerfish behaviour are extremely rare. Treat this one with care: phys.org refused the fetch, and the only page opened was an automated rewrite that names no species, authors or journal and does not say whether the fish was filmed at depth or after capture.</p>
+    <div class="src"><a href="https://phys.org/news/2026-12-deep-sea-anglerfish-reveals-devours.html">Phys.org (not opened)</a><a href="https://urgent.news/2026/12/04/first-known-recording-of-a-deep-sea-anglerfish-feeding-reveals-how-it">urgent.news summary</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Microbes · Nitrogen</span>
+    <h3>A nitrogen-fixing partnership inside an alga works in dim light and from 4 to 35°C</h3>
+    <p>The single-celled alga <i>Braarudosphaera bigelowii</i> carries UCYN-A, a nitrogen-fixing microbe that lives inside it and turns dissolved nitrogen gas into fertiliser in exchange for carbon from the alga's photosynthesis. A <i>Science Advances</i> paper, reported by phys.org on 4 December, combines laboratory cultures with a mathematical model. As summarised, nitrogen fixation continued in low light and across roughly 4 to 35°C, peaking near 21°C.</p>
+    <p class="why"><b>Why it matters</b> That range would help explain why this partnership is found from the tropics to cold high-latitude water, in places where other nitrogen fixers do poorly. Second-hand, from an automated summary that names no authors; the paper and the phys.org article were not opened.</p>
+    <div class="src"><a href="https://phys.org/news/2026-12-carbon-nitrogen-ocean-algae-sunlight.html">Phys.org (not opened)</a><a href="https://urgent.news/2026/12/04/a-carbon-for-nitrogen-trade-helps-ocean-algae-get-by-where-sunlight">urgent.news summary</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Headlines only</b> Phys.org also carried, on 4 December, a study tying an ocean influence on atmospheric waves to deadly winter cold outbreaks, a genetic survey of nine North Pacific rockfish species, and work on ancient giant-virus infections in marine fungi. None could be opened. <a href="https://themorning.science/story/hidden-ocean-influence-on-atmospheric-waves-linked-to-deadly-winter-cold-snaps-eeb3f62ec22857eb">The Morning Science</a></li>
+    <li><b>Institutes</b> The UK's National Oceanography Centre says its scientists advised on the BBC's <i>Blue Planet III</i> (30 November; headline only). Scripps, ScienceDaily's oceanography page and EurekAlert's marine feed showed nothing new. <a href="https://www.noc.ac.uk/news">NOC news</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>2 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>A quiet weekend: IEEE VR registration is open, CHI decisions are 12 days out</h3>
+    <p>arXiv does not post at weekends, so the newest listing is still Friday's 33 entries, covered yesterday. The IEEE VR 2027 site opened for the first time in several days: the conference runs 27 February to 3 March in Melbourne, and its front page now says registration is open, with no fees or deadlines shown there.</p>
+    <p>CHI 2027 paper decisions are due on 17 December. For scale, the committee's October post counted 7,743 complete submissions, of which 608 were desk-rejected, 2,308 were rejected at the new assisted desk-reject stage and 4,807 (62%) went to full review.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/">IEEE VR 2027</a><a href="https://chi2027.acm.org/blog/">CHI 2027 blog</a><a href="https://arxiv.org/list/cs.HC/new">arXiv cs.HC</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Immersive video · Longitudinal</span>
+    <h3>Does the effect of immersive video outlast the headset? Two weeks of follow-up</h3>
+    <p>Koichi Toida and colleagues (MESON and Hakuhodo DY Holdings, Japan) assigned 84 adults to watch the same 3 minute 40 second idol-group performance either as stereoscopic 180° video on an Apple Vision Pro, or as ordinary video on their own devices. They rated how close they felt to the performers on an 11-point scale before, just after, and at about 3, 7 and 14 days.</p>
+    <p>The immersive group rose from 0.95 to 4.88 and was still at 2.12 after two weeks; the flat-video group went from 0.90 to 1.71 and ended at 1.27. The gap between groups was statistically reliable to day 7 but not at day 14. Among those who completed follow-up, 46% of immersive viewers (17 of 37) reported seeking out the group on their own early on, against 13% (5 of 38).</p>
+    <p class="why"><b>Why it matters</b> Most presence studies measure only the minutes after exposure. The authors list the weaknesses themselves: the immersive group watched in a lab and the comparison group at home, the sample was smaller than their power analysis called for, behaviour was self-reported, and both companies work in immersive media. arXiv preprint posted 24 November; no venue stated.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2611.29647">arXiv 2611.29647</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim (titles only; not read)</h3>
+    <ul class="short">
+      <li><b>Health · title only</b> "Prescribed immersive virtual reality therapy for chronic low back pain: real-world uptake, adherence, and barriers in a single-center retrospective cohort study" by Yu, Hocevar, Jotwani and colleagues. Accepted 30 November, <i>Frontiers in Virtual Reality</i>.</li>
+      <li><b>Ethics · title only</b> "Embodied Spatial Integrity: From Visual Deception to Kinematic Coercion in Extended Reality" by Lee, Wang, Zheng and Zhou, a theory paper. Accepted 30 November, same journal.</li>
+      <li><b>Wellbeing · title only</b> "Farewell: exploring embodied virtual reality interactions for grief-related reflection and remembrance" by Ye, Ye, Abbott and Hoshino, a brief report. Accepted 30 November, same journal. <a href="https://www.frontiersin.org/journals/virtual-reality/articles">Frontiers listing</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 5 December 2026. A quiet Saturday: no new arXiv listing and little hardware news. Not opened: the VR.org front page (its weekly roundup, section pages and release calendar were read), Skarredghost, AR Insider, EurekAlert's home page (its marine feed was empty), ScienceDaily's marine biology page, The Morning Science topic pages (one story page was read), BrightSurf, Eco Magazine, the phys.org listing and articles, Nature and Science ocean pages, the WHOI press-room listing (one release was read), the CHI 2027 home page (its blog was read) and Frontiers article pages. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
