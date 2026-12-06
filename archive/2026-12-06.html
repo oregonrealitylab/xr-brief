@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Sunday 6 December 2026</span><span>15 minute read</span><span>Covers 4 – 6 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Valve has cancelled February's Steam Next Fest because of a backlog in reviewing games and demos, which removes the main free demo showcase for PC VR games launching in spring.</li>
+    <li>Yesterday's second-hand anglerfish report now has a source: a single black seadevil, filmed in a chilled shipboard tank in 2021 and not at depth, taking a dead lanternfish by suction.</li>
+    <li>IEEE VR 2027 poster and demo submissions close tomorrow, 7 December, Anywhere on Earth.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Valve cancels February's Steam Next Fest, and spring VR games lose their demo week</h3>
+    <p>Valve told developers on 30 November that the February 2027 edition of Steam Next Fest, its recurring week of free demos, will not happen. Shacknews summarises three reasons from the Steamworks post: a sharp rise in games, demos and add-ons that has slowed Valve's reviews, a festival format that no longer copes with the number of entrants, and slow onboarding of new developers. No date is given for the next edition.</p>
+    <p class="why"><b>Why it matters</b> Next Fest is where small PC VR studios, and student teams, get demos in front of players at no cost. VR.org's 5 December piece makes the point that spring VR launches now have no festival to join; that article could not be opened, so only its headline and summary were read.</p>
+    <div class="src"><a href="https://shacknews.com/article/151510/steam-next-fest-feb-2027-canceled">Shacknews</a><a href="https://vr.org/articles/steam-next-fest-february-2027-canceled-vr-demos-spring-launches-2026">VR.org (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Exhibit</span>
+    <h3>The Computer History Museum puts XR's past on display, Sword of Damocles included</h3>
+    <p><i>Extended Reality: Visions of the Future</i> runs at the museum in Mountain View, California until 28 March 2027. UploadVR lists Ivan Sutherland's 1968 head-mounted display, a VPL EyePhone, an early Google Glass prototype, a Virtual Boy, the first Oculus developer kit, HoloLens 2 and Vision Pro, plus a station explaining waveguides. Google's Bernard Kress worked with the museum on the show.</p>
+    <p>Visitors can try some hardware on 19 December and 2 January, 1 to 4 pm Pacific. A panel on smart glasses with speakers from Meta, Google and Applied Materials is on 9 December, in person or online.</p>
+    <p class="why"><b>Why it matters</b> A rare chance for students to see the field's landmark hardware in one room, and the panel can be watched remotely.</p>
+    <div class="src"><a href="https://www.uploadvr.com/computer-history-museum-explores-the-history-of-xr/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Update</span>
+    <h3>Pico Space Pro outside China: next year, with a first European business price</h3>
+    <p>Pico announced no international date at Wednesday's launch. Road to VR says the headset is due abroad "sometime next year" without citing a source, and Skarredghost expects early 2027. Skarredghost also spotted a listing at the reseller VR Expert taking European pre-orders for the enterprise version at €2,550 before VAT for 256GB and €2,650 for 512GB.</p>
+    <p class="why"><b>Why it matters</b> The timing is the outlets' expectation, not Pico's statement. Skarredghost, who watched the launch stream and has not tried the headset, argues the price will keep consumers away.</p>
+    <div class="src"><a href="https://roadtovr.com/pico-space-pro-launch-date-specs-price/">Road to VR</a><a href="https://skarredghost.com/2026/12/02/pico-space-pro-launch-price/">Skarredghost</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report · Rumour</span>
+    <h3>Xiaomi's next AI glasses are said to add eye tracking and a 50-megapixel camera</h3>
+    <p>TechNode, relaying the Chinese outlet ITHome and its source XR Vision, reports that an "AI Glasses Pro" will keep the first model's general design while adding eye tracking and raising the camera from 12 to 50 megapixels. A launch is expected on 10 December. Xiaomi has confirmed only that it is taking reservations for a new flagship pair. No price is known; the first model cost ¥1,999, about $300, in June 2025.</p>
+    <p class="why"><b>Why it matters</b> If the date holds, Xiaomi launches on the same day Samsung's Android XR glasses reach buyers.</p>
+    <div class="src"><a href="https://technode.com/2026/12/04/xiaomi-ai-glasses-pro-reportedly-adds-eye-tracking-and-50mp-camera">TechNode</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>The next two weeks</h3>
+    <ul class="short">
+      <li><b>7 Dec</b> Somnium Space returns to Steam as free early access. <b>8 Dec</b> VR Games Showcase, 11:00 Pacific.</li>
+      <li><b>9 Dec</b> The VR Forever Steam sale ends; smart glasses panel at the Computer History Museum.</li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses go on sale from $395 and Gemini 4 Live reaches them, though new orders ship from 14 December at the earliest; Xiaomi's glasses expected; <i>Outlanders VR</i> on Quest and PC; <i>Bad Inmate</i> on PS VR2; a $6.99 expansion for <i>Real VR Fishing</i>; UploadVR Showcase at 13:00 Pacific; The Game Awards.</li>
+      <li><b>14 Dec</b> <i>Iron Rebellion</i> on PS VR2; a free heist for <i>Payday: Aces High</i>. <b>17 Dec</b> Somnium's Dreamport mod launcher opens. <b>19 Dec</b> Hands-on session at the museum exhibit.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://www.uploadvr.com/real-vr-fishings-polar-opposites-dlc-takes-anglers-to-new-zealand-northern-europe/">UploadVR (Real VR Fishing)</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Deep sea · Update</span>
+    <h3>The anglerfish feeding video: one fish, in a shipboard tank</h3>
+    <p>Yesterday's item rested on an automated summary. Gizmodo's report supplies the details. The fish was a female black seadevil, <i>Melanocetus johnsonii</i>, caught alive on a 2021 research cruise and moved quickly into an aquarium on the ship, kept at 4°C and filled with water from about 490 metres down. Offered a dead lanternfish, it pushed its upper jaw forward, dropped the lower one, then expanded the bones of its mouth so that the pressure drop sucked the prey in. The paper, led by Eva Paulus of James Cook University, is in <i>Marine Biodiversity</i>.</p>
+    <p class="why"><b>Why it matters</b> This corrects yesterday's open question: the fish was filmed after capture, under lights, and not at depth. It is one stressed animal, and the footage does not show how the lure is used. The paper itself was not opened.</p>
+    <div class="src"><a href="https://gizmodo.com/scientists-finally-know-how-this-deep-sea-monster-eats-and-its-not-pretty-2000848153">Gizmodo</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Sharks · Survey</span>
+    <h3>Oʻahu gets its first island-wide count of sharks and rays since Hawaiʻi's 2022 protection law</h3>
+    <p>Lauren Arnold and colleagues at the University of Hawaiʻi at Mānoa set baited stereo video cameras on the seafloor at 283 sites around Oʻahu in 2023 and 2024, at depths of 8 to 106 metres, and reviewed 554 hours of footage. They counted 489 animals from nine shark and three ray species. Rays were nearly half of the sightings, and the Hawaiian brown stingray was the most common species. Sharks were more numerous and larger at deeper sites; tiger sharks were the only species seen more often in the shallows.</p>
+    <p class="why"><b>Why it matters</b> Encounter rates were below those of the uninhabited north-western islands but similar to healthy tropical reefs elsewhere. The survey covers one winter season, so it is a baseline and cannot show whether the law has changed anything. In <i>Marine Ecology Progress Series</i>.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154679">EurekAlert (University of Hawaiʻi)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Disease · Tracking</span>
+    <h3>Twenty-two years of elephant seal tracks suggest seals are unlikely to carry bird flu between colonies</h3>
+    <p>Clive McMahon, Mark Hindell and colleagues analysed satellite tracks from 791 southern elephant seals tagged since 2004 at Marion Island, the Kerguelen Islands and Macquarie Island. Seals from different colonies fed in some of the same waters in winter, but the tracks held only one possible case of animals from two colonies being in the same place at the same time. The authors judge a route for H5N1 to Macquarie Island by way of seal resting sites to be unlikely, and still consider birds the most probable long-distance carriers.</p>
+    <p class="why"><b>Why it matters</b> H5N1 has reached four of the five major populations of this species, which the IUCN moved to Vulnerable this year. The study shows where contact is possible. It does not show whether an infected seal stays mobile and infectious for long enough to spread the virus. In <i>Movement Ecology</i>; summarised from the press release.</p>
+    <div class="src"><a href="https://www.scimex.org/newsfeed/what-22-years-of-elephant-seal-tracking-can-tell-us-about-the-spread-of-bird-flu">Scimex</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Conservation</span>
+    <h3>A feather star becomes the first of its class on the IUCN Red List</h3>
+    <p>The rosy feather star, <i>Antedon bifida</i>, lives off north-west Europe down to 450 metres. It is a crinoid, a relative of starfish and sea urchins with ten feathery arms. An assessment led by Angela Stevenson of the University of Plymouth, published on 3 December, lists it as Least Concern. No crinoid had been assessed for the Red List before.</p>
+    <p class="why"><b>Why it matters</b> The category describes the species as a whole. The assessors found steep declines without recovery in parts of the range, mainly in the north, with no known cause. The listing gives later surveys something to be measured against.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154579">EurekAlert (University of Plymouth)</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Biochemistry</b> Why lobster shells are dark blue: a team led from Università Politecnica delle Marche, with EMBL and the European Synchrotron, found an unknown protein, HPR, that threads the pigment-binding units together and shifts the orange pigment astaxanthin to dark blue. In <i>Communications Biology</i>. <a href="https://www.embl.org/news/?p=87679">EMBL</a></li>
+    <li><b>Institutes</b> Woods Hole's December tip sheet lists releases already covered here; the UK's National Oceanography Centre has posted only a bursary notice. <a href="https://www.whoi.edu/press-room/news-tip/media-tip-sheet/">WHOI tip sheet</a> <a href="https://www.noc.ac.uk/news">NOC news</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>IEEE VR posters and demos are due tomorrow; the 3DUI Contest closes registration on Friday</h3>
+    <p>Both IEEE VR 2027 deadlines fall on 7 December, Anywhere on Earth. Posters need a two-page extended abstract, anonymised, with results on 6 January. Demos need a two-page abstract, a layout sketch and a one-to-two-minute video, with results on 7 January. Camera-ready material for both is due on 12 January.</p>
+    <p>The 3DUI Contest asks for techniques that let two or more people work together across different immersive devices. Teams register by 11 December and submit a two-page abstract and video by 16 December. arXiv has posted nothing since Friday, and CHI 2027's blog has been silent since 7 November.</p>
+    <div class="src"><a href="https://ieeevr.org/2027/contribute/posters/">IEEE VR posters</a><a href="https://ieeevr.org/2027/contribute/demos/">Demos</a><a href="https://ieeevr.org/2027/contribute/3dui-contest/">3DUI Contest</a><a href="https://chi2027.acm.org/blog/">CHI 2027 blog</a></div>
+  </article>
+
+  <article>
+    <span class="chip">AR authoring</span>
+    <h3>Vibe Coding Reality: a coding agent that can look up what is in the room</h3>
+    <p>Jan Kolberg, Michael Pabst, Shohei Mori and Dieter Schmalstieg note that building software from plain-language prompts has not carried over to AR, because the coding agent knows nothing about the place where the app will run. Their system gives the agent a scene graph, a structured list of the objects in a space and how they relate, which it can query while writing code.</p>
+    <p>They recreated 16 published AR applications and evaluated 120 examples. In a study with 10 expert participants who built 40 applications involving connected devices, 87.5% were rated successful, with a median of two prompts each and a mean usability score of 85 on the 100-point System Usability Scale.</p>
+    <p class="why"><b>Why it matters</b> A candidate rapid-prototyping tool for AR courses and labs. From the abstract only: it does not name the headset, say who rated success, or report failures. arXiv preprint, 27 November, no venue stated.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.37505">arXiv 2611.37505</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Spatial audio</span>
+    <h3>NAVIQUAL-XR: predicting where live music sounds best in AR</h3>
+    <p>Carl Timothy Tolentino and Andrew Hines had 25 listeners walk through 12 AR live-music scenes, with and without visuals, and stop where the experience was best. They then tested which computed audio measures predicted those spots. A measure of how accurately sound sources can be located, taken from a metric built for headphone audio called BINAQUAL, matched listeners' choices more closely than signal-to-noise ratio did.</p>
+    <p class="why"><b>Why it matters</b> It suggests timing cues between the ears matter more than loudness to perceived quality in AR. From the abstract only, which names no hardware. The arXiv page gives a submission date of 5 November; no venue stated.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2611.28056">arXiv 2611.28056</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim (not read)</h3>
+    <ul class="short">
+      <li><b>Avatars · abstract opening only</b> "Tokenized Avatar Composition in a USD-ECS Runtime for Mixed Reality" by Casas, Lidon and Mitchell argues that current pipelines bake modular avatar parts into single runtime objects, which makes live customisation hard. Submitted 3 December. <a href="https://arxiv.org/abs/2612.05985">arXiv 2612.05985</a></li>
+      <li><b>Education · title only</b> "Understanding Students' Perceived Usability and Presence in XR-Based Anatomy Learning: Statistical Study in the Philippines" by Dino and colleagues. Accepted 30 November, <i>Frontiers in Virtual Reality</i>. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1960378/full">Frontiers</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 6 December 2026. A quiet Sunday: no new arXiv listing and little fresh hardware news, so several items are updates or date from earlier in the week. Not opened: the VR.org front page and two of its articles (its index and release calendar were read), AR Insider's front page (its roundup was read), ScienceDaily's marine biology page, EurekAlert's home page (its marine feed was read), The Morning Science deep-sea page, Eco Magazine, the Scripps, MBARI and WHOI news listings (WHOI's tip sheet was read), phys.org, Nature and Science ocean pages and the CHI 2027 home page (its blog was read). ScienceDaily's oceanography page, BrightSurf and arXiv's "recent" list returned copies several days old. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
