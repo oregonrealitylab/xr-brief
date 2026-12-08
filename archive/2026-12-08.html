@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Tuesday 8 December 2026</span><span>15 minute read</span><span>Covers 6 – 8 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>SteamVR 2.19 sharpens every wirelessly streamed PC VR image and lets a Quest or Steam Frame show its camera view through a key colour in PC content.</li>
+    <li>Each extra centimetre of sea level rise puts roughly 1% more of today's safe atoll land at risk, once waves and not just permanent flooding are counted, a <i>PNAS</i> study finds.</li>
+    <li>In a lab study with 73 people, only one of four password managers for VR reached an acceptable usability score.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>SteamVR 2.19: sharper streaming, and camera passthrough inside PC VR</h3>
+    <p>UploadVR reported on 7 December that SteamVR 2.19 improves the picture a PC sends to a wireless headset: cleaner colour and text, smoother interface edges and more detail at the edge of view. The default render scale rises to 1.5, and streaming now works from Intel graphics. The chroma key feature seen in November's beta is included. Wherever PC content draws a chosen colour, the headset shows its camera view, with settings per app.</p>
+    <p class="why"><b>Why it matters</b> It is a cheap route to mixed reality from existing PC VR software in a lab. On Quest it still needs the Steam Link beta. The higher default resolution can slow weaker graphics cards (it can be set back to 1.0), and UploadVR saw heavy battery drain on Quest 3 with the camera forced on.</p>
+    <div class="src"><a href="https://www.uploadvr.com/steamvr-boosts-streamed-visual-quality-adds-passthrough-chroma-key-support/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Money</span>
+    <h3>Vuforia Engine changes hands: frontline.io buys it from PTC</h3>
+    <p>Auganix reported on 7 December that frontline.io, an industrial AR software company, has bought the Vuforia Engine and all its customer contracts from PTC. The price was not disclosed. PTC keeps providing Vuforia Studio and Expert Capture, with support, during a transition. frontline.io says it will honour existing agreements, keep developing the engine and give notice before changes.</p>
+    <p class="why"><b>Why it matters</b> Vuforia is one of the most used tracking libraries in AR teaching and student projects. Nothing changes yet, but licence terms now sit with a much smaller owner, and the details come only from company statements. PTC itself agreed in October to be bought by Schneider Electric.</p>
+    <div class="src"><a href="https://www.auganix.org/ar-news-frontline-vuforia-acquisition/">Auganix</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Hands-on</span>
+    <h3>Electrical stimulation behind the ears makes a VR rollercoaster feel like one</h3>
+    <p>Antony Vitillo tried Neural Balance Innovations' system at United XR Europe in Brussels. Electrodes behind the ears stimulate the balance organs so the body feels acceleration that matches the headset image. Standing on a foam mat for a 90-second ride, he leaned into turns involuntarily and called it the most realistic VR ride he has had. Sync was good only at moments, and it cannot simulate being upside down.</p>
+    <p class="why"><b>Why it matters</b> Staff caught him at least three times to stop a fall, and motion sickness was reduced, not removed. This is one person's show-floor impression; there is no price, and the company is aiming at enterprise and possibly military buyers first.</p>
+    <div class="src"><a href="https://skarredghost.com/2026/12/08/neural-balance-innovations-review-2/">The Ghost Howls</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Roundup</span>
+    <h3>From the Tuesday roundup: Meta's $299 Muse Charm</h3>
+    <p>Most of this week's XR Week Peek (Pico Space Pro in China, Snap SPECS shipping) was covered here last week. New to this brief: Meta's Muse Charm, a keychain device for its Muse assistant with a 2-inch screen, its own 5G connection, two cameras and a fingerprint reader. Android Headlines reports that orders opened on 1 December at $299 with a year of Verizon service in the US; the cost after that year is not given. Report only: Bloomberg says Meta is again considering a phone and a watch.</p>
+    <div class="src"><a href="https://skarredghost.com/2026/12/07/pico-space-pro-snap-specs/">The Ghost Howls</a><a href="https://www.androidheadlines.com/2026/12/meta-muse-charm-ai-gadget-price-launch.html">Android Headlines</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>This week and next</h3>
+    <ul class="short">
+      <li><b>Today</b> VR Games Showcase on YouTube: indie pre-show at 10:40 Pacific, main show at 11:00, more than 20 games, mostly for 2027. Results in tomorrow's edition.</li>
+      <li><b>9 Dec</b> The VR Forever Steam sale ends. Smart glasses panel at the Computer History Museum. Meta says the loaner glasses in the museum's exhibit record nothing and are reset after each use; VR.org notes that is a setting, not a hardware limit. <a href="https://vr.org/articles/meta-museum-mode-computer-history-museum-camera-capture-off-factory-reset-2026">VR.org</a></li>
+      <li><b>10 Dec</b> Samsung's Android XR glasses go on sale. Also <i>Outlanders VR</i> on Quest and PC, <i>Bad Inmate</i> on PS VR2, the UploadVR Showcase at 13:00 Pacific and The Game Awards.</li>
+      <li><b>14 Dec</b> <i>Iron Rebellion</i> on PS VR2; a free heist for <i>Payday: Aces High</i>. <b>17 Dec</b> Somnium's Dreamport mod launcher.</li>
+      <li><b>Soon</b> Apple issued release candidates of visionOS 27.3 on 7 December, the last test build before release (MacRumors headline only).</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://vr.org/articles/vr-games-showcase-december-8-2026-when-to-watch-confirmed-games-steam-frame">VR.org (showcase)</a><a href="https://www.macrumors.com/2026/12/07/apple-releases-watchos-27-3-rc/">MacRumors (not opened)</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Sea level</span>
+    <h3>Atolls lose safe land to waves long before they go under</h3>
+    <p>Tessa Möller of IIASA and colleagues, including the US Geological Survey and Climate Central, modelled 162 atolls with more than 2,100 islands in 12 island states. They counted land as safe if it is neither permanently flooded nor reached by waves in an average year. Each centimetre of global sea level rise exposes about 1% more of that land. At half a metre, about half is gone. Under current policies the loss is about 45% by 2100 and 62% by 2150; even on a 1.5°C path it is 35% and 48%.</p>
+    <p class="why"><b>Why it matters</b> Exposure to wave flooding grows more than twice as fast as permanent inundation, so land becomes hard to live on well before it is submerged. The study leaves out coastal defences, natural shoreline change and reef decline. In <i>PNAS</i>, 7 December; from the press release.</p>
+    <div class="src"><a href="https://www.brightsurf.com/news/L592GZR8/every-centimeter-of-sea-level-rise-counts-half-of-todays-safe-atoll-land-at-risk-of-flooding.html">BrightSurf (IIASA release)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Evolution</span>
+    <h3>Whales and sea cows rebuilt their spines the same way, in two steps</h3>
+    <p>Amandine Gillet and colleagues at Harvard measured how far more than 300 joints between vertebrae bend in land, semi-aquatic and fully aquatic mammals, and CT-scanned more than 800 vertebrae. Spine function changed in two jumps: first when a lineage stopped walking on land, then when whales and sea cows gained tail flukes. Both groups arrived independently at a stiff trunk and a very mobile tail. Seals sit in between.</p>
+    <p class="why"><b>Why it matters</b> Similar function comes from different anatomy: manatees link bulky vertebrae with something like a rubber band. The release does not give numbers per species group. In <i>Nature Communications</i>, 5 December.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154777">EurekAlert (Harvard)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Arctic</span>
+    <h3>The underside of sea ice is a winter refuge for zooplankton</h3>
+    <p>During the year-long MOSAiC drift, an Alfred Wegener Institute team towed a fine net (0.15 mm mesh) with a remotely operated vehicle through the top 50 m of water under the ice. The result is described as the first eight-month record of this habitat. Three seasonal communities appeared. The surprise was winter: from November to February abundance stayed near autumn levels although ice algae were scarce, because deeper-living animals move up when darkness lowers the risk of being eaten.</p>
+    <p class="why"><b>Why it matters</b> The under-ice layer serves as refuge in winter, feeding ground in autumn and nursery in spring, which matters for the fisheries agreement covering the central Arctic Ocean. The release gives no abundance figures. In <i>Nature Ecology &amp; Evolution</i>, 4 December.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154228">EurekAlert (AWI)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Coasts · Economics</span>
+    <h3>Florida's mangroves are worth $14 to 18 billion to homeowners</h3>
+    <p>Galina Hale and colleagues at UC Santa Cruz ran flood models for storms expected every 10 to 100 years, with and without mangroves, across seven Florida counties, then valued the avoided damage the way an investor would price an asset. Flood protection is worth about $14 billion today and about $17 billion with sea level rise to 2050. House prices imply about $18 billion.</p>
+    <p class="why"><b>Why it matters</b> For Collier County the estimate tops $4.3 billion, against $0.9 billion from an earlier avoided-damage study. It covers flood protection only, not habitat, carbon or restoration costs. In <i>PNAS</i>, 7 December.</p>
+    <div class="src"><a href="https://www.brightsurf.com/news/8X5RXD01/embargoed-florida-mangroves-account-for-over-14-billion-in-home-asset-value-new-study-finds.html">BrightSurf (UCSC release)</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Mercury</b> A companion to yesterday's Yukon item: frozen ground along Canada's Yukon coast holds about 380,000 kg of mercury, and erosion sends about 120 kg a year into the Beaufort Sea, an AWI team estimates. The authors call it a rough assessment. <i>Communications Earth &amp; Environment</i>, 30 November. <a href="https://brightsurf.com/news/L592G0R8/tracing-mercury-in-the-arctic.html">BrightSurf</a></li>
+    <li><b>El Niño</b> Scripps is flying lidar surveys of California's cliffs and beaches through this winter. A first look at October's flight shows significant summer erosion near Port Hueneme, Salt Creek Beach and Del Mar Beach at Camp Pendleton. No final results yet. <a href="https://scripps.ucsd.edu/news/uc-san-diego-tracking-el-nino-above">Scripps</a></li>
+    <li><b>Dolphins</b> Two stranded bottlenose dolphins with long-term <i>Brucella</i> infection had hearing loss and nerve damage, described as the first published link between the two. A case report on two animals, published in October. <a href="https://www.brightsurf.com/news/1WRDXPZL/two-rescued-dolphins-reveal-new-insights-about-hearing-loss.html">BrightSurf</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>CHI 2027 paper decisions arrive on 17 December</h3>
+    <p>The CHI 2027 site lists papers notification for 17 December, the same day accepted workshop websites go up. Posters, interactive demos and the student research competition are due on 21 January. IEEE VR's site was not reopened today; as listed yesterday, revised papers are due on 31 December.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Usable security</span>
+    <h3>Password managers in VR mostly fail the usability test</h3>
+    <p>Emiram Kablo, Melanie Volkamer, Patricia Arias-Cabarcos and Vanessa Susewind ran a lab study in which 73 people with VR experience did standard tasks in four password managers for VR. Only one reached the acceptable range on the System Usability Scale. Browser-based tools generally beat the native VR app. Missing or hard-to-find functions raised mental workload, and people combined several managers to cover the gaps.</p>
+    <p class="why"><b>Why it matters</b> Participants asked for separate protected vaults for each user of a shared headset, which is the situation in most labs and classrooms. arXiv preprint, 7 December, no venue stated.</p>
+    <div class="src"><a href="https://arxivlens.com/paperview/details/evaluating-the-usability-of-password-managers-in-virtual-reality-467dcc325b2d13c4">ArxivLens</a><a href="https://arxiv.org/abs/2612.11220">arXiv 2612.11220 (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Social VR</span>
+    <h3>Harassment found in 86% of active public Rec Room sessions</h3>
+    <p>A team including Christopher Kruegel, Gianluca Stringhini and Giovanni Vigna placed automated agents in public rooms of Rec Room and recorded voice, gestures, body motion and proximity: 37,419 users over 1,221 hours. Language models labelled harassment using a codebook built with human annotators. Harassment appeared in 86% of non-idle public lobby sessions.</p>
+    <p class="why"><b>Why it matters</b> A substantial share of incidents could only be identified from non-verbal behaviour, which text moderation cannot see. The abstract reports high agreement between model and human labels but gives no figure, and does not describe consent or ethics review for the recordings. arXiv preprint, 5 December.</p>
+    <div class="src"><a href="https://arxivlens.com/paperview/details/characterizing-and-detecting-harassment-in-social-virtual-reality-a48159dec51786f9">ArxivLens</a><a href="https://arxiv.org/abs/2612.09253">arXiv 2612.09253 (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Shared spaces</span>
+    <h3>StareToPair: join a shared AR session by watching a hand gesture</h3>
+    <p>Headsets in the same room with no shared secret need a way to pair that an outsider cannot join. In this design one user marks an area and makes a hand gesture; the others follow it with their eyes. Gaze rays give each person's position, and the group key goes only to devices standing where a member stands. With 32 participants on HoloLens 2, four people paired at once with 98.3% success in about 10.7 seconds, and every impersonation attempt was rejected.</p>
+    <p class="why"><b>Why it matters</b> Scaling to 11 users was simulated, not tested with people. arXiv preprint by Abdullah Imran, Z. Berkay Celik and colleagues, 5 December.</p>
+    <div class="src"><a href="https://arxivlens.com/paperview/details/staretopair-secure-group-pairing-in-extended-reality-through-multimodal-user-interactions-5371d44ba81fc0bc">ArxivLens</a><a href="https://arxiv.org/abs/2612.09218">arXiv 2612.09218 (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim (abstracts only)</h3>
+    <ul class="short">
+      <li><b>Human-robot</b> "Who Controls What in Human-Robot Manipulation?" defines four levels of robot autonomy and tests them in an AR platform for teaching grasps. In 96 sorting trials with 24 participants, people often mixed direct control with limited task autonomy. <a href="https://arxivlens.com/paperview/details/who-controls-what-in-human-robot-manipulation-a-framework-and-study-of-shared-control-d13a8e0fba0345eb">ArxivLens</a></li>
+      <li><b>WebXR security</b> "Toward Automated UI-Attack Vetting of WebXR Apps" by Mukherjee, Farrukh and Celik runs an app on an emulated headset to find interface attacks before release. Six pages, tested on one open-source game with three known attacks. <a href="https://arxivlens.com/paperview/details/toward-automated-ui-attack-vetting-of-webxr-apps-73837351c78dfb59">ArxivLens</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 8 December 2026. Not opened: the arXiv listings (papers were read as abstracts on the mirror site ArxivLens), the front pages of UploadVR, 9to5Google's Android XR guide, AR Insider and EurekAlert, the ScienceDaily, themorning.science and BrightSurf topic pages, the MBARI, WHOI, Scripps and Eco Magazine listings, phys.org, Nature and Science ocean pages and the IEEE VR site; articles from several of these were reached through search. Road to VR and NOC had nothing new. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
