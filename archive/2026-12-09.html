@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Wednesday 9 December 2026</span><span>15 minute read</span><span>Covers 7 – 9 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Camouflaj, the <i>Batman: Arkham Shadow</i> studio that Meta wound down in January, is back as an independent company and ships <i>Lumines Arise</i> on Quest next Monday.</li>
+    <li>Methane-eating microbes at a seep off Oregon turn part of that methane into sugars, a possible food supply for other deep-sea life.</li>
+    <li>In an AR search task with 32 people, showing more of the scene made decisions slower but did not help people tell when an AI assistant was right.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Studios</span>
+    <h3>Camouflaj returns as an independent studio</h3>
+    <p>GeekWire reported on 8 December that Camouflaj is operating again with more than 30 staff. Meta bought the studio in 2022, laid off most of it in January and retired the name. Founder Ryan Payton says he got the name back in later talks with Meta. The first release is a Quest port of Enhance's puzzle game <i>Lumines Arise</i> on 14 December, included in the Horizon+ subscription. Several unnamed projects "from major franchises" are in development.</p>
+    <p class="why"><b>Why it matters</b> It is a second case of a closed Meta studio reopening on its own; 9to5Google notes Within did the same in October. The article gives no funding or ownership terms.</p>
+    <div class="src"><a href="https://www.geekwire.com/2026/batman-vr-maker-camouflaj-is-back-as-an-indie-studio-less-than-a-year-after-meta-shutdown/">GeekWire</a><a href="https://9to5google.com/2026/12/08/batman-arkham-shadows-developer-returns-plus-20-more-announcements-from-the-vr-games-showcase/">9to5Google</a><a href="https://www.uploadvr.com/vr-games-showcase-recap-december-2026/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>VR Games Showcase: 30 games, few surprises, many dates</h3>
+    <p>Road to VR lists 21 games in the main show and 9 in the pre-show. Most were dates for known titles: <i>DRIFTERS: Blackout Crew</i> in early access on 14 January, <i>Guardians Planetfall</i> on 11 February and the VR MMO <i>Eldramoor</i> in early access on 4 March. The main new reveal was <i>Hellsplit: Labyrinth</i>, a physics-based medieval roguelike due in autumn 2027.</p>
+    <p class="why"><b>Why it matters</b> <i>Two Point Hospital: MR Edition</i>, a hand-tracked hospital builder that sits in your room, is due in spring 2027 for Quest 3 and, per UploadVR, Meta's VR Glasses. Steam Frame was named for only one game.</p>
+    <div class="src"><a href="https://roadtovr.com/everything-announced-vrgs-dec-2026-quest-steamvr-psvr-2/">Road to VR</a><a href="https://www.uploadvr.com/vr-games-showcase-recap-december-2026/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Review</span>
+    <h3>Snap SPECS, two weeks in: capable, buggy, and out of battery in 45 minutes</h3>
+    <p>Two independent reports arrived. Sam Sprigg of Auganix used a review unit for two weeks and calls SPECS the most capable standalone AR glasses he has tried, with a 51° field of view he could work in. One 40 to 45 minute session of constant use nearly emptied the battery. The Mac display app never paired. Antony Vitillo's 20-minute show-floor demo found solid tracking of the room, but colour fringing, laggy hand tracking and pressure on the nose from about 135 g.</p>
+    <p class="why"><b>Why it matters</b> The two disagree on hand tracking (precise at home, laggy on a show floor), so judge it in your own lab. For teaching, the notable detail is that Sprigg built a working ice hockey overlay in about three hours with an AI coding assistant and Lens Studio. Snap supplied his unit. Price: $2,195.</p>
+    <div class="src"><a href="https://www.auganix.org/snap-specs-hands-on-review/">Auganix</a><a href="https://skarredghost.com/2026/12/09/specs-ar-impression/">The Ghost Howls</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Policy</span>
+    <h3>New South Wales bans smart glasses in public schools from 2027</h3>
+    <p>The New South Wales government announced that smart glasses may not be used in public schools or at school events from Term 1 of 2027. Education minister Prue Car called them a covert surveillance risk and cited secret recordings used for cyberbullying. Students can get exemptions case by case on medical or disability grounds, for example blind and low-vision students.</p>
+    <p class="why"><b>Why it matters</b> The government release does not say whether staff and visitors are covered. Victoria and Western Australia have announced similar bans (headlines only today), and the UK Parliament's ban started on Monday.</p>
+    <div class="src"><a href="https://www.nationaltribune.com.au/smart-glasses-to-be-banned-in-nsw-public-schools-from-2027">National Tribune (government release)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Tomorrow and the week after</h3>
+    <ul class="short">
+      <li><b>10 Dec</b> Samsung and Google's Intelligent Eyewear goes on general sale in the US: from $395 at Warby Parker and $449 to $489 at Gentle Monster, before prescription lenses. No display. VR.org says shipping starts around 14 December and some colours slip to 2027. Also <i>Outlanders VR</i>, <i>Bad Inmate</i> on PS VR2 and the UploadVR Showcase at 13:00 Pacific. <a href="https://vr.org/samsung-android-xr-glasses">VR.org</a></li>
+      <li><b>14 Dec</b> <i>Lumines Arise</i> on Quest 3 and 3S; <i>Iron Rebellion</i> on PS VR2; a free heist for <i>Payday: Aces High</i>. <b>15 Dec</b> <i>FlatOut 4: Total Insanity VR</i> on PS VR2. <b>16 Dec</b> <i>Ghosts of Tabor: Fury</i>, a free-to-play PvP spin-off on Quest. <b>17 Dec</b> Somnium's Dreamport mod launcher.</li>
+      <li><b>Headlines only, not opened</b> A <i>Death Stranding 2</i> VR experience at Kojima Productions' Tokyo exhibition and Simply Sing on Meta Ray-Ban Display (Road to VR); YouTube accepts spatial video uploads from iPhone and Vision Pro (Android Authority).</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/vr-release-dates">VR.org release dates</a><a href="https://roadtovr.com/">Road to VR</a><a href="https://vr.org/">VR.org</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>3 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Deep sea · Carbon</span>
+    <h3>Off Oregon, methane-eating microbes make sugar</h3>
+    <p>A team led by Lennart Stock at the University of Bremen's MARUM centre and the Max Planck Institute for Marine Microbiology with US partners sampled sediment at an active methane seep in Astoria Canyon, about 760 m deep. The community there is mostly archaea that consume methane without oxygen. The sediment held unusually high levels of two sugars: trehalose in the solid sediment and sucrose in the water between grains. Experiments with labelled carbon tied both to the breakdown of methane.</p>
+    <p class="why"><b>Why it matters</b> Some methane carbon leaves these communities as dissolved sugars that other microbes could eat, which would link seeps to the wider deep-sea carbon pool. Which organisms make the sugars, and why, is still open. One site, and the article gives no concentrations. In <i>Nature Communications</i>; reported by Eco Magazine on 8 December.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/deep-sea-microorganisms-convert-methane-into-sugar-compounds">Eco Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Ecology</span>
+    <h3>Brazil maps a seaweed forest the size of a small country</h3>
+    <p>Researchers from three Brazilian universities, coordinated by Rodrigo Moura of the Federal University of Rio de Janeiro, report what they call the world's largest tropical marine forest. It covers at least 14,500 km² of seabed between southern Bahia and northern Espírito Santo, in the Abrolhos region. The northern edge is not fully mapped, so the total could be near 20,000 km².</p>
+    <p class="why"><b>Why it matters</b> Most knowledge of marine forests comes from cold-water kelp, so a tropical system this large is a new reference point for carbon storage and protection planning. This summary rests on a Reuters report, which gives no species, depths or methods. In <i>Current Biology</i>, 7 December.</p>
+    <div class="src"><a href="https://www.gmanetwork.com/news/scitech/science/1011946/brazil-scientists-map-world-s-largest-tropical-marine-forest-off-its-coast/story/">Reuters via GMA News</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Behaviour</span>
+    <h3>Carrier snails choose what they glue to their shells</h3>
+    <p>Carrier snails cement shells and stones onto their own shells. Yu Kai Tan and Tom Duda at the University of Michigan collected 23 live snails from about 200 m off Curaçao on two submersible dives, together with the sediment around each one. The Caribbean species mostly carried clam-like shells, all attached hollow side up, although the surrounding sediment was mostly small rocks.</p>
+    <p class="why"><b>Why it matters</b> Sampling the sediment with the animal is the point: most museum shells are stored dry with no habitat record, so choice could not be tested before. The release gives no counts per species or statistics, and "deliberate choice" is the authors' reading. In <i>Biology Letters</i>, 9 December.</p>
+    <div class="src"><a href="https://www.brightsurf.com/news/19ND0O51/fit-check-how-the-carrier-snail-carefully-dresses-itself.html">BrightSurf (Michigan release)</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Quiet day</b> The institute pages (NOC, WHOI, ScienceDaily's oceanography list) had nothing new since last week, so this section is one item short.</li>
+    <li><b>Turtles</b> Back in the news today: nine tagged juvenile green turtles on the UAE's Gulf of Oman coast spent over 80% of their time in a protected wetland and were five times more likely to be found in a basin dug in 2003 than in nearby habitat. The basin works only because mangrove channels connect it to the sea. <i>Aquatic Conservation</i>, 13 November. <a href="https://www.eurekalert.org/news-releases/1151273">EurekAlert (Exeter)</a></li>
+    <li><b>Artificial reef</b> Woods Hole's December tip sheet says its researchers are starting yearly dives on the scuttled liner SS <i>United States</i> off the Florida Panhandle, to record how life settles on the metal hull. No results yet. <a href="https://www.whoi.edu/press-room/news-tip/media-tip-sheet/">WHOI</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>Eight days to CHI decisions; IEEE VR poster results on 6 January</h3>
+    <p>CHI 2027 paper notifications are still set for 17 December. IEEE VR 2027 (Melbourne, 27 February to 3 March) has opened registration. Its poster call lists notification on 6 January. Revised papers remain due on 31 December.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://ieeevr.org/2027/">IEEE VR 2027</a><a href="https://ieeevr.org/2027/contribute/posters/">Posters call</a></div>
+  </article>
+
+  <article>
+    <span class="chip">AR + AI</span>
+    <h3>More context in AR made people slower, not better, at judging an AI</h3>
+    <p>Amanda Elvarsdottir, Zhu-Tian Chen and colleagues ran an AR visual search study with 32 participants, who decided whether a key was on a desk with or without an AI's suggestion. The team varied how often keys were present and whether part of the desk was revealed. When keys were rare, people doubted "present" suggestions more but did not become better at accepting the correct ones. Revealing the desk lengthened decisions with little sign of better use of the AI.</p>
+    <p class="why"><b>Why it matters</b> People did reject wrong suggestions more often when they could look at the indicated spot themselves. That argues for assistants that point to something checkable. The abstract gives no accuracy figures or hardware. arXiv preprint, read on a mirror site.</p>
+    <div class="src"><a href="https://arxivlens.com/paperview/details/how-contextual-information-in-physical-environments-shapes-decisions-with-ai-daf823665111761d">ArxivLens</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Transitions</span>
+    <h3>"Beyond the TV": fading from AR into VR beats a hard cut, barely</h3>
+    <p>A team from the University of Osaka with Kiyoshi Kiyokawa built an experience around a physical CRT television. Users tap it in AR and are then pulled into a VR scene. Sixty students in a 2×2 design got either a gradual fade or an abrupt cut, after one or three rounds of AR activity. The gradual version raised presence by 0.38 points on a 7-point scale, with a confidence interval that touches zero. Repeating the AR phase made no clear difference.</p>
+    <p class="why"><b>Why it matters</b> The authors list the limits themselves: the two transitions also differed in story and length, groups were not randomly assigned, and only 11 of the 14 presence items were used. arXiv preprint, submitted to IEEE.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2611.40252">arXiv 2611.40252</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Perception</span>
+    <h3>The same decision task in VR and on a monitor: equal caution, different evidence rates</h3>
+    <p>Caroline Schon, Olaf Ueberschär and Johannes Tümler had 45 people (15 per group) judge the direction of moving dots on a monitor, in a plain VR scene or in VR with added depth. They fitted a drift-diffusion model, which separates how fast evidence builds from how cautious a person is. Caution did not differ between groups. Evidence built much faster in both VR groups.</p>
+    <p class="why"><b>Why it matters</b> The authors do not read this as VR improving cognition. Stimulus size, refresh rate, input device and 2D versus 3D dots all differed between monitor and headset. It is a useful list of what to equalise before comparing lab and VR versions of a task. <i>Frontiers in Virtual Reality</i>, 8 December.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2005549/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Tooling</b> "OpenHIPE" is an open-source toolkit for running and comparing user studies of perception systems across XR, robots and phones, shown with an XR image-quality study. From today's arXiv listing; no sample size stated. <a href="https://arxiv.org/list/cs.HC/new">arXiv 2612.12063</a></li>
+      <li><b>Accessibility</b> "Smart Navigation for Visual Prostheses in Virtual Reality" simplifies outdoor scenes into shapes a low-resolution implant could show. Nine blind interviewees named outdoor navigation as the main problem; testing was with sighted people in simulation. <a href="https://arxiv.org/list/cs.HC/new">arXiv 2610.05772</a></li>
+      <li><b>Scene understanding</b> "RealityGraph: Semantic Scene Graphs with Rich Object Relationships in Augmented Reality". Title only; arXiv limited fetches today. <a href="https://arxiv.org/html/2612.06614">arXiv 2612.06614 (not opened)</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 9 December 2026. Not opened: the front pages of UploadVR, The Ghost Howls, 9to5Google's Android XR guide, AR Insider and EurekAlert, the ScienceDaily marine biology and BrightSurf topic pages, the MBARI, Scripps and Eco Magazine listings, phys.org, Nature and Science ocean pages; several were reached through search. arXiv limited fetches after the first listing. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
