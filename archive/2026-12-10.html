@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Thursday 10 December 2026</span><span>15 minute read</span><span>Covers 8 – 10 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Samsung and Google's camera-and-Gemini glasses go on general sale in the US today from $395, while South Korean buyers in the second pre-order round wait until mid-March.</li>
+    <li>A <i>Nature</i> study finds a weaker Atlantic overturning circulation would not cool most of Europe below pre-industrial temperatures this century, with Ireland, Britain and Iceland the exceptions.</li>
+    <li>In a 24-person study, people preferred to speak complex layout changes to a mixed reality interface and to drag simple ones by hand.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Android XR glasses reach US shops today</h3>
+    <p>Intelligent Eyewear, built by Samsung on Google's Android XR, goes on sale today after four weeks of pre-orders. Warby Parker frames start at $395 and Gentle Monster's cost $449 to $489, both with prescription options. They are sold by the eyewear brands, online and in store; some Samsung stores offer demos. The hardware is the same in both: a 12 MP camera, open-ear speakers, Gemini by voice, live translation and about nine hours per charge. There is no display.</p>
+    <p class="why"><b>Why it matters</b> Demand in South Korea outran supply: the first pre-order batch sold out, and Yonhap reports second-round buyers will get theirs by mid-March. Android Authority sees no sign of similar US delays. The glasses pair only with selected Galaxy, Pixel and iPhone models. I found no launch-day reviews; Engadget's hands-on is from November.</p>
+    <div class="src"><a href="https://www.androidauthority.com/samsung-android-xr-smart-glasses-us-sale-3744945/">Android Authority</a><a href="https://www.engadget.com/2314258/android-xr-smartglasses-hands-on/">Engadget hands-on (12 Nov)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Money</span>
+    <h3>RayNeo closes a Series C with Italian eyewear group De Rigo on board</h3>
+    <p>Smart glasses maker RayNeo announced on 8 December a Series C of "several hundred million yuan". Investors include De Rigo, GF Xinde Investment and VisionHarbor Capital. The company calls itself a unicorn but gives no valuation. Citing Omdia, it says its cumulative shipments passed one million units by the end of September, second only to Meta.</p>
+    <p class="why"><b>Why it matters</b> De Rigo brings frame design and optical retail distribution, the same trade Meta made with EssilorLuxottica and Google with Gentle Monster, Warby Parker and Kering. All figures come from RayNeo's own release, and neither company disclosed the size of De Rigo's stake.</p>
+    <div class="src"><a href="https://www.prnewswire.com/news-releases/rayneo-completes-series-c-funding-surpasses-one-million-smart-glasses-shipped-worldwide-302959989.html">RayNeo release</a><a href="https://www.vmagazine.hk/2026/12/09/de-rigo-announces-strategic-investment-in-rayneo/">V.Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Crunchyroll arrives on Quest as a plain Android port</h3>
+    <p>Sony's anime service released an official Quest app, with a version promised for Meta's VR Glasses, which are due in spring 2027. UploadVR found the video sharp and the app stable. It is essentially the phone app in a window: it does not use Meta's spatial layout tools, unlike the Vision Pro version, and does not appear to work with the Theater environment arriving in Horizon OS 2.10. Offline downloads are advertised on the store page but did not show up in testing. Plans start at $10 a month.</p>
+    <p class="why"><b>Why it matters</b> Media and screens are among the main uses Meta names for VR Glasses, so it needs the big streaming catalogues. This one arrived with the least possible platform-specific work.</p>
+    <div class="src"><a href="https://www.uploadvr.com/crunchyroll-gets-official-app-for-quest-vr-glasses/">UploadVR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report</span>
+    <h3>Forecast: enterprise XR spending grows 7.5% a year to 2030</h3>
+    <p>AR Insider published figures from its sister firm ARtillery Intelligence. Enterprise spending on XR hardware and software is projected to rise from $12.99 billion in 2025 to $18.62 billion in 2030. Software is the larger share, because subscriptions renew faster than headsets are replaced. The whole spatial computing market is put at $28.2 billion in 2025 and $59.7 billion in 2030.</p>
+    <p class="why"><b>Why it matters</b> The enterprise line grows at less than half the pace of the total, so the forecast puts most growth in consumer products, smart glasses above all. These are one firm's projections, with only the two end years published.</p>
+    <div class="src"><a href="https://arinsider.co/2026/12/08/how-much-do-enterprises-spend-on-xr-2/">AR Insider</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Today and the week ahead</h3>
+    <ul class="short">
+      <li><b>Today</b> The UploadVR Showcase streams at 13:00 Pacific on UploadVR and IGN; no line-up was published. The Game Awards follow at 16:30 Pacific. Best VR/AR nominees: <i>Forefront</i>, <i>Into the Radius 2</i>, <i>Little Nightmares VR: Altered Echoes</i>, <i>TMNT: Empire City</i> and <i>Thief VR: Legacy of Shadow</i>. <a href="https://www.uploadvr.com/the-uploadvr-showcase-premieres-next-thursday-december-10th-1pm-pt/">UploadVR</a> <a href="https://roadtovr.com/game-awards-2026-best-vr-games/">Road to VR</a></li>
+      <li><b>Out now</b> <i>Beat Saber</i> Rock Mixtape 2 adds ten 1990s and 2000s rock tracks on Quest and Steam for $12.99; PS VR2 is left out. <i>Ghosts of Tabor</i> reset progress with Wipe 11. <a href="https://www.uploadvr.com/beat-saber-rock-mixtape-2-heavy-hitters-out-now/">UploadVR</a></li>
+      <li><b>Next week</b> 14 Dec: <i>Lumines Arise</i> on Quest and a free heist for <i>Payday: Aces High</i>. 16 Dec: <i>Ghosts of Tabor: Fury</i>. 17 Dec: a free crew combat update for <i>Sol Protocol</i>.</li>
+      <li><b>Newly announced</b> <i>Crisis Brigade 3: Revolutions</i> for Quest, PS VR2 and PC VR in early 2027; <i>Payday: Aces High</i> on PS VR2 in early 2027; <i>Meteora</i> on PS VR2 in spring 2027. <a href="https://www.uploadvr.com/arcade-fps-crisis-brigade-3-revolutions-announced-for-quest-playstation-vr2-pc-vr/">UploadVR</a></li>
+    </ul>
+    <div class="src"><a href="https://www.uploadvr.com/feed/">UploadVR feed</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>3 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Climate</span>
+    <h3>A weaker Atlantic circulation would not freeze Europe this century</h3>
+    <p>Eduardo Alastrué de Asenjo (University of Hamburg) and Felix Schaumann (ETH Zurich) asked how far the Atlantic overturning circulation, or AMOC, must weaken before a region ends up colder than before industrialisation. They ran 72 Earth system simulations to 2100 that combine added freshwater with greenhouse warming. The cooling from a weaker AMOC scaled almost linearly and did not depend on the emissions scenario. In most of Europe, warming wins.</p>
+    <p class="why"><b>Why it matters</b> The exceptions are specific. Ireland could fall below pre-industrial temperatures with a 35 to 50% weakening, Britain and Iceland with 40 to 70%. The study covers average temperature to 2100 only. Ben Moat of the UK's National Oceanography Centre notes it leaves out extremes, rainfall and sea level, and a full collapse is generally projected after 2100. In <i>Nature</i>; the thresholds are as reported by CNN.</p>
+    <div class="src"><a href="https://www.cp24.com/news/world/2026/12/09/ocean-current-collapse-wont-plunge-parts-of-the-planet-into-a-deep-freeze-new-study-suggests-at-least-not-yet/">CNN via CP24</a><a href="https://felixschaumann.github.io/publication/2026-amoc-europe">Author's abstract page</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Climate · Chemistry</span>
+    <h3>Arctic Report Card: the Pacific Arctic is acidifying two to four times faster than the global ocean</h3>
+    <p>The 21st Arctic Report Card was released at the AGU meeting in San Francisco. AGU took over its production after federal support ended this summer; 94 authors from 11 countries contributed. March sea ice extent set a record low for the second year running in the 48-year satellite record. Greenland lost ice for the 30th year in a row. 2026 was the Arctic's sixth-warmest year since 1900.</p>
+    <p class="why"><b>Why it matters</b> The ocean chemistry finding is the new emphasis. The report calls the Pacific Arctic the first ocean basin with extensive corrosive conditions, and estimates that acidification explains about 45% of the decline in young red king crabs in the Bering Sea since 2000. The release words the crab link as "results suggest". I read the release, not the report.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1155351">EurekAlert (AGU)</a><a href="https://news.agu.org/press-release/the-arctic-is-becoming-greener-and-more-fire-prone-while-its-ocean-waters-are-increasingly-acidic/">AGU Newsroom</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Ecology</span>
+    <h3>Two penguin species 10 km apart, one flexible and one not</h3>
+    <p>Megan Cimino (UC Santa Cruz), Kelly Benoit-Bird (MBARI) and colleagues compared Adélie and gentoo penguins at neighbouring colonies on the western Antarctic Peninsula. They logged breeding dates, fitted birds with position and depth recorders, and surveyed prey with sonar. Adélies bred in a narrow window, ate mostly krill and fed in shallow water near the colony. Gentoos bred across a wider span, ate krill and fish, and dived deeper over a larger area for more of the season.</p>
+    <p class="why"><b>Why it matters</b> It puts foraging and prey data behind a known trend: Adélie colonies there are collapsing while gentoos move in. The article gives no sample sizes, study years or statistics, and covers only two colonies. In <i>Limnology and Oceanography</i>; reported by Eco Magazine on 9 December.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/behavioral-flexibility-determines-which-antarctic-penguins-survive-climate-change/">Eco Magazine</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Quiet day</b> The National Oceanography Centre has posted nothing since 1 December, and ScienceDaily's oceanography page led with a Mariana Trench eruption study from November. This section is one item short again.</li>
+    <li><b>Kelp</b> In cage experiments off California, purple sea urchins ate drifting kelp and mostly ignored living plants. They left shelter to graze attached kelp only when drift ran low. The authors suggest drift supply as a warning sign for reefs. No numbers in the release. <i>Ecological Applications</i>. <a href="https://www.eurekalert.org/news-releases/1155335">EurekAlert (ESA roundup)</a></li>
+    <li><b>Coasts</b> Camera traps along Norway's coast recorded invasive mink far less often where native otters have been back for over a decade. <i>Ecology</i>; same roundup, no counts given.</li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>One week to CHI decisions</h3>
+    <p>CHI 2027 (Pittsburgh, 10 to 14 May) still lists paper notifications for 17 December. Posters, demos and the student research competition close on 21 January. IEEE AIxVR (Vancouver, 25 to 27 January) wants camera-ready papers by 15 December.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://aivr.science.uu.nl/2027/aixvr2027_dates.html">AIxVR 2027 dates</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Collaboration</span>
+    <h3>AsymmAR: when only one partner wears the headset</h3>
+    <p>Michael Anderson, Alexander Plopski and colleagues had 24 people solve tangram puzzles in pairs. A participant saw the target outline either in AR on a HoloLens 2 or on a paper poster. Pairs were symmetric (both AR or both paper) or asymmetric (one of each). AR sped up assembly in every arrangement, including the asymmetric one. It also changed how partners talked, where they looked and how engaged they were.</p>
+    <p class="why"><b>Why it matters</b> Classrooms and labs rarely have a headset for everyone, so unequal access is the realistic case. The abstract gives no effect sizes and does not say how roles shifted, and 24 people is 12 pairs across three arrangements. arXiv preprint posted 9 December, under review at TVCG; summarised from the abstract.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2612.14541">arXiv 2612.14541</a></div>
+  </article>
+
+  <article>
+    <span class="chip">MR + AI</span>
+    <h3>"Say It or Grab It?": speech for complex layout changes, hands for simple ones</h3>
+    <p>A Saarland University team (Sina Elahimanesh, Anna Maria Feit and colleagues) built ConverseMR. On a Quest 3 you double-pinch and say how interface panels should behave; a language model turns the request into layout goals and constraints. Twenty-four participants compared it with menus and dragging, and with both together, while searching for keys and handling interruptions. The combination was rated best. In it, voice made up about 81% of logged actions. Twenty-three of 24 preferred dragging for simple changes; 21 preferred speech for complex ones.</p>
+    <p class="why"><b>Why it matters</b> Only 49% of utterances were transcribed fully correctly, yet 96% of confident interpretations matched the intended goal. Median delay was 4.45 seconds, and speech users spent more time fixing mistakes. The combined condition always came last, so practice may have inflated its ratings. arXiv preprint from October.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2610.24640">arXiv 2610.24640</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Review</span>
+    <h3>104 papers on Apple Vision Pro, sorted into good, bad and ugly</h3>
+    <p>Santiago Berrezueta-Guzman and colleagues at TU Munich screened 218 Scopus records up to 9 October and kept 104 papers. Medicine and surgery, education and software tooling make up more than half. Coded by stated aim, 68 were positive, 7 negative, 2 "ugly" and 27 mixed. Negative examples: a suturing study with 20 clinicians where Vision Pro was slower and more demanding than HoloLens 2, and CT reads that took a median 57 seconds against 31 on a desktop at equal accuracy.</p>
+    <p class="why"><b>Why it matters</b> The authors warn that their coding inflates the positive count, since studies with null results were coded by intent. Most are small pilots, and only one database was searched. Useful as a map of who is publishing on the device. arXiv preprint.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2610.40108">arXiv 2610.40108</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim (abstracts only)</h3>
+    <ul class="short">
+      <li><b>Theory</b> "Beyond the 1D Reality-Virtuality Continuum" adds a second axis to Milgram's continuum: whether a system adds to perception, removes from it, or both. It places seven paradigms on the plane, diminished reality among them. Conceptual, single author, no study. <a href="https://arxiv.org/abs/2610.36674">arXiv 2610.36674</a></li>
+      <li><b>Health</b> A randomised trial with 80 children with ADHD added a VR programme to standard executive function training and reports extra gains in inhibition and planning, though not on every measure. No effect sizes in the abstract. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1946472/abstract">Frontiers in Virtual Reality</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 10 December 2026. A quiet day for new preprints I could reach: arXiv limited fetches and its listing pages returned old copies, so two research items date from October. Not opened or served only as old copies: the front pages of Road to VR, VR.org (and its release dates), UploadVR (read through its feed) and The Ghost Howls, the ScienceDaily marine biology page, EurekAlert's front page, themorning.science, BrightSurf, the MBARI, WHOI and Eco Magazine listings, phys.org, Nature and Science ocean pages, the arXiv cs.HC listings and the IEEE VR 2027 site. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
