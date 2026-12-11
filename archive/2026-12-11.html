@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Friday 11 December 2026</span><span>15 minute read</span><span>Covers 9 – 11 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Xiaomi's second camera glasses add eye tracking and iris payments at about $419, on sale in China since Thursday.</li>
+    <li>Of 60 pregnant hammerhead sharks tagged at Galápagos and Cocos Island, 19 were probably caught by fishing boats, seven of them inside no-take zones.</li>
+    <li>An 80-person study found newer VR headsets brought almost no gain in presence or embodiment over their predecessors, and one clear gain in a fast reaction task.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Xiaomi puts eye tracking and iris payments in $419 camera glasses</h3>
+    <p>Xiaomi unveiled AI Glasses Pro on Thursday and put them on sale in China the same day at RMB 2,799 (about $419). The second generation has a 50 MP camera with 4K video, eye tracking with a claimed error under 1.5 degrees at one metre, and iris recognition that Alipay says works with its AI Pay service. Xiaomi claims up to 16 hours of battery, against 8.6 for the first model. TechNode mentions no display.</p>
+    <p class="why"><b>Why it matters</b> Alibaba's Qwen N1 Pro added eye tracking and iris payments in October, so gaze sensing is becoming a standard feature of Chinese camera glasses. All figures are Xiaomi's; none is independently tested.</p>
+    <div class="src"><a href="https://technode.com/2026/12/11/xiaomi-launches-ai-glasses-pro-with-50mp-camera-4k-video-and-eye-tracking">TechNode</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Optics</span>
+    <h3>Magic Leap plans a Texas plant for 8 to 10 million waveguides a year</h3>
+    <p>Magic Leap is moving its headquarters to Pflugerville, near Austin, and building a 167,000 sq ft waveguide factory there with a 40,000 sq ft clean room. Ground breaks in January 2027. Magic Leap stopped focusing on its own headsets this summer and now sells waveguide optics to other glasses makers.</p>
+    <p class="why"><b>Why it matters</b> Display glasses need waveguides in volume, and few suppliers can make them at this scale. Road to VR's report names no customers and no cost for the plant, and the capacity is the company's own target.</p>
+    <div class="src"><a href="https://roadtovr.com/magic-leap-new-hq-ar-waveguide-optics/">Road to VR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>UploadVR Showcase: an Evil Dead exclusive for Pico Space Pro</h3>
+    <p>Yesterday's showcase had one platform story. <i>Evil Dead: Welcome Home</i>, a standalone horror piece that returns Ash Williams to the cabin, is co-produced by Backlight Studio and Pico and is a timed exclusive for Pico Space Pro. It has no release date. Space Pro launched in China on 2 December, with other markets expected in 2027.</p>
+    <p>Most other reveals were small Quest games due in January, among them <i>Havenfall Isles</i>, <i>Fruitland</i> and <i>Ronin 1999</i>. <i>CloverPit VR</i>, a port of the 2025 slot machine horror game, reaches Quest and PC VR in early 2027.</p>
+    <p class="why"><b>Why it matters</b> Pico is paying for a film licence to give its new high-end headset an exclusive, the tactic Meta used in Quest's early years. I found no full recap; this is assembled from individual stories.</p>
+    <div class="src"><a href="https://www.uploadvr.com/evil-dead-welcome-home-is-a-vr-experience-for-pico-space-pro-set-in-the-cult-classic-universe/">UploadVR: Evil Dead</a><a href="https://www.uploadvr.com/ronin-1999-is-a-monochrome-parkour-slasher-coming-to-quest-in-january/">UploadVR: Ronin 1999</a><a href="https://roadtovr.com/cloverpit-vr-reveal-trailer-release-date-quest-steamvr/">Road to VR: CloverPit VR</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Launch</span>
+    <h3>Viture builds 6DoF tracking into $599 display glasses</h3>
+    <p>The Luma Cyber Ultra is a collector's edition made with CD Projekt Red around the anime <i>Cyberpunk: Edgerunners 2</i>. Pre-orders are open and shipping starts in late December. Two cameras and an onboard processor give full positional tracking with no external puck. The displays are Sony micro-OLED at 1920 × 1200 per eye, with a 52° field of view.</p>
+    <p class="why"><b>Why it matters</b> Screens that stay fixed in the room used to need a separate accessory or a full Android XR device such as Xreal's Aura at $1,279. Specs are Viture's own, as reported by AR Insider; no reviews yet.</p>
+    <div class="src"><a href="https://arinsider.co/2026/12/10/viture-heads-back-to-night-city-with-6dof-glasses/">AR Insider</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Awards, apps and the week ahead</h3>
+    <ul class="short">
+      <li><b>Awards</b> <i>Little Nightmares VR: Altered Echoes</i>, by French studio Iconik for Bandai Namco, won Best VR/AR Game at The Game Awards. <a href="https://vr.org/articles/little-nightmares-vr-altered-echoes-wins-best-vr-ar-game-awards-2026">VR.org</a></li>
+      <li><b>Glasses apps</b> Simply Sing, a vocal trainer that shows lyrics in the lens, arrived on Meta Ray-Ban Display on 9 December, free to owners. <a href="https://roadtovr.com/simply-sing-meta-ray-ban-display-release/">Road to VR</a></li>
+      <li><b>Not opened</b> 9to5Google published "Android XR audio glasses review: No display, no problem" on 10 December. I saw only the headline. <a href="https://9to5google.com/guides/android-xr/">9to5Google Android XR</a></li>
+      <li><b>Next week</b> As listed earlier this week: 14 Dec <i>Lumines Arise</i> on Quest; 16 Dec <i>Ghosts of Tabor: Fury</i>; 17 Dec the free crew combat update for <i>Sol Protocol</i>.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Conservation</span>
+    <h3>Pregnant hammerheads leave protected waters to give birth, and many do not arrive</h3>
+    <p>Researchers tagged 60 female scalloped hammerheads thought to be pregnant at the Galápagos Marine Reserve and Cocos Island between 2020 and 2025. Twenty-seven swam straight for the mainland at about 54 km a day, crossing six countries' waters and the high seas. Most of them (81%) reached nursery areas on Panama's Pacific coast, about 1,500 km away. On average less than half of the route lay inside protected areas.</p>
+    <p class="why"><b>Why it matters</b> Nineteen of the 60 tags went silent within 65 km of a fishing vessel or port and were classed as likely fished, seven of them inside no-take areas. That is inferred from lost signals, not confirmed catches. In <i>Conservation Letters</i>, 10 December; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1155259">EurekAlert</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Climate</span>
+    <h3>Marine heatwaves over some coral reefs can be forecast two years ahead</h3>
+    <p>Alexia Karwat, June-Yi Lee and colleagues at Pusan National University and the IBS Center for Climate Physics ran forecasts started every year from 1981 to 2020 with the CESM2 prediction system. Several of 12 reef regions showed skill beyond two years. Around the Galápagos, the Caribbean and Western Australia it comes from El Niño and other natural cycles; in the Gulf of Guinea and the Mediterranean it comes from the warming trend.</p>
+    <p class="why"><b>Why it matters</b> Reef managers currently get bleaching outlooks months ahead. Skill is only months in some regions, and heat stress is not the same as bleaching. In <i>Nature Communications</i>; read from the institute's release.</p>
+    <div class="src"><a href="https://ibsclimate.org/news/improved-multiyear-marine-heat-wave-predictions-for-coral-reefs/">IBS Center for Climate Physics</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Physiology</span>
+    <h3>Humpback flippers and flukes work as radiators</h3>
+    <p>A University of Hawaiʻi team (W. T. Gough, L. Bejder and colleagues) modelled heat loss from body shape in about 6,000 drone images of humpbacks in Hawaiʻi and Southeast Alaska. Flippers and flukes are about 20% of body surface but account for almost 80% of potential heat loss.</p>
+    <p class="why"><b>Why it matters</b> It explains how an animal insulated for Alaska avoids overheating in the tropics. The values are modelled, not measured, and appendage areas come from 22 whales. <i>Journal of Experimental Biology</i>, 10 December; press release only.</p>
+    <div class="src"><a href="https://www.brightsurf.com/news/LN240PE1/humpback-whales-avoid-overheating-in-hawaii-thanks-to-colossal-fin-radiators.html">BrightSurf</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Technology</span>
+    <h3>A three-metre robot boat measures seafloor movement to the centimetre</h3>
+    <p>Yusuke Yokota and colleagues at the University of Tokyo, with the company UMIAILE, put a 5 kg GNSS-acoustic payload on an autonomous surface vehicle under 3 m long, launched from a pier. In a test off Ito Port it held its survey line at 4 knots and received every acoustic signal. Positions were at centimetre level and consistent with ship surveys.</p>
+    <p class="why"><b>Why it matters</b> Ships visit Japan's seafloor geodesy sites about four times a year. A cheap boat could go far more often, which may help detect slow slip on subduction faults. This is one field test, and the <i>Scientific Reports</i> paper was not yet out when the article ran.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/asv-tracks-seafloor-shifts-with-centimeter-accuracy-in-kuroshio-currents">Eco Magazine</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Climate</b> A National Oceanography Centre index estimates when six climate stressors, from acidification to sea ice loss, exceed natural variability in each Atlantic nation's waters. Polar zones rank as hotspots alongside tropical states. The report gives no numbers. <i>Global Environmental Change</i>. <a href="https://ecomagazine.com/news/research/noc-study-maps-timeline-of-climate-threats-to-atlantic-marine-ecosystem-services">Eco Magazine</a></li>
+    <li><b>Behaviour</b> Wild black seabream that had learned to follow one of two divers chose correctly 69% of the time. When the divers switched to identical gear the fish dropped to chance (48%), then relearned at the same rate. Max Planck Institute of Animal Behavior, <i>Biology Letters</i>. <a href="https://www.brightsurf.com/news/12DQO2E1/wild-fish-still-tell-divers-apart-in-identical-gear.html">BrightSurf</a></li>
+    <li><b>Genomics</b> The first chromosome-level king penguin genome, including both sex chromosomes, comes from one 21-year-old female on Possession Island. It is a resource paper with no adaptation findings yet. <i>Journal of Heredity</i>. <a href="https://www.eurekalert.org/news-releases/1154829">EurekAlert</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>Six days to CHI decisions; IEEE VR revisions due 31 December</h3>
+    <p>Nothing new since yesterday. CHI 2027 paper notifications were listed for 17 December; the CHI home page would not open today, so that date is carried over. For IEEE VR 2027 (Melbourne, 27 February to 3 March), revised papers are due 31 December, poster decisions come on 6 January and final paper decisions on 7 January. IEEE AIxVR camera-ready papers are due 15 December.</p>
+    <div class="src"><a href="https://chi2027.acm.org/authors/posters/">CHI 2027 posters</a><a href="https://ieeevr.org/2027/contribute/posters/">IEEE VR 2027 posters</a><a href="https://listserv.uni-tuebingen.de/pipermail/ieee_vis/2026/003316.html">IEEE VR call for papers</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Hardware</span>
+    <h3>Newer VR headsets, same presence: an 80-person generational comparison</h3>
+    <p>Christian Merz, Marc Erich Latoschik and colleagues at the University of Würzburg compared HTC Vive with Vive Pro 2 and Quest 2 with Quest 3 across five tasks, with 80 participants. Presence, embodiment, avatar plausibility and workload barely moved between generations, and Bayesian analyses mostly favoured no effect. The one clear objective gain was Quest 3 over Quest 2 on a reaction wall: faster, with more targets hit.</p>
+    <p class="why"><b>Why it matters</b> It suggests findings on presence and embodiment from older headsets still hold, while fast motor tasks may not transfer. Whole systems were compared, so no single component is isolated. Peer-reviewed, <i>Frontiers in Virtual Reality</i>.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1934088/full">Frontiers in Virtual Reality</a><a href="https://bioengineer.org/newer-vr-systems-show-few-subjective-gains-with-task-specific-performance-differences/">Bioengineer.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Input</span>
+    <h3>AreaCatcher: hold a small finger gesture, then sweep to select many targets</h3>
+    <p>Jinwook Kim, Jeongmi Lee and colleagues at KAIST, with Ken Pfeuffer (Aarhus) and Hemant Surale (Waterloo), extend gaze-and-pinch. Holding a microgesture enters a temporary mode in which gaze or the hand marks out an area. Thirty people tested three gestures on a Quest Pro. A half-closed pinch was fastest but triggered by accident most often. Gaze and hand were equally fast overall; on 5 × 5 grids the hand was slower and less accurate.</p>
+    <p class="why"><b>Why it matters</b> Selecting many objects is a weak spot of gaze-and-pinch on Vision Pro and Android XR. Tested on flat grids only, with no distractors. arXiv preprint, listed as accepted to IEEE VR 2027.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2612.05181">arXiv 2612.05181</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Safety</span>
+    <h3>Chameleon: re-skinning real obstacles to match the virtual scene</h3>
+    <p>Yichen Andy Yu, Qiao Jin and colleagues (NC State, with CMU and Rochester) replaced physical objects in the play space with textures that fit the virtual world and also signal contact risk. Forty-two people did a reaching task in one of three conditions, 14 each. The risk-aware textures were rated clearer on four measures than scanned objects with red warnings or uniform textures.</p>
+    <p class="why"><b>Why it matters</b> An alternative to boundary grids that break immersion. The outcomes in the abstract are ratings, with no effect sizes or collision counts. arXiv preprint from late November.</p>
+    <div class="src"><a href="https://arxiv.org/pdf/2611.29376">arXiv 2611.29376</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Framework</b> "MRxD" reviews 238 papers on using a headset together with a laptop, tablet or phone and derives six usage patterns from three dimensions: attention, task relatedness and cognitive symmetry. arXiv preprint, November. <a href="https://arxiv.org/pdf/2611.16171">arXiv 2611.16171</a></li>
+      <li><b>AR training</b> Thirty people did casualty care training on Quest 3 with gesture, gaze and voice or with windows and menus. Natural input scored higher on usability (SUS 79.8 against 72.7) and had fewer missed steps, with no difference in workload or time. Published in October. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1939058/full">Frontiers in Virtual Reality</a></li>
+      <li><b>Robots</b> "Leviosa" lets a Vision Pro wearer task different robots by drawing circles, arrows and crossouts over a miniature factory. Simulation only, no participants. Read from the abstract on a mirror site. <a href="https://arxivsignals.io/papers/2612.14808">ArXivSignals</a> <a href="https://arxiv.org/abs/2612.14808">arXiv 2612.14808</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 11 December 2026. Many listing pages would not open, so items were found by search. Not opened, or served only as old copies: the front pages of Road to VR, VR.org (and its release dates), AR Insider, Auganix and The Ghost Howls; 9to5Google's glasses review; the ScienceDaily, EurekAlert, themorning.science, BrightSurf, Scripps, MBARI, WHOI and Eco Magazine listings; phys.org; Nature and Science ocean pages; the arXiv cs.HC listings (10 December copy only), the Frontiers in Virtual Reality front page, and the CHI 2027 and IEEE VR 2027 home pages. Second-hand reports are labelled. Research items are summarised from abstracts, preprints or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
