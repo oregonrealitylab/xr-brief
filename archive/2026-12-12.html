@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Saturday 12 December 2026</span><span>15 minute read</span><span>Covers 10 – 12 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>The first reviews of Samsung and Google's display-free glasses praise Gemini and the fit, fault the speakers, and find iPhone owners get a reduced feature set.</li>
+    <li>Blocking one branch of the nervous system in wild loggerhead turtles raised their diving heart rate by 74% and cut their longest dives from 80 minutes to about 35.</li>
+    <li>CHI 2027 paper decisions arrive on Thursday 17 December; IEEE VR 2027 registration is open.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Reviews</span>
+    <h3>Android XR glasses, reviewed: good assistant, weak speakers, thinner on iPhone</h3>
+    <p>Two days after Samsung and Google's display-free glasses went on sale, VR.org has collated seven reviews. Wired scored them 7/10 and Engadget 8.4/10. Battery results ranged from 31% left after about 5.5 hours of long Gemini Live sessions (Wired) to about 40% left after ten hours (Android Authority). Audio was the most common complaint, and reviewers disagreed about the camera. 9to5Google's review, which I could not open yesterday, calls the experience polished, and notes sound leakage in quiet rooms and a 90-second video limit at launch.</p>
+    <p class="why"><b>Why it matters</b> iPhone owners cannot set timers or alarms and must unlock the phone for Maps, and several app tie-ins are Pixel and Galaxy only. Two-way translation is due in early 2027. Many frames now ship between January and April.</p>
+    <div class="src"><a href="https://vr.org/articles/google-intelligent-eyewear-on-sale-reviews-which-pairs-ship-now-2026">VR.org review roundup</a><a href="https://9to5google.com/2026/12/10/android-xr-audio-glasses-review/">9to5Google</a><a href="https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/">Samsung</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Niantic Spatial's Vega model turns ordinary video into metric 3D maps</h3>
+    <p>Niantic Spatial announced Vega this week. It is a single model that builds metric-scale Gaussian splat reconstructions and surface meshes from phone, 360° camera, drone and underwater footage, and then locates a new image within that map. The company claims reconstruction about 15 times faster than its previous pipeline, roughly one minute of processing per minute of panoramic video, and localisation in under 100 ms on average. It is available through custom integrations now, with general availability planned for January 2027.</p>
+    <p class="why"><b>Why it matters</b> Locating a device precisely without GPS is what persistent, shared AR content depends on. All figures are the company's; Auganix names no customers, price or training data.</p>
+    <div class="src"><a href="https://www.auganix.org/xr-news-niantic-spatial-vega-foundation-model-physical-ai19145-2/">Auganix</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Money</span>
+    <h3>Meta's holiday sale: two outlets, two Quest 3S prices</h3>
+    <p>Meta's discounts returned on Friday. Road to VR lists the 128 GB Quest 3S at $297 and the sale as running to 27 December. VR.org, which checked Meta's US store the same day, found $314.99 until 24 December, $18 above the Black Friday price. Both agree that Ray-Ban Meta Gen 2 is 25% off at about $284, this time without an emailed code, and that Oakley Meta HSTN is 25% off. Quest 3 and Ray-Ban Meta Gen 3 are not discounted.</p>
+    <p class="why"><b>Why it matters</b> I could not resolve the Quest 3S discrepancy, so check the store page before buying for a lab.</p>
+    <div class="src"><a href="https://roadtovr.com/meta-holiday-sale-quest-3s-ray-ban-oakley-2026">Road to VR</a><a href="https://vr.org/articles/meta-holiday-sale-quest-3s-314-99-ray-ban-meta-gen-2-284-december-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Awards</span>
+    <h3>CES 2027 names four XR Innovation Award honorees</h3>
+    <p>AR Insider's Friday roundup reports the Consumer Technology Association's 4 December preview of XR honorees: Xreal's Aura glasses, Qualcomm's Snapdragon Reality Elite chip, EVOVA Forensics (3D crime scene reconstruction from video) and Dynamic X-Hand, a robotic rehabilitation glove. CES runs in early January. This is second-hand; the CES page would not open.</p>
+    <div class="src"><a href="https://arinsider.co/2026/12/11/ai-xr-beats-intelligent-eyewear-arrives-magic-leap-moves-to-texas/">AR Insider</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>A quiet Saturday: new dates and the week ahead</h3>
+    <ul class="short">
+      <li><b>Mixed reality</b> <i>Charlie Bravo SOS</i>, in which you send a dog into space to answer distress calls and can direct it by voice, reaches Quest 3 on 21 January. UploadVR says it is also aimed at Meta's coming controller-free VR Glasses. <a href="https://www.uploadvr.com/mixed-reality-search-rescue-game-charlie-bravo-sos-gets-new-trailer-quest-3-release-date/">UploadVR</a></li>
+      <li><b>Impressions</b> <i>RAID VR</i>, a $12.99 Early Access shooter on Steam about a space customs agent, has a gripping loop but slow loading and occasional crashes, says UploadVR. No Quest date. <a href="https://www.uploadvr.com/raid-vr-impressions-a-trip-through-customs-thats-actually-fun/">UploadVR</a></li>
+      <li><b>Headlines only</b> UploadVR also posted <i>BrushHammer</i> (miniature painting, PC VR, February) and <i>Long Trip</i> (dark fantasy RPG, early 2027). <a href="https://www.uploadvr.com/">UploadVR</a></li>
+      <li><b>Next week</b> 14 Dec: <i>Iron Rebellion</i> on PS VR2 with a free campaign update, and a free heist for <i>Payday: Aces High</i>. 17 Dec: Somnium's Dreamport mod launcher for PC VR. These add to the dates listed yesterday. <a href="https://vr.org/vr-release-dates">VR.org release dates</a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Physiology</span>
+    <h3>How loggerheads stay down: the nervous system holds the heart back</h3>
+    <p>A University of Tokyo team (Ayaka Saito, Kentaro Sakamoto and colleagues) fitted eight juvenile loggerheads, caught accidentally in fishing nets, with heart and dive recorders that floated free after three days. Three received atropine, which blocks the parasympathetic system for about a day. Their heart rate in deep dives was 74% higher in the first seven hours. After that they dived 27% shallower, and their longest dives were 30 to 35 minutes, against up to 80 minutes for untreated turtles.</p>
+    <p class="why"><b>Why it matters</b> The release calls it the first direct evidence in a wild air-breathing diver that this system sets dive capacity. Only three animals were treated, all juveniles. <i>Proceedings of the Royal Society B</i>, 9 December; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154707">EurekAlert</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Deep sea</span>
+    <h3>Forty-nine sightings: what video shows about midwater anglerfish</h3>
+    <p>Leah Bergman of JAMSTEC led a review of every available video observation of midwater anglerfishes, 49 in total, from six organisations across three oceans. MBARI supplied 19 of them from nearly four decades and more than 40,000 hours of robot footage. The stargazing seadevil turned up in Monterey Canyon, its first record in the Eastern Pacific. <i>Ceratias</i> tends to hang head up, while whipnose anglers drift upside down.</p>
+    <p class="why"><b>Why it matters</b> Most knowledge of these 180 species comes from trawled specimens, which show nothing of posture or behaviour. Nobody has yet filmed one feeding. <i>Deep Sea Research Part I</i>; read from MBARI's summary.</p>
+    <div class="src"><a href="https://www.mbari.org/news/mbari-video-observations-help-shed-new-light-on-the-lives-of-elusive-deep-sea-anglerfishes/">MBARI</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Climate</span>
+    <h3>Southern Ocean cold spells get harsher in a warming world, if the model resolves eddies</h3>
+    <p>Ruijian Gou, Gerrit Lohmann, Wenju Cai and colleagues ran one climate model at two resolutions through the historical period and a rapid-warming future. With eddies resolved, marine cold spells become more frequent across the basin, and events deepen from about 1 °C to about 3 °C below normal. In the coarse version, cold spells decline. Cold spells are measured against a moving baseline, so this is about variability, not the mean.</p>
+    <p class="why"><b>Why it matters</b> The models used for most projections do not resolve eddies, so they may get the sign of this change wrong. It is one model with one run at each resolution, and the fine version somewhat overestimates today's cold spells. A Letter in <i>The Innovation</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1155560">EurekAlert</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Expedition</span>
+    <h3>A French ship heads into the Indian Ocean's "deserts"</h3>
+    <p>The EXPAND project, led by Mar Benavides of the National Oceanography Centre with France's IRD, began its first cruise in early December on RV <i>Marion Dufresne</i> from Réunion. Three cruises totalling 101 days are planned, the others in April and December 2027. Moored instruments built at NOC will record a full year. The question is whether nitrogen-fixing microbes can slow the spread of nutrient-poor waters.</p>
+    <p class="why"><b>Why it matters</b> These waters cover about 60% of the ocean surface and are said to grow by about 5 million km² a decade, yet the Indian Ocean supplies only 1% of nitrogen fixation data. No results yet. Funded by the European Research Council.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/noc-expedition-probes-expanding-ocean-deserts-in-the-indian-ocean">Eco Magazine</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Reefs</b> Grey reef sharks and red bass shared under 20% of their core habitat at protected Rowley Shoals and over 60% at heavily fished Scott Reef, in acoustic tracking from 2007 to 2016. It is a two-site comparison, and the report gives no sample sizes. <i>Marine Biology</i>. <a href="https://ecomagazine.com/news/fisheries-aquaculture/fishing-pressure-shifts-shark-and-predator-habitat-overlap-on-coral-reefs/">Eco Magazine</a></li>
+    <li><b>Coasts</b> Modelling in <i>Science Advances</i> suggests the dry air layer that caps humid heat along the Red Sea and Arabian Gulf could stop doing so as the climate warms. The release gives no numbers. <a href="https://www.eurekalert.org/news-releases/1154793">EurekAlert</a></li>
+    <li><b>History</b> Tax rolls, maps and lidar reconstruct 800 years of change on England's Suffolk coast. Three settlements lost much of their land within two generations after the 1290s, and Leiston Abbey moved two miles inland. The authors blame storms more than sea level. <a href="https://www.eurekalert.org/news-releases/1155226">EurekAlert</a></li>
+    <li><b>Aquaculture</b> Woods Hole and Korea's KIMST start a three-year, $2.7 million project to breed heat-tolerant sugar kelp and test farms that can be lowered into cooler water. <a href="https://www.whoi.edu/press-room/news-release/whoixkimst/">WHOI</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>Five days to CHI decisions; IEEE VR registration is open</h3>
+    <p>The CHI 2027 site opened today and confirms paper notifications on 17 December, the day accepted workshops must post their websites. Posters and interactive demos are due 21 January. CHI runs 10 to 14 May in Pittsburgh. IEEE VR 2027 (Melbourne, 27 February to 3 March) now says registration is open; its home page lists no deadlines, so the 31 December revision date is carried over from earlier editions. IEEE AIxVR camera-ready papers are due Tuesday 15 December.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://ieeevr.org/2027/">IEEE VR 2027</a><a href="https://aivr.science.uu.nl/2027/aixvr2027_dates.html">AIxVR dates</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Position</span>
+    <h3>Smart glasses as the place to supervise AI agents</h3>
+    <p>Shengdong Zhao, Hai-Ning Liang, Haiming Liu, Nuwan Janaka and Ian Oakley describe delegated AI work as a repeating cycle: specify a goal, monitor progress, evaluate the result. When someone runs several agents, attention is heavy at the start and end and light in between. They argue that see-through glasses fit that pattern because they are always available and keep the wearer in their physical task.</p>
+    <p class="why"><b>Why it matters</b> It names three problems a lab could take up: low-effort goal specification, monitoring that is glanceable yet informative, and precise correction. It is a four-page workshop paper (ISMAR 2026 adjunct) with no study or data.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2612.16150">arXiv 2612.16150</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Education</span>
+    <h3>A VR chemistry unit, seen through what teachers and trainees reason about</h3>
+    <p>Wei Wu and colleagues ran a qualitative case study of one two-session unit using Futuclass on Quest 2 in a course for trainee science teachers: one instructor and 45 students, of whom 33 kept notebooks. In the coded material, the instructor's talk centred on technology and on combining it with content and pedagogy (66% of units together). Student notebooks centred on chemistry content (34%). Students never discussed choosing a platform or revising the lesson, which the authors attribute to the prompts and their role.</p>
+    <p class="why"><b>Why it matters</b> For anyone teaching with headsets, it suggests trainees need explicit prompts to reason about tool choice. An AI model proposed the codes and human reviewers saw them first, so the agreement figure (κ = 0.71) is not independent. One course, no learning outcomes. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 11 December.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1990717/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Avatars</b> "AnchorPoser" generates avatar video placed in a room from body-worn motion and ultra-wideband tags, with no camera at run time, and releases a 264-session dataset. Known from the arXiv listing only. <a href="https://arxiv.org/abs/2612.15958">arXiv 2612.15958</a></li>
+      <li><b>Generative AI</b> "Spatial++" studies embodied interaction set-ups for co-creating with real-time generative AI, accepted to ACM TEI 2027. Title only; the abstract would not open. <a href="https://arxiv.org/abs/2612.15248">arXiv 2612.15248</a></li>
+      <li><b>Health</b> A non-randomised trial added 15 to 20 minutes of XR to cognitive training for older adults with mild impairment (59 people, 729 XR exposures). Adverse symptoms occurred in 4.1% of exposures, mostly dizziness. Screening scores favoured XR, but the authors say this does not establish an XR effect. Published in November. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1995712/full">Frontiers in Virtual Reality</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 12 December 2026. It was a quiet day in all three beats, and several pages were served as copies stored on 11 December. Not opened today: the VR.org front page (its glasses page and release dates were read), The Ghost Howls, 9to5Google's Android XR guide page, the AR Insider front page, the CES awards page, the EurekAlert front page (its marine and earth science pages were read), themorning.science, the Scripps and Eco Magazine news listings, phys.org, Nature and Science ocean pages, the arXiv cs.HC "recent" page (the past-week listing was read) and three arXiv abstract pages. Second-hand reports are labelled. Research items are summarised from abstracts, listings or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
