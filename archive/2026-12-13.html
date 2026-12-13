@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Sunday 13 December 2026</span><span>15 minute read</span><span>Covers 11 – 13 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Meta named the 20 winners of its $1 million VR Start contest on Friday, and a day later only two of them could be bought on its store.</li>
+    <li>More than 20 lumps of fossil vomit in North Sea drill cores suggest plesiosaurs fed on deep-seabed shellfish, then came inshore to cough up the shells.</li>
+    <li>In a 45-person study, people built up evidence faster in VR than at a real monitor while staying just as cautious, though the authors list hardware confounds.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>4 items · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Money</span>
+    <h3>Meta names 20 VR Start winners; most cannot be downloaded yet</h3>
+    <p>Meta announced the winners of its VR Start developer competition on Friday, according to VR.org's weekly roundup. Four projects took $100,000 each: <i>Pinch Perfect</i>, <i>3AM Stories</i>, <i>Obelus</i> and <i>Space Maestro</i>. When VR.org checked on Saturday, only <i>HoloBench</i> ($7.99) and <i>Spectrance</i> ($4.99) were on Meta's store, <i>3AM Stories</i> ran free in the Quest browser, and fourteen winners had no store listing.</p>
+    <p class="why"><b>Why it matters</b> Launch coverage in September described the contest as a way to stock Meta's coming VR Glasses with apps that work by hand tracking alone, so the winners are a preview of that catalogue. I read the roundup, not Meta's own post or VR.org's full article, so treat the details as second-hand.</p>
+    <div class="src"><a href="https://vr.org/articles/this-week-in-vr-2026-12-12">VR.org weekly roundup</a><a href="https://vr.org/articles/meta-vr-start-competition-winners-20-projects-two-on-store-2026">VR.org on the winners (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Concept</span>
+    <h3>Rokid Color: colour displays in both lenses, steered by a ring</h3>
+    <p>9to5Google describes Rokid Color as an upcoming pair and a concept. It adds colour displays in both lenses to Rokid's current glasses, which are green-only and voice-controlled. Input comes from a ring: you scroll and swipe by rubbing the ring finger against the thumb, without touching the ring itself. Rokid also lists a 4K camera, two-way translation captions, colour turn-by-turn navigation and health readings from the ring.</p>
+    <p class="why"><b>Why it matters</b> Ring input is a third route beside Meta's wristband and Google's voice-first glasses. There is no price, weight or date, only a Kickstarter sign-up page, and the article is based on Rokid's own images with no hands-on.</p>
+    <div class="src"><a href="https://9to5google.com/2026/12/11/rokid-color-glasses-channel-the-best-meta-ray-ban-display-and-even-realities-g2-ideas/">9to5Google</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>After two showcases, the early 2027 slate fills in</h3>
+    <ul class="short">
+      <li><b>Spring</b> <i>Dream Hackers VR</i>, an action roguelike set in shared dreams from ARVI VR, has a spring 2027 window and a free Steam demo. A second trailer shows its final mission. <a href="https://www.uploadvr.com/new-dream-hackers-vr-trailers-show-details-release-window/">UploadVR</a></li>
+      <li><b>First quarter</b> <i>Long Trip</i>, a single-player dark fantasy action RPG, is planned for PC VR and Quest, with its October demo still on Steam. <a href="https://www.uploadvr.com/dark-fantasy-action-rpg-long-trip-coming-to-pc-vr-quest-early-next-year/">UploadVR feed summary</a></li>
+      <li><b>15 February</b> <i>BrushHammer</i>, a miniature-painting app, reaches Steam, with a free demo out now. <a href="https://www.uploadvr.com/brushhammer-miniature-painter-launches-for-pc-vr-in-february-demo-available-now/">UploadVR feed summary</a></li>
+      <li><b>This month</b> <i>Ancient Dungeon</i> gets a last new floor, new monsters and breakable walls and floors. No exact date. <a href="https://www.uploadvr.com/ancient-dungeon-reveals-new-floor-destruction-system-monsters-to-come-in-new-update/">UploadVR feed summary</a></li>
+    </ul>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>A quiet Sunday: dates for the week ahead</h3>
+    <ul class="short">
+      <li><b>Mon 14 Dec</b> <i>Lumines Arise</i> arrives on Quest 3 and 3S and joins the Horizon+ subscription.</li>
+      <li><b>16 or 17 Dec</b> <i>Ghosts of Tabor: FURY</i>, a free-to-play PvP spin-off. The showcase said the 16th and Meta's recap says the 17th.</li>
+      <li><b>Thu 17 Dec</b> The Steam Winter Sale opens at 10 a.m. Pacific and runs to 4 January. The $14.99 Steam price for Game Awards winner <i>Little Nightmares VR</i> ends the same day.</li>
+      <li><b>Thu 24 Dec</b> Meta's Quest 3S holiday price ends. VR.org still lists it at $314.99.</li>
+    </ul>
+    <div class="src"><a href="https://vr.org/articles/this-week-in-vr-2026-12-12">All four from VR.org's weekly roundup</a></div>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Geology</span>
+    <h3>Fossil vomit in North Sea cores points to plesiosaurs that fed deep and purged inshore</h3>
+    <p>Dirk Knaust, a trace-fossil specialist at the energy company Equinor, went through several thousand metres of drill core collected over about 30 years from the Horda Platform, roughly 50 km off Norway. In Jurassic delta deposits he found more than 20 walnut- to mango-sized masses of broken bivalve shells, worm tubes, crinoids and belemnites, with no fish bones. Their irregular shape, undigested contents and mineral make-up mark them as vomit, not faeces.</p>
+    <p class="why"><b>Why it matters</b> Knaust argues the likeliest source is plesiosaurs 4 to 8 m long that gathered shellfish on the deep seabed and expelled the hard parts in shallow water. That is behaviour bones cannot show. The animal is identified by ruling out sharks, crocodiles and invertebrates on size and diet, and the paper's own title says "supposed". <i>Geological Magazine</i>; press release only.</p>
+    <div class="src"><a href="https://www.sciencedaily.com/releases/2026/12/261213004704.htm">ScienceDaily</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Behaviour</span>
+    <h3>Carrier snails choose what they glue to their shells</h3>
+    <p>Yu Kai Tan and Tom Duda of the University of Michigan collected 23 live carrier snails on two submersible dives at about 200 m off Curaçao, along with the sediment around each one. The Caribbean carrier had mostly attached bivalve shells, placed concave side up, although its surroundings were mainly small rocks. Two Indo-Pacific species that share a habitat also differ: one uses mostly rocks and corals, the other mollusc shells.</p>
+    <p class="why"><b>Why it matters</b> Comparing each shell with what lay around it shows the decoration is not simply whatever is nearby. The sample is small, nobody watched a snail choose, and the release reports no statistics, so its claim of "cognitive complexity" goes beyond the data. <i>Biology Letters</i>, 9 December; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154648">EurekAlert</a><a href="https://www.natureworldnews.com/articles/74351/20261211/deep-sea-carrier-snails-are-picky-decorators-choosing-what-glue-their-shells.htm">Nature World News</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Expedition</span>
+    <h3>Rough seas send an MBARI cruise back to a 35-year-old survey line</h3>
+    <p>Twelve-foot seas stopped MBARI's seamount expedition from placing a time-lapse coral camera at Sur Ridge, so chief scientist Jim Barry took RV <i>David Packard</i> back to Monterey Canyon. At about 400 m the team set out a respirometer and its robot loaded pink sea urchins into six of the eight chambers to record oxygen use. The robot then flew a 2.5 km video transect on a line the group has surveyed for almost 35 years, and collected water for environmental DNA.</p>
+    <p class="why"><b>Why it matters</b> The log says the repeat survey is meant to catch any seafloor response to this year's extreme El Niño. It is an expedition diary dated 9 December, with no results yet.</p>
+    <div class="src"><a href="https://www.mbari.org/news/changing-ocean-change-of-plans/">MBARI expedition log</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Coasts</span>
+    <h3>Tide pools on a breakwater: 9% more coral for 1% more carbon, on paper</h3>
+    <p>Michael Henry of Shibaura Institute of Technology and colleagues compared three existing breakwaters at Naha Port, Okinawa, with a hypothetical fourth: a conventional design with artificial tide pools added. They scored cost, coral-covered area and embodied CO2 under 33 weighting schemes. The tide-pool design ranked first under both comparison methods. Against the conventional breakwater it gave 9.4% more coral cover for 0.3% more construction cost and 1.1% more CO2.</p>
+    <p class="why"><b>Why it matters</b> It is a way to weigh ecology against carbon and cost when hardening a coast. The winning design has not been built, and the analysis uses three indicators at one port. <i>Sustainable Futures</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1154998">EurekAlert</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Sharks</b> ScienceDaily reposted a study that clamped 24-hour camera tags to juvenile whale sharks at Ningaloo Reef. It lists 36 behaviours and shows feeding down to the seafloor at about 70 m, mostly by low-effort "snacking". The <i>Marine Biology</i> paper was first reported in mid-2026, so this is not new, and the page gives no sample size. <a href="https://www.sciencedaily.com/releases/2026/12/261210215202.htm">ScienceDaily</a></li>
+    <li><b>Corals</b> Headline only: phys.org reports that one reef coral species showed signs of rapid adaptation to warming and another did not. The page refused to open and I found no press release. <a href="https://phys.org/news/2026-12-reef-coral-species-rapid.html">phys.org</a></li>
+    <li><b>Alaska</b> Headline only: Anchorage Daily News reports that scientists expect warmer Alaskan waters in 2027 after a cooler 2026. The page blocks automated readers. <a href="https://adn.com/alaska-news/science/2026/12/11/after-alaskas-ocean-waters-chilled-in-2026-warmer-waters-are-expected-in-2027-scientists-say">Anchorage Daily News</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>Four days to CHI decisions</h3>
+    <p>The CHI 2027 site still lists paper notifications for Thursday 17 December, the day accepted workshops must post their websites. Posters, interactive demos and the student research competition are due 21 January. CHI runs 10 to 14 May in Pittsburgh. IEEE VR 2027 is 27 February to 3 March in Melbourne, according to a conference calendar; its own site would not open today. ACM TEI 2027 is 24 to 27 January in Lisbon, according to an arXiv listing note.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://confcal.vrvis.at/conferences/vr/ieee-vr-2027/">VRVis conference calendar</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Perception</span>
+    <h3>Same caution, faster evidence: a decision model compares VR with a real monitor</h3>
+    <p>Caroline Schon, Olaf Ueberschär and Johannes Tümler (Anhalt University of Applied Sciences) had 45 students judge the direction of moving dots at six difficulty levels, in 10 sessions of 96 trials. Fifteen used a real monitor, fifteen a virtual screen in a bare virtual room, and fifteen a virtual room with depth cues and 3D stimuli. A drift diffusion model separated how fast evidence built up from how cautious people were. Caution did not differ between groups (p = 0.555). Evidence built up faster in both VR conditions, which did not differ from each other.</p>
+    <p class="why"><b>Why it matters</b> If the difference is real, reaction-time tests run in headsets are not interchangeable with desktop versions. The authors say refresh rate, stimulus size and keyboard versus controller may explain it. Each person saw one condition, and presence scores predicted neither measure. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 8 December; I read the article page but not its final third.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2005549/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Wearable AI</span>
+    <h3>Detective Eyes: where you point the camera steers a mystery story</h3>
+    <p>Qing Zhang, Thad Starner, Yuta Itoh, Jun Rekimoto and Yoshio Ishiguro built a mobile camera interface that narrates a running detective story from what the user looks at, how long, and how they move. A small model scans frames for clues at the edges of the view, and a larger one writes the prose under a rule that ties invented content to the real scene. In a 48-person video study, both fiction narrators felt less repetitive than a factual one. People split evenly between the structured system and a simpler single-model narrator (20 to 19, with 9 undecided).</p>
+    <p class="why"><b>Why it matters</b> It treats gaze and movement as the only input, which suits glasses. The extra architecture did not win on preference. In a 20-person field test of about two minutes each, all said their surroundings became more interesting, but story coherence varied. arXiv preprint; abstract only.</p>
+    <div class="src"><a href="https://arxiv.org/abs/2612.17120">arXiv 2612.17120</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim (titles only)</h3>
+    <ul class="short">
+      <li><b>Cybersickness</b> An initial validation of a German version of the CSQ-VR cybersickness questionnaire, by Gabes, Bopp, Roßkopf, Kourtesis and Mühlberger. Accepted 10 December as a brief report and not yet published. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2028999/full">Frontiers in Virtual Reality</a></li>
+      <li><b>Avatars</b> "Designing the Self", by Swati Pandita, on avatar customisation, identity and affect in social virtual environments. Accepted 9 December. <a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1784948/full">Frontiers in Virtual Reality</a></li>
+      <li><b>Gaze</b> "Gaze-Aware VLMs for Object Grounding in Human-Robot Interaction", a two-page late-breaking poster abstract from IROS 2026. <a href="https://arxiv.org/abs/2612.14553">arXiv 2612.14553</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 13 December 2026. It was a quiet Sunday in all three beats, so the XR section is short and several pages came back as copies stored on 12 December. Most of the listing pages named for this brief were refused when opened directly this run, so they were reached through search or substitute pages. Not opened today: the front pages of Road to VR (its industry news listing was read), UploadVR (its feed was read), VR.org (an older listing page and the weekly roundup were read) and AR Insider; VR.org's release dates (only an October copy came back); The Ghost Howls; 9to5Google's Android XR guide page; the EurekAlert front page (its ocean page, stored 10 December, was read); themorning.science; BrightSurf; the NOC and Eco Magazine news listings; the Scripps news page (UC San Diego's Scripps listing, stored 10 December, was read); phys.org; Anchorage Daily News; Nature and Science ocean pages; the arXiv cs.HC "new" and "recent" pages (the past-week listing was read, with nothing newer than Friday); the IEEE VR 2027 site; and the three reading-list pages. Second-hand reports are labelled. Research items are summarised from abstracts, listings or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
