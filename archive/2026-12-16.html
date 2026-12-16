@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Wednesday 16 December 2026</span><span>15 minute read</span><span>Covers 14 – 16 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>About three in four VR games that Valve has certified for Steam Frame were tested as Android builds, not Windows ones, according to a VR.org count of Valve's records.</li>
+    <li>A deep-water fish chorus appeared off Southern California during the 2014 to 2016 "Blob" heatwave and faded as the water cooled, in nearly two decades of recordings.</li>
+    <li>Shrinking a mixed-reality lecturer to 28 cm made no reliable difference to vocabulary recall in a 36-person study published yesterday.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>6 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Valve certified Metro Awakening for Steam Frame on its Android build</h3>
+    <p>VR.org read Valve's compatibility record for <i>Metro Awakening</i> and found that the "Great on Frame" rating, from a test dated 7 December, was given to the game's Android build running on Lepton, Valve's layer for running Android software on SteamOS. By VR.org's count, 71 of the 97 certified games flagged as VR use Lepton, and 22 use Proton.</p>
+    <p class="why"><b>Why it matters</b> On the headset itself, Steam Frame's VR library is so far mostly Quest-style Android ports, not PC VR games. The counts are VR.org's reading of Valve's data, and the badge covers standalone play only.</p>
+    <div class="src"><a href="https://vr.org/articles/metro-awakening-great-on-frame-steam-frame-android-build-lepton-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Price</span>
+    <h3>Pimax makes its price cuts permanent: Crystal Super at $1,299</h3>
+    <p>From 14 December Pimax's US store lists the Crystal Super (QLED) at $1,299, down from $1,599. The micro-OLED version drops from $2,199 to $1,899, and the Dream Air with inside-out tracking from $2,299 to $1,999. Pimax calls these permanent changes to retail prices and told VR.org they are not a Christmas promotion.</p>
+    <p class="why"><b>Why it matters</b> High-end PC VR is repricing as Steam Frame and Galaxy XR settle in. Pimax says nothing about refunds for people who bought at the old price.</p>
+    <div class="src"><a href="https://vr.org/articles/pimax-crystal-super-1299-permanent-price-cut-dream-air-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report</span>
+    <h3>A hobbyist says Android XR now runs on an HTC Vive XR Elite</h3>
+    <p>9to5Google reports a Reddit thread in which a Vive XR Elite owner claims to have ported Android XR to the nearly four-year-old headset. The poster says tracking, colour passthrough, spatial audio and controllers all work.</p>
+    <p class="why"><b>Why it matters</b> If true, it shows how little of Android XR depends on new hardware. It is unverified: the thread gives few details and 9to5Google did not test it.</p>
+    <div class="src"><a href="https://9to5google.com/2026/12/15/someone-put-android-xr-on-an-htc-vive-headset-and-i-have-a-lot-of-questions/">9to5Google</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>visionOS 27.3 is out, and it is mostly fixes</h3>
+    <p>Apple released visionOS 27.3 (build 24N311) on Monday for both the M2 and M5 Vision Pro. The Mac Observer describes it as bug fixes and security patches. For developers, video apps can now connect to Siri AI through a video schema in App Intents. MacRumors' headline says the first 27.4 beta followed on Tuesday; I saw only the headline.</p>
+    <div class="src"><a href="https://www.macobserver.com/news/apple-releases-visionos-27-3-for-vision-pro-whats-new/">The Mac Observer</a><a href="https://www.macrumors.com/2026/12/15/apple-seeds-watchos-27-4-beta-1/">MacRumors (headline only)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>The Endless Museum turns every Wikipedia article into a room</h3>
+    <p>Treacle Fox Games lists <i>The Endless Museum</i> on Steam for March 2027. Each Wikipedia article becomes a room, with its images on the walls and its links as doors. It needs a PC VR headset; no price is set and no standalone Quest build is listed.</p>
+    <p class="why"><b>Why it matters</b> It is a ready-made case of spatial browsing for teaching. A free flat-screen version already runs in a browser. It needs a live connection and is not affiliated with the Wikimedia Foundation.</p>
+    <div class="src"><a href="https://vr.org/articles/endless-museum-wikipedia-seven-million-rooms-pc-vr-march-2027">VR.org</a><a href="https://roadtovr.com/the-endless-museum-brings-wikipedia-to-life-in-vr-next-year/">Road to VR (headline only)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Also on the radar</h3>
+    <ul class="short">
+      <li><b>Optics</b> In a guest piece for AR Insider, Magic Leap's Kevin Curtis names three problems for display glasses in 2027: getting a display system to about $100, the cost of silicon carbide waveguides, and ghost images at wider fields of view. It is opinion from a waveguide maker. <a href="https://arinsider.co/2026/12/15/3-optical-frontiers-for-ai-display-glasses-in-2027/">AR Insider</a></li>
+      <li><b>Awards</b> UploadVR named six nominees in each of 15 categories for its 2026 awards. Winners are announced on 30 December. <a href="https://www.uploadvr.com/uploadvrs-2026-best-of-vr-gaming-award-nominees/">UploadVR</a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Acoustics</span>
+    <h3>A midwater fish chorus arrived with the Blob and left as the sea cooled</h3>
+    <p>Ella Bea Kim, formerly at Scripps and now at Woods Hole, and colleagues used passive acoustic recordings made since 2008 in the Southern California Bight. A 440 Hz chorus from an unidentified fish living at 200 to 600 m was not heard north of the Channel Islands before the 2014 heatwave. It had appeared there by 2016, lasted several years, then declined as the water cooled.</p>
+    <p class="why"><b>Why it matters</b> Sound offers a long, cheap record of how heatwaves reach below the surface. The team cannot yet say whether fish moved north or resident fish started calling. This is a talk at this week's Acoustical Society of America meeting, not a reviewed paper.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1155109">Acoustical Society of America release</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Biology</span>
+    <h3>Squid and cuttlefish share a venom gene family nobody had described</h3>
+    <p>Mandë Holford's group (CUNY and Hunter College, now Harvard) found 29 related venom protein sequences across 20 species of squid and cuttlefish and named the family <i>deca-ctx</i>. Five of the proteins were confirmed in three species.</p>
+    <p class="why"><b>Why it matters</b> Until now only one cephalopod venom compound with a known sequence and confirmed paralytic effect had been described. What the new proteins do is not yet tested. <i>Molecular Systems Biology</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1156190">CUNY Graduate Center release</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Geology</span>
+    <h3>The coastal record of the largest earthquake ever measured is fading</h3>
+    <p>The magnitude 9.5 Chile earthquake of 1960 lifted Guamblin island by about 5.7 m and Guafo by up to 3.6 m. Marco Cisternas (Pontificia Universidad Católica de Valparaíso) and colleagues returned in 2007 to 2009 with the field notes and slides from George Plafker's 1968 survey. Many of the plants and soils that marked the uplift had degraded or gone. Guafo has since sunk by at least 1.2 m and GPS shows it is still sinking.</p>
+    <p class="why"><b>Why it matters</b> If the evidence of a giant earthquake can vanish within decades, records of ancient ones built from raised shorelines may undercount them. <i>Bulletin of the Seismological Society of America</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1156073">Seismological Society of America release</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Ocean tech</span>
+    <h3>Half-stiff fins beat rigid paddles for surface sea drones in rough water</h3>
+    <p>Anchal Sareen's lab at the University of Michigan compared rigid, flexible and half-rigid fins in a wave tank. In water with no current, fully flexible fins were up to 164% more energy efficient than rigid paddles. In rougher water they added little thrust, while a half-rigid fin gave up to 66% more thrust than a rigid one.</p>
+    <p class="why"><b>Why it matters</b> Range limits how long uncrewed surface vehicles can collect data. These are tank results with no sea trials, and efficiency in currents is still being tested. <i>Journal of Fluids Engineering</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1155982">University of Michigan release</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Ridge to reef</b> More than 1,300 samples from one O‘ahu watershed, from mountain ridge to ocean, suggest microbial communities hold together better when fungi link the bacterial groups. <a href="https://www.eurekalert.org/news-releases/1156201">University of Hawai‘i release</a></li>
+    <li><b>Corals</b> A late pickup from 8 December: modelling of more than 3,000 reefs, co-led by Daniel Forrest at UBC, finds that protecting some of the hottest reefs helps heat tolerance spread, and that a mix of reef temperatures works best. <a href="https://news.ubc.ca/2026/12/coral-reefs-in-hot-water-could-help-others-adapt-to-climate-change/">UBC News</a></li>
+    <li><b>Plastics</b> Headline only: currents are estimated to carry about 120 tonnes of microplastics a year through the Congo Canyon. I could not find the underlying release. <a href="https://themorning.science/topic/deep-sea">The Morning Science listing</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>CHI decisions arrive tomorrow</h3>
+    <p>CHI 2027 paper notifications are due on Thursday 17 December, anywhere on Earth. Posters, demos and the student research competition are due on 21 January. The conference runs 10 to 14 May in Pittsburgh. IEEE VR dates are carried over from yesterday and were not rechecked: revisions on 31 December, decisions on 7 January.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Agents</span>
+    <h3>A desk-sized lecturer teaches about as well as a life-size one</h3>
+    <p>Takato Mizuho and colleagues in Takuji Narumi's group at the University of Tokyo showed a scanned professor in mixed reality, either life-size (1.67 m, about 1.2 m away) or as a 28 cm figure on the desk. Thirty-six participants learned ten Tagalog–Japanese word pairs per trial in both conditions. Recall was 0.57 life-size against 0.52 miniature, which was not significant (p = 0.082). Appeal, social presence and cybersickness did not differ either.</p>
+    <p class="why"><b>Why it matters</b> Small agents fit real desks and narrow displays, but this null result settles little: the study was powered for a medium effect, and size was confounded with placement and distance. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 15 December; I read up to the limitations.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2018128/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Meetings</span>
+    <h3>ARM-RSPA: AR meetings that summarise themselves and replay 3D actions</h3>
+    <p>Yu-Hsiang Chen, Li-Chen Fu and colleagues combine speech recognition, vision-language models and retrieval in a multi-agent system that summarises an AR meeting live and can replay 3D manipulations in place. In a controlled study with 11 participants, it beat video meetings and plain AR meetings on information recall (p &lt; 0.05) and usability, with lower NASA-TLX workload.</p>
+    <p class="why"><b>Why it matters</b> Flat meeting tools cannot replay spatial actions. Eleven people is a small sample, and I have only the abstract as shown in the listing. arXiv preprint, Tuesday's listing.</p>
+    <div class="src"><a href="https://arxiv.org/list/cs.HC/new">arXiv 2612.20534, in Tuesday's listing</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Gaze</span>
+    <h3>SelfMDiff: a diffusion model that predicts where drivers will look</h3>
+    <p>Jianing Zhang, Xiaofei Di and colleagues (Beijing Jiaotong University) first produce a rough future gaze path from gaze history and the scene image, then use that path to steer a diffusion model. Training data came from 20 people watching 70 first-person driving videos, plus the public Dr(eye)ve set. Average displacement error was the lowest of the methods compared on both datasets.</p>
+    <p class="why"><b>Why it matters</b> Gaze prediction supports foveated rendering and attention-aware AR. The authors list real limits: passive viewing only, no user study, an evaluation set that overlaps training windows, and a desktop GPU instead of a headset. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, published today; article page read.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1934088/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Two to skim</h3>
+    <ul class="short">
+      <li><b>Glasses and agents</b> Zhao, Liang, Liu, Janaka and Oakley argue that see-through glasses suit supervising several AI agents. Position paper for an ISMAR workshop, no study. <a href="https://arxiv.org/pdf/2612.16150">arXiv 2612.16150</a></li>
+      <li><b>Haptics</b> PHABS is a 1.94 kg handheld device that renders grip force and the force between two hands for robot teleoperation. With 10 operators, median force on a vase fell from 5.81 N to 3.02 N. Abstract only. <a href="https://arxiv.org/list/cs.HC/new">arXiv 2612.20216, in Tuesday's listing</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 16 December 2026. Most pages were copies stored on 15 or 16 December. In this run a listing page could only be opened after a web search returned its address, so several were never reached. Not opened today: VR.org's release calendar; the 9to5Google Android XR guide and The Ghost Howls front page (their headlines were read on VR.org's front page); the AR Insider front page and its review roundup of Google's AI glasses, published today; ScienceDaily's oceanography page; the EurekAlert front page (its ocean page was read); The Morning Science marine biology page; the BrightSurf, Scripps, MBARI, Woods Hole and Eco Magazine listings; phys.org; Nature and Science ocean pages; the arXiv "recent" page and three arXiv abstracts (the fetch service's limit, not a refusal by arXiv); the Frontiers in Virtual Reality front page (a 5 December copy came back; article pages were read); and the IEEE VR 2027 site. Second-hand reports are labelled. Research items are summarised from abstracts, article pages or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
