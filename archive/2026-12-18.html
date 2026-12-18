@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Friday 18 December 2026</span><span>15 minute read</span><span>Covers 16 – 18 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Meta's Muse assistant has reached its Ray-Ban and Oakley glasses as a US beta that skips Illinois and Texas, has a weekly usage cap, and leaves out Live AI and navigation for now.</li>
+    <li>MBARI's camera-carrying robot has finished a year of El Niño surveys in Monterey Bay, where water 100 metres down stayed above 15.5°C and jellies largely vanished while warm-water predators moved in.</li>
+    <li>An 80-person Würzburg study found no gain in presence or embodiment from newer Vive or Quest hardware; only reaction speed improved, and only on Quest 3.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>5 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Muse arrives on Meta's glasses, as a metered beta with two states missing</h3>
+    <p>Meta began rolling its Muse assistant out to glasses on 16 December. VR.org, reading Meta's help page, says the beta covers the US except Illinois and Texas, for adults using English, and Meta gives no reason for the exclusions. The Verge's list of eligible models has six lines, including Ray-Ban Meta Gen 2 and Gen 3 and both Oakley Meta models. First-generation Ray-Ban Meta and the $799 Meta Ray-Ban Display are left out. Use is free up to a weekly allowance shared with the Muse app and web, after which Meta sells a subscription or a top-up.</p>
+    <p class="why"><b>Why it matters</b> Live AI, navigation and some calling and music features are missing for now. VR.org's link between the Texas gap and Meta's 2024 biometrics settlement is its own guess. I read VR.org's account, not Meta's page.</p>
+    <div class="src"><a href="https://vr.org/articles/muse-beta-meta-glasses-us-excluding-illinois-texas-2026">VR.org</a><a href="https://9to5google.com/2026/12/16/muse-is-finally-rolling-out-to-meta-ai-glasses-and-its-giving-meta-ai-a-big-upgrade/">9to5Google (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Money</span>
+    <h3>Filings show the studio behind Thief VR went into administration in May</h3>
+    <p>VR.org read the UK Companies House record for Maze Theory Games. The company entered administration on 8 May and its business was sold the same day for £40,000 to a new company formed by its secured lenders, which also took on £831,842 of secured debt. The administrators' report says a sales forecast fell from £2 million to £100,000. Since 2 September a Florida company, Artificial Generalized Intelligence Solutions, has held at least 75% of the new studio.</p>
+    <p class="why"><b>Why it matters</b> It puts numbers on how far a licensed VR game can miss. The report never names the game; reading it as <i>Thief VR</i> is VR.org's inference.</p>
+    <div class="src"><a href="https://vr.org/articles/maze-theory-games-administration-thief-vr-companies-house-filings-2026">VR.org</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Android XR</span>
+    <h3>Xreal Aura gets its first update, and a hobbyist puts Android XR on a Vive</h3>
+    <p>Xreal's Aura began receiving its first software update on 14 December. The change list Xreal gave 9to5Google, as relayed by VR.org, covers better heat management, fewer false hand-tracking triggers around real objects, sharper wired mirroring, and Chrome web apps that install to the home screen in their own windows. Separately, 9to5Google reports that a Reddit user flashed an Android XR build, apparently Aura's, onto an HTC Vive XR Elite and says passthrough, head tracking and controllers work.</p>
+    <p class="why"><b>Why it matters</b> Xreal published no version number or release notes, and none of the fixes is quantified. The Vive port is one owner's unverified account with few technical details.</p>
+    <div class="src"><a href="https://vr.org/articles/xreal-aura-first-software-update-no-version-number-chrome-pwas-2026">VR.org</a><a href="https://9to5google.com/2026/12/15/someone-put-android-xr-on-an-htc-vive-headset-and-i-have-a-lot-of-questions/">9to5Google</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Content</span>
+    <h3>A studio Meta closed ships <i>Lumines Arise</i> on Quest; Wikipedia becomes a museum</h3>
+    <p>Camouflaj, shut by Meta in January and independent again since last week, released the Quest 3 and 3S port of Enhance's <i>Lumines Arise</i> on 14 December, UploadVR reports. Looking ahead, <i>The Endless Museum</i> from Treacle Fox Games turns each Wikipedia article into a room, with links as doors. Steam lists it for PC VR in March 2027 with no price yet.</p>
+    <p class="why"><b>Why it matters</b> The museum is not affiliated with the Wikimedia Foundation. A free flat-screen browser version exists now.</p>
+    <div class="src"><a href="https://www.uploadvr.com/how-a-shuttered-meta-studio-came-back-to-release-an-impossible-game/">UploadVR</a><a href="https://vr.org/articles/endless-museum-wikipedia-seven-million-rooms-pc-vr-march-2027">VR.org</a><a href="https://roadtovr.com/the-endless-museum-brings-wikipedia-to-life-in-vr-next-year/">Road to VR (headline)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Also on the radar</h3>
+    <ul class="short">
+      <li><b>Stuck</b> <i>Loony Laps</i>, a $12.99 solo-developed toy car racer for Quest, was due on 17 December but Meta's store still showed a pre-order button when VR.org wrote. <a href="https://vr.org/articles/loony-laps-meta-quest-toy-car-racer-2026">VR.org</a></li>
+      <li><b>Dated</b> <i>EXD: Extra Dimensional</i> reaches PS VR2 on 29 December, and <i>DRIFTERS: Blackout Crew</i> comes to Quest and SteamVR on 14 January. <a href="https://vr.org/vr-release-dates">VR.org calendar</a></li>
+      <li><b>Vision Pro</b> No new reporting since yesterday and no Apple statement that I found. AppleInsider argues the demise talk is overstated because Apple's stores are only one sales channel; seen as a headline only. <a href="https://vr.org/">VR.org front page</a></li>
+      <li><b>CES</b> AGC Automotive and Distance Technologies will show a windshield display that pairs an instrument band with a LiDAR-driven AR layer, 6 to 9 January. <a href="https://www.auganix.org/ar-news-agc-distance-technologies-hybrid-windshield-hud/">Auganix</a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">El Niño</span>
+    <h3>A robot with cameras logs Monterey Bay's predators changing shift</h3>
+    <p>MBARI's Piscivore system, two cameras and a hookless lure on an autonomous underwater vehicle, ended its 2026 season on 17 December. This year's roughly monthly surveys found water at 100 metres above 15.5°C, some 5 to 8°C warmer than usual at that depth. Warm-water species such as halfmoons and long-beaked common dolphins increased, the team logged its first juvenile mako sharks, and schools of young bluefin tuna appeared without adults. Jellies, comb jellies and salps were largely absent.</p>
+    <p class="why"><b>Why it matters</b> The project has over 8,100 hours of video since 2021 to compare against. These are field observations from an institute news story, with no paper yet, and the links to El Niño are the team's interpretation.</p>
+    <div class="src"><a href="https://www.mbari.org/news/mbari-technology-tracks-how-ocean-predators-respond-to-el-nino/">MBARI</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Arctic</span>
+    <h3>Narwhals and seals in a Greenland fjord are eating from the same menu</h3>
+    <p>Monica Ogawa of Japan's National Institute of Polar Research and colleagues examined stomachs from 126 animals taken in Inuit subsistence hunts in Inglefield Bredning over the summers of 2022 to 2024: 54 ringed seals, 17 harp seals, 23 bearded seals and 32 narwhals. They identified 62 prey types, with polar cod the most common. Narwhal, ringed seal and harp seal diets overlapped heavily, and narwhals ate the narrowest range. Redfish and other southern species turned up for the first time in the area.</p>
+    <p class="why"><b>Why it matters</b> A narrow diet may leave narwhals most exposed as prey shifts. Overlap suggests competition without demonstrating it, and this is one fjord in open-water season. <i>Marine Ecology Progress Series</i>; press release only.</p>
+    <div class="src"><a href="https://www.sciencedaily.com/releases/2026/12/261215075921.htm">ScienceDaily</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Carbon</span>
+    <h3>Model: North Sea wind farms shift up to 1.5 million tons of mud a year</h3>
+    <p>Jiayue Chen and colleagues at Helmholtz-Zentrum Hereon coupled atmosphere, waves, currents and sediment in one model of the whole North Sea. Turbines slow currents and alter the layering of the water, which changes where mud and its organic carbon settle. The model puts the redistribution at up to about 1.5 million tons a year, roughly half of it in the German Bight.</p>
+    <p class="why"><b>Why it matters</b> The EU plans more than ten times today's North Sea wind capacity by 2050. This is simulation, not measurement, and whether carbon burial rises or falls overall is still open. <i>Communications Earth &amp; Environment</i>; press release only.</p>
+    <div class="src"><a href="https://www.sciencedaily.com/releases/2026/12/261213004712.htm">ScienceDaily</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Evolution</span>
+    <h3>Penis worm genomes have barely moved in 450 million years</h3>
+    <p>A team led from Queen Mary University of London sequenced two priapulid species collected in Swedish waters and produced the first chromosome-level genomes for the group. The two have been separate for about 450 million years, yet eight of their 13 and 14 chromosomes still correspond directly, and they keep ancient gene groupings also seen in jellyfish and sponges.</p>
+    <p class="why"><b>Why it matters</b> Priapulids give a slow-changing reference for the group that includes arthropods and nematodes. Two species only; why they changed so little is not known. <i>Nature</i>; press release only.</p>
+    <div class="src"><a href="https://www.sciencedaily.com/releases/2026/12/261217005629.htm">ScienceDaily</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Microbes</b> A Concordia-led genome study suggests the Arctic bacterium <i>Porticoccus arcticus</i> uses light for energy and combines acetone with CO<sub>2</sub> to grow. Genetic evidence only. <i>Nature Communications</i>. <a href="https://www.sciencedaily.com/releases/2026/12/261216074049.htm">ScienceDaily</a></li>
+    <li><b>Funding</b> WHOI and Korea's KIMST began a three-year, $2.7 million effort to breed heat-tolerant kelp, and California gave $6.5 million towards Scripps's low-emission coastal research vessel. <a href="https://www.whoi.edu/press-room/?cid=91669&amp;tid=3622">WHOI press room</a> <a href="https://scripps.ucsd.edu/news/archives">Scripps news</a></li>
+    <li><b>Headlines only</b> Deep-sea glass sponges appear to sense currents and adjust their feeding, and currents carry an estimated 120 tonnes of microplastics through Congo Canyon each year. Both are Phys.org stories I could not open. <a href="https://themorning.science/topic/deep-sea">The Morning Science listing</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>4 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Hardware</span>
+    <h3>Newer headsets did not raise presence or embodiment</h3>
+    <p>Christian Merz, Marie Luisa Fiedler, Jonathan Tschanter and colleagues at Würzburg assigned 80 participants to an HTC Vive, a Vive Pro 2, a Quest 2 or a Quest 3 (both Quests PC-linked) for five tasks. Presence, embodiment, plausibility and task load showed no generation effect, with mostly moderate Bayesian evidence for no difference. The one clear gain was on Quest: mean reaction time on a target wall was about 0.79 s on Quest 3 against 1.01 s on Quest 2.</p>
+    <p class="why"><b>Why it matters</b> It supports carrying findings from older lab hardware forward. The study was sized for medium effects, the Quest 3 data came from an earlier study, and standalone or passthrough use was not tested. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 11 December; article page read in part.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1934088/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Notifications</span>
+    <h3>Anchoring VR notifications to objects the user rarely looks at</h3>
+    <p>Kuma Kawakubo, Haruki Takahashi and Kohei Matsumura (Ritsumeikan University) place notifications near scene objects chosen from gaze history, and compared this with their earlier gaze-heatmap method in 18 participants across desk work, a rhythm game and a room search. Workload was 6.36 points lower on the raw NASA-TLX (adjusted p = 0.036) and task interference was rated lower. Notifications were noticed about as often: 198 against 187 of 216.</p>
+    <p class="why"><b>Why it matters</b> The sample is small with no power analysis, objects were tagged by hand, and task performance did not differ. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 15 December; article page read in part.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1968748/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Agents</span>
+    <h3>A desk-sized lecturer taught vocabulary no better than a life-size one</h3>
+    <p>Takato Mizuho, Takuji Narumi and colleagues at the University of Tokyo had 36 students learn Tagalog–Japanese word pairs on a Galaxy XR headset from a 1.67 m agent across the desk or a 28 cm agent on it. Recall was 0.57 against 0.52, not significant (p = 0.082), and a Bayes factor of 14.3 went against a miniature advantage. Ratings of appeal and social presence did not differ significantly either.</p>
+    <p class="why"><b>Why it matters</b> Small agents save space in mixed reality; this finds no learning benefit and no clear cost. Size was confounded with distance and placement, and only immediate recall was tested. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 15 December; article page read in part.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2018128/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>CHI decisions were due yesterday; the next dates are in January</h3>
+    <p>The CHI 2027 site gives no acceptance figures yet. Next come panel notifications and the journals track deadline on 14 January, then posters, demos and the student research competition on 21 January. IEEE VR 2027 (27 February to 3 March, Melbourne) still shows no dated programme.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://ieeevr.org/2027/">IEEE VR 2027</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Haptics</b> Kim, Whitmore, Maes and colleagues (MIT Media Lab) ran a preregistered two-week study of a watch that taps in time with the wearer's heartbeat, against a time-shifted sham. No main effect on mental health or interoceptive accuracy. The listing gives no sample size. In today's arXiv listing. <a href="https://arxiv.org/abs/2612.27892">arXiv 2612.27892</a></li>
+      <li><b>Smart glasses</b> Zhao, Liang, Liu, Janaka and Oakley argue that see-through glasses suit supervising AI agents through a specify, monitor, evaluate cycle. Position paper with no study, apparently for an ISMAR workshop. <a href="https://arxiv.org/pdf/2612.16150">arXiv 2612.16150</a></li>
+      <li><b>Heritage</b> Wachter and Lengauer pair a printed overview poster with a headset app for exploring ornaments on Pre-Columbian pottery. Four pages, pilot feedback only, no sample size. <a href="https://arxiv.org/abs/2612.18723">arXiv 2612.18723</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 18 December 2026. Most pages were copies stored on 17 or 18 December. Not opened today: the EurekAlert front page (its marine pages came back as copies from 9 and 14 December and were not used); phys.org; the Eco Magazine listing; The Morning Science marine biology page; Nature and Science ocean pages; NOC article pages; AppleInsider's Vision Pro piece; 9to5Google's Muse article. On arXiv, today's cs.HC listing was read, but the "recent" page returned a November copy and most abstract pages were refused, so Thursday's listing was not seen. Second-hand reports are labelled. Research items are summarised from abstracts, article pages or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
