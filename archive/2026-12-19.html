@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XR Prof Morning Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ship's-log column. One narrow reading column; each beat carries its own
+   colour on a left rule and on its chips, so you always know which beat you are in. */
+:root{
+  --paper:#f3f6f8; --card:#ffffff; --ink:#12222e; --muted:#566773; --rule:#d3dce2;
+  --xr:#5a3fd6; --sea:#0b7a75; --lab:#b0600c;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+    --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0d171e; --card:#15232c; --ink:#e6eef2; --muted:#9db0bb; --rule:#2a3c47;
+  --xr:#a897ff; --sea:#4fc9c1; --lab:#f0a650;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--xr);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:20px 18px 56px;display:flex;flex-direction:column;gap:28px}
+
+header.mast{display:flex;flex-direction:column;gap:6px;border-bottom:3px solid var(--ink);padding-bottom:14px}
+.kicker,.chip,nav a,.beat h2 span,.meta,.src,h3.sub{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+.kicker{font-size:14px;font-weight:600;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:0;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+
+nav{display:flex;flex-wrap:wrap;gap:8px}
+nav a{font-size:14px;font-weight:600;text-decoration:none;padding:7px 11px;border:1.5px solid currentColor;border-radius:3px}
+nav a.xr{color:var(--xr)} nav a.sea{color:var(--sea)} nav a.lab{color:var(--lab)}
+
+.top{background:var(--card);border:1px solid var(--rule);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.top h2{font-family:var(--display);font-size:20px;font-weight:700;margin:0;text-transform:uppercase;letter-spacing:.05em}
+.top ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+
+.beat{display:flex;flex-direction:column;gap:18px}
+.beat h2{font-family:var(--display);font-size:30px;font-weight:700;line-height:1.05;margin:0;text-transform:uppercase;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;border-bottom:2px solid var(--c);padding-bottom:6px;color:var(--c)}
+.beat h2 span{font-size:14px;font-weight:600;color:var(--muted)}
+.beat.xr{--c:var(--xr)} .beat.sea{--c:var(--sea)} .beat.lab{--c:var(--lab)}
+
+article{border-left:3px solid var(--c);padding-left:14px;display:flex;flex-direction:column;gap:7px}
+.chip{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);border-radius:2px;padding:1px 7px}
+article h3{font-family:var(--body);font-weight:600;font-size:20px;line-height:1.25;margin:0;text-wrap:balance}
+article p{margin:0;max-width:65ch}
+.why{color:var(--muted);font-size:16px}
+.why b{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--ink)}
+.src{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px}
+
+h3.sub{font-size:16px;font-weight:700;margin:4px 0 -8px;color:var(--muted)}
+ul.short{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:9px;max-width:65ch}
+ul.short li::marker{color:var(--c)}
+
+.editions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;font-size:14px;font-weight:600;color:var(--muted)}
+.editions select{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--rule);border-radius:3px;padding:7px 9px;min-height:38px;max-width:100%}
+footer{border-top:1px solid var(--rule);padding-top:14px;color:var(--muted);font-size:15px}
+@media (max-width:420px){h1{font-size:36px} body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Daily edition · XR, oceans, interaction research</div>
+  <h1>XR Prof Morning Brief</h1>
+  <div class="meta"><span>Saturday 19 December 2026</span><span>15 minute read</span><span>Covers 17 – 19 Dec</span></div>
+</header>
+
+<nav aria-label="Sections">
+  <a class="xr" href="#xr">XR industry · 6 min</a>
+  <a class="sea" href="#ocean">Marine science · 5 min</a>
+  <a class="lab" href="#research">XR interaction research · 4 min</a>
+</nav>
+
+<div class="editions" id="editions"><a href="https://xrbrief.xrprof.org/">Past editions</a></div>
+<script>
+/* Edition menu: lists up to 30 past editions from editions.json on the website. Keep this block unchanged between editions. */
+(function(){
+  var site='https://xrbrief.xrprof.org/', onSite=location.hostname==='xrbrief.xrprof.org', base=onSite?'/':site;
+  var m=location.pathname.match(/archive\/(\d{4}-\d{2}-\d{2})\.html$/), here=m?m[1]:null;
+  function label(d){return new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+  fetch(base+'editions.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=(Array.isArray(list)?list:[]).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)}).slice(0,30);
+    if(!list.length)return;
+    var box=document.getElementById('editions'), lab=document.createElement('label'), sel=document.createElement('select');
+    lab.htmlFor='edition'; lab.textContent='Edition'; sel.id='edition';
+    list.forEach(function(d,i){var o=document.createElement('option');o.value=d;o.textContent=label(d)+(i===0?' · latest':'');sel.appendChild(o)});
+    var current=here&&list.indexOf(here)>-1?here:list[0]; sel.value=current;
+    sel.addEventListener('change',function(){
+      var url=sel.value===list[0]?base:base+'archive/'+sel.value+'.html';
+      if(onSite){location.href=url}else{window.open(url,'_blank','noopener');sel.value=current}
+    });
+    window.addEventListener('pageshow',function(){sel.value=current});
+    box.textContent=''; box.appendChild(lab); box.appendChild(sel);
+  }).catch(function(){});
+})();
+</script>
+
+<section class="top" aria-label="Top three">
+  <h2>If you only read three things</h2>
+  <ol>
+    <li>Meta added HBO Max, Paramount+ and four more media apps to Quest, plus more than 20 films in 3D on Peacock, and says all of it is groundwork for the VR Glasses due in spring 2027.</li>
+    <li>A gas tracer released in 1996 shows Antarctic bottom water climbing more than 2,000 metres through a seafloor fracture in the South Atlantic, a shortcut in the overturning circulation that nobody had mapped.</li>
+    <li>A camera-on-a-stage procedure calibrates a four-plane see-through headset to 0.50 arcminutes of error, including at an eye position it was never trained on.</li>
+  </ol>
+</section>
+
+<section class="beat xr" id="xr">
+  <h2>XR industry <span>4 items · 6 min</span></h2>
+
+  <article>
+    <span class="chip">Quiet day</span>
+    <h3>A thin Saturday: one platform move, one report, and release housekeeping</h3>
+    <p>The main XR sites posted little after Thursday. The week's bigger stories, Vision Pro leaving Apple's stores, the Steam Frame eye-tracking beta, Pimax's price cuts and Muse on Meta's glasses, ran here on Wednesday to Friday and have no updates that I found. This section is shorter than usual on purpose.</p>
+  </article>
+
+  <article>
+    <span class="chip">Platform</span>
+    <h3>Quest gets six streaming apps and 3D films, with VR Glasses as the stated reason</h3>
+    <p>Meta's 17 December post, as reported by UploadVR, adds HBO Max (20 countries), Paramount+, AMC+, the library service Kanopy and the film diary Letterboxd to Quest, alongside the Crunchyroll app from last week. Peacock now streams more than 20 NBCUniversal films in 3D on Quest 3 and 3S, among them <i>Jurassic Park</i>, <i>Shrek</i> and the <i>How to Train Your Dragon</i> trilogy. Meta says live NBC Sports in 180 degrees will arrive with its VR Glasses, which are due in spring 2027.</p>
+    <p class="why"><b>Why it matters</b> Meta is building a film and TV shelf before the lighter headset ships. The catch: UploadVR calls HBO Max largely a port of the Android app, and only Peacock works in the new Theater environment in Horizon OS 2.10. The rest play in a flat window.</p>
+    <div class="src"><a href="https://www.uploadvr.com/hbo-max-paramount-amc-more-arrive-on-quest-peacock-gets-3d-movies/">UploadVR</a><a href="https://roadtovr.com/quest-3d-movies-peacock-app-vr-glasses/">Road to VR (headline)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Report</span>
+    <h3>Samsung's first display glasses are pencilled in for October 2027</h3>
+    <p>Korean outlet The Bell reports that Samsung is aiming to launch "Haean", a high-end pair of glasses with a built-in display, by October 2027. Android Authority, which relayed the report on 18 December, says the display may be Samsung's own RGB OLED-on-silicon, where earlier rumours pointed to microLED. It is not clear whether one lens or both will carry a display. VR.org's headline on the same report says the panel choice is still open.</p>
+    <p class="why"><b>Why it matters</b> Samsung's current Android XR eyewear has no screen, so this would be its answer to Meta Ray-Ban Display, about two years later. Treat it as a rumour: one press report, read through a translation, with nothing from Samsung. I read Android Authority, not The Bell.</p>
+    <div class="src"><a href="https://www.androidauthority.com/samsung-android-xr-smart-glasses-with-screens-3748106/">Android Authority</a><a href="https://vr.org/samsung-android-xr-glasses">VR.org tracker (not opened)</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Watchlist</span>
+    <h3>Release desk and the days ahead</h3>
+    <ul class="short">
+      <li><b>Unstuck</b> <i>Loony Laps</i>, the $12.99 toy car racer that was still on pre-order when Friday's brief went out, did go live on Quest on 17 December, according to VR.org's article listing. <a href="https://vr.org/llms.txt">VR.org listing</a></li>
+      <li><b>Delayed</b> <i>Iron Rebellion</i> missed its 14 December PS VR2 date and has no new one. The developer says only that the port is delayed; a Reddit post that UploadVR cites blames a technical issue on Sony's side. <a href="https://www.uploadvr.com/iron-rebellion-playstation-vr2-port-has-been-delayed/">UploadVR</a></li>
+      <li><b>Dated</b> <i>EXD: Extra Dimensional</i> on PS VR2, 29 December. <i>DRIFTERS: Blackout Crew</i> on Quest and SteamVR, 14 January at $14.99. UploadVR gives the same day for <i>Havenfall Isles</i>, but neither store page shows it. <a href="https://vr.org/vr-release-dates">VR.org calendar</a></li>
+      <li><b>Sale</b> VR.org's weekly recap notes <i>Half-Life: Alyx</i> at $14.99 in the Steam Winter Sale. I saw the recap's summary line, not the article. <a href="https://vr.org/llms.txt">VR.org listing</a></li>
+      <li><b>Headline only</b> AR Insider argues that Qualcomm and Apple are on parallel paths towards "personal AI". <a href="https://arinsider.co/">AR Insider</a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="beat sea" id="ocean">
+  <h2>Marine science <span>4 items + briefs · 5 min</span></h2>
+
+  <article>
+    <span class="chip">Circulation</span>
+    <h3>Antarctic bottom water takes a 2,000-metre shortcut back up</h3>
+    <p>In 1996 researchers released sulfur hexafluoride, a gas detectable at tiny concentrations, about 4,000 metres down in the Brazil Basin. Twenty-two years of water samples now show where it went. Marie-José Messias (University of Exeter), Herlé Mercier (Ifremer) and colleagues report that some Antarctic abyssal water leaves its expected northward path, passes through the Rio de Janeiro Fracture Zone into the Angola Basin, and rises more than 2,000 metres east of the Mid-Atlantic Ridge. They attribute the rise to mixing driven by internal waves and currents over rough seafloor.</p>
+    <p class="why"><b>Why it matters</b> Water that upwells early rejoins the return flow sooner than models assume, which bears on how long the deep ocean holds heat and carbon. The release does not say how much water takes this route. <i>Nature</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1156164">EurekAlert</a><a href="https://ecomagazine.com/news/research/scientists-discover-antarctic-water-chimney-rising-in-the-atlantic-ocean">ECO Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Corals</span>
+    <h3>Forecast: three in four Indo-Pacific reefs face severe bleaching by May</h3>
+    <p>An analysis led by Maximilian Kotz (Barcelona Supercomputing Center) with the Climate Risk Lab combines seasonal ocean forecasts with climate attribution. For December 2026 to May 2027 it puts 77% of reefs across the Great Barrier Reef, the Coral Triangle and the Indian Ocean at risk of severe bleaching, meaning 30% or more of corals affected. Without human-caused warming, the same El Niño would put 26% at that level.</p>
+    <p class="why"><b>Why it matters</b> It is an attribution statement made before the event, which is new for reefs. It is also not yet published in a journal. Carbon Brief notes the step from temperature to bleaching has not been peer reviewed and the attribution uses a single climate model. I read news coverage, not the report.</p>
+    <div class="src"><a href="https://www.carbonbrief.org/climate-change-will-drive-catastrophic-mass-coral-bleaching-over-next-six-months">Carbon Brief</a><a href="https://ecomagazine.com/news/coastal/new-research-forecasts-fifth-global-mass-coral-bleaching-event">ECO Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Storms</span>
+    <h3>Strong cyclones now fade faster after landfall, and weak ones last longer</h3>
+    <p>Chenxi Hu, Zong-Liang Yang and colleagues at the University of Texas at Austin analysed 885 tropical cyclones that came ashore worldwide between 1979 and 2024. Splitting them at 29 m/s, strong storms in 2002–2024 took 18.6% less time to decay than in 1979–2001, while weaker storms took 14.5% longer. Rain shifted too: about 46% more within 50 km of the coast from strong storms, and about 26% more 150 to 200 km inland from weak ones.</p>
+    <p class="why"><b>Why it matters</b> Earlier studies that pooled all storms disagreed on the trend; this split may explain why. The results are trends between two periods, and the stated causes (wind shear, soil moisture, heat) rest on idealised simulations. <i>Nature Communications</i>; press coverage only.</p>
+    <div class="src"><a href="https://ecomagazine.com/news/research/strong-cyclones-weakening-faster-after-landfall-as-weaker-storms-persist-inland">ECO Magazine</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Seagrass</span>
+    <h3>Fence out the turtles for two years and an atoll's seagrass comes back</h3>
+    <p>Caitlyn O'Dea of Edith Cowan University placed exclusion cages on two seagrass sites at the Cocos (Keeling) Islands and left them for more than two years. Caged seagrass recovered markedly. Seagrass left open to green turtles had almost no roots or rhizomes, which suggests the plants were spending their reserves to regrow after each grazing.</p>
+    <p class="why"><b>Why it matters</b> Residents had raised the alarm over shrinking meadows and fish catches, and this shows the meadows can still recover. The release gives no biomass figures, and heatwaves and development were not tested. One atoll. <i>Ecology and Evolution</i>; press release only.</p>
+    <div class="src"><a href="https://www.eurekalert.org/news-releases/1156054">EurekAlert</a></div>
+  </article>
+
+  <h3 class="sub">In brief</h3>
+  <ul class="short">
+    <li><b>Deep sea</b> A late pickup from 28 November: <i>Yaplagisca bidentata</i>, a new genus and species of scale worm, described from one animal found on a glass sponge taken at 932 m on Yap Seamount in 2014. Whether it lives with the sponge is unconfirmed. <a href="https://www.eurekalert.org/news-releases/1153701">EurekAlert</a></li>
+    <li><b>Coasts</b> Also a late pickup: Scripps is flying lidar along California's coast to measure El Niño erosion. A first look at October's flight shows marked beach loss near Port Hueneme, Salt Creek and Camp Pendleton. Preliminary. <a href="https://scripps.ucsd.edu/news/uc-san-diego-tracking-el-nino-above">Scripps</a></li>
+    <li><b>No change</b> MBARI, Woods Hole and the National Oceanography Centre have posted nothing since the items in Thursday's and Friday's briefs. <a href="https://www.mbari.org/">MBARI</a> <a href="https://www.whoi.edu/press-room/">WHOI</a> <a href="https://www.noc.ac.uk/news">NOC</a></li>
+  </ul>
+</section>
+
+<section class="beat lab" id="research">
+  <h2>XR interaction research <span>3 items + reading list · 4 min</span></h2>
+
+  <article>
+    <span class="chip">Optics</span>
+    <h3>Calibrating a four-plane see-through headset to half an arcminute</h3>
+    <p>Kristians Slics, Roberts Zabels and Dmitrijs Bliznuks describe an offline calibration for a multifocal bird-bath optical see-through display with four focal surfaces. A calibrated camera on a two-axis motorised stage photographs printed and displayed patterns. The fit has three parts: a projection model per channel, curved focal surfaces expressed in dioptres with a correction for eye depth, and a model of how the combiner bends the view of the real world. End to end, rendered points matched detected corners to 0.50 arcmin RMS, with no loss at an eye depth held out of training.</p>
+    <p class="why"><b>Why it matters</b> For comparison, 20/20 vision resolves about one arcminute, so registration error at this level should be hard to see. It is one device, calibrated on a bench with a camera, not with users' eyes. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 15 December; abstract only.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.1973468/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Education</span>
+    <h3>Students at three universities liked VR neuroanatomy; the learning evidence is thin</h3>
+    <p>Panagiotis Antoniou and colleagues evaluated a shared set of VR neuroanatomy resources in Greece (Aristotle University of Thessaloniki), Sweden (Karolinska) and Cyprus. Of 106 questionnaire respondents, 77% to 96% per site called the resources useful, but only 36% and 41% at two sites said they had the equipment to use them. In Thessaloniki, 13 students taught with VR had a median quiz score of 6 against 4 for 61 taught conventionally (p = 0.010), and six students reported dizziness.</p>
+    <p class="why"><b>Why it matters</b> Access to hardware, not attitude, looks like the constraint. The quiz comparison is small, unadjusted and from one site, and the authors say it does not establish a causal benefit. Peer-reviewed, <i>Frontiers in Virtual Reality</i>, 16 December; article page read in part.</p>
+    <div class="src"><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2026.2012734/full">Frontiers in Virtual Reality</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Conference</span>
+    <h3>CHI decisions are out, with no numbers yet; IEEE VR opens registration</h3>
+    <p>The CHI 2027 site now marks the 17 December paper notification as done but gives no acceptance figures. The next dates are 14 January (journals track, panel notifications) and 21 January (posters, demos, student research competition). CHI runs 10 to 14 May in Pittsburgh. IEEE VR 2027 (27 February to 3 March, Melbourne) has opened registration; its front page still shows no programme.</p>
+    <div class="src"><a href="https://chi2027.acm.org/">CHI 2027</a><a href="https://ieeevr.org/2027/">IEEE VR 2027</a></div>
+  </article>
+
+  <article>
+    <span class="chip">Reading list</span>
+    <h3>Three to skim</h3>
+    <ul class="short">
+      <li><b>Heritage</b> Kerle-Malcharek, Gröne, Klein, Diefenbach, Hailer and Schreiber use tracked 3D-printed oil lamps as light sources in a shared VR reconstruction of the Maxentius mausoleum, so archaeologists can test lighting hypotheses together. System paper with no user study in the abstract. <a href="https://arxiv.org/abs/2612.25203">arXiv 2612.25203</a></li>
+      <li><b>Accessibility</b> Dang, Shah and Lee, "Explorative AD": conversational audio description for a 360° VR musical, with blind and low-vision viewers. Title only; arXiv would not serve the abstract today. <a href="https://arxiv.org/abs/2612.27208">arXiv 2612.27208</a></li>
+      <li><b>Agents</b> Taetz, Dodiya, Grasnick and Bleser-Taetz propose IMA-XR, an architecture for XR motion-coaching agents that keep learning about one user. A research agenda with no implementation or evaluation. Listing summary only. <a href="https://arxiv.org/abs/2612.28180">arXiv 2612.28180</a></li>
+    </ul>
+  </article>
+</section>
+
+<footer>
+  Compiled by Claude from the linked sources on 19 December 2026. A quiet Saturday, so there are fewer items than usual. Most pages were copies stored on 17 to 19 December; the Frontiers optics abstract was an older copy from before publication. Not opened today: the VR.org front page and its article pages (I used its article listing instead); The Ghost Howls; the EurekAlert front page; phys.org; The Morning Science; BrightSurf; the Eco Magazine and Scripps listing pages (individual articles were read); Nature and Science ocean pages; The Bell's Samsung report. The ScienceDaily oceanography page came back as a copy from 17 December. arXiv limited fetches after two pages, so two reading-list entries rest on the listing alone. Second-hand reports are labelled. Research items are summarised from abstracts, article pages or press releases; read the papers before citing them.
+</footer>
+
+</div>
+</body>
+</html>
